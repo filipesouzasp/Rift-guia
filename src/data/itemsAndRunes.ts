@@ -675,16 +675,16 @@ export const RUNES: Record<string, RuneInfo> = {
   },
   biscoitos: {
     id: 'biscoitos',
-    name: 'Mercado do Futuro / Guloseima',
+    name: 'Guloseima',
     tree: 'Inspiração',
-    summary: 'Melhora a cura de frutas do rio e ajuda a ficar mais tempo na rota.',
+    summary: 'Melhora a cura dos Frutoméis no mapa e concede ouro bônus ao coletá-los.',
     accent: '#60A5FA',
   },
   hexflash: {
     id: 'hexflash',
-    name: 'Hextech Flash / Desbravador',
+    name: 'Hextech Flash',
     tree: 'Inspiração',
-    summary: 'Dá mobilidade extra no rio e na selva para chegar mais rápido nas lutas.',
+    summary: 'Enquanto o Flash estiver em recarga, canaliza um salto alternativo para surpreender inimigos.',
     accent: '#60A5FA',
   },
 };
