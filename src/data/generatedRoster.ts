@@ -133,11 +133,11 @@ export const FULL_ROSTER: ChampionGuide[] = [
           "archetypeColor": "#FB7185"
         },
         {
-          "championName": "Camille",
-          "championId": "camille",
+          "championName": "Ambessa",
+          "championId": "ambessa",
           "lane": "barao",
           "advantage": "fraco",
-          "reason": "Camille costuma punir erros de posicionamento e vence trocas prolongadas contra Aatrox.",
+          "reason": "Ambessa costuma punir erros de posicionamento e vence trocas prolongadas contra Aatrox.",
           "tip": "Jogue com paciência perto da torre e peça apoio do caçador antes de avançar.",
           "archetypeColor": "#FB7185"
         },
@@ -217,7 +217,7 @@ export const FULL_ROSTER: ChampionGuide[] = [
       "orbe_infinito",
       "rabadon",
       "liandry",
-      "coroa_rainha"
+      "veu_banshee"
     ],
     "situationalItems": [
       {
@@ -305,11 +305,11 @@ export const FULL_ROSTER: ChampionGuide[] = [
           "archetypeColor": "#FB7185"
         },
         {
-          "championName": "Galio",
-          "championId": "galio",
+          "championName": "Akshan",
+          "championId": "akshan",
           "lane": "meio",
           "advantage": "fraco",
-          "reason": "Galio costuma punir erros de posicionamento e vence trocas prolongadas contra Ahri.",
+          "reason": "Akshan costuma punir erros de posicionamento e vence trocas prolongadas contra Ahri.",
           "tip": "Jogue com paciência perto da torre e peça apoio do caçador antes de avançar.",
           "archetypeColor": "#FB7185"
         },
@@ -389,7 +389,7 @@ export const FULL_ROSTER: ChampionGuide[] = [
       "orbe_infinito",
       "eco_luden",
       "rabadon",
-      "coroa_rainha",
+      "veu_banshee",
       "liandry"
     ],
     "situationalItems": [
@@ -478,11 +478,11 @@ export const FULL_ROSTER: ChampionGuide[] = [
           "archetypeColor": "#FB7185"
         },
         {
-          "championName": "Veigar",
-          "championId": "veigar",
+          "championName": "Aurelion Sol",
+          "championId": "aurelion_sol",
           "lane": "meio",
           "advantage": "fraco",
-          "reason": "Veigar costuma punir erros de posicionamento e vence trocas prolongadas contra Akali.",
+          "reason": "Aurelion Sol costuma punir erros de posicionamento e vence trocas prolongadas contra Akali.",
           "tip": "Jogue com paciência perto da torre e peça apoio do caçador antes de avançar.",
           "archetypeColor": "#FB7185"
         },
@@ -651,11 +651,11 @@ export const FULL_ROSTER: ChampionGuide[] = [
           "archetypeColor": "#FB7185"
         },
         {
-          "championName": "Vex",
-          "championId": "vex",
+          "championName": "Aurora",
+          "championId": "aurora",
           "lane": "meio",
           "advantage": "fraco",
-          "reason": "Vex costuma punir erros de posicionamento e vence trocas prolongadas contra Akshan.",
+          "reason": "Aurora costuma punir erros de posicionamento e vence trocas prolongadas contra Akshan.",
           "tip": "Jogue com paciência perto da torre e peça apoio do caçador antes de avançar.",
           "archetypeColor": "#FB7185"
         },
@@ -750,7 +750,7 @@ export const FULL_ROSTER: ChampionGuide[] = [
     "runes": {
       "keystone": "pos_choque",
       "primary": [
-        "marca_fracos",
+        "ataque_sequencia",
         "lealdade",
         "perseveranca"
       ],
@@ -823,11 +823,11 @@ export const FULL_ROSTER: ChampionGuide[] = [
           "archetypeColor": "#FB7185"
         },
         {
-          "championName": "Nami",
-          "championId": "nami",
+          "championName": "Leona",
+          "championId": "leona",
           "lane": "suporte",
           "advantage": "fraco",
-          "reason": "Nami costuma punir erros de posicionamento e vence trocas prolongadas contra Alistar.",
+          "reason": "Leona costuma punir erros de posicionamento e vence trocas prolongadas contra Alistar.",
           "tip": "Jogue com paciência perto da torre e peça apoio do caçador antes de avançar.",
           "archetypeColor": "#FB7185"
         },
@@ -1000,11 +1000,11 @@ export const FULL_ROSTER: ChampionGuide[] = [
           "archetypeColor": "#FB7185"
         },
         {
-          "championName": "Kayle",
-          "championId": "kayle",
+          "championName": "Fiora",
+          "championId": "fiora",
           "lane": "barao",
           "advantage": "fraco",
-          "reason": "Kayle costuma punir erros de posicionamento e vence trocas prolongadas contra Ambessa.",
+          "reason": "Fiora costuma punir erros de posicionamento e vence trocas prolongadas contra Ambessa.",
           "tip": "Jogue com paciência perto da torre e peça apoio do caçador antes de avançar.",
           "archetypeColor": "#FB7185"
         },
@@ -1173,11 +1173,11 @@ export const FULL_ROSTER: ChampionGuide[] = [
           "archetypeColor": "#FB7185"
         },
         {
-          "championName": "Hecarim",
-          "championId": "hecarim",
+          "championName": "Lillia",
+          "championId": "lillia",
           "lane": "selva",
           "advantage": "fraco",
-          "reason": "Hecarim costuma punir erros de posicionamento e vence trocas prolongadas contra Amumu.",
+          "reason": "Lillia costuma punir erros de posicionamento e vence trocas prolongadas contra Amumu.",
           "tip": "Jogue com paciência perto da torre e peça apoio do caçador antes de avançar.",
           "archetypeColor": "#FB7185"
         },
@@ -1258,7 +1258,7 @@ export const FULL_ROSTER: ChampionGuide[] = [
       "orbe_infinito",
       "rabadon",
       "liandry",
-      "coroa_rainha"
+      "veu_banshee"
     ],
     "situationalItems": [
       {
@@ -1346,11 +1346,11 @@ export const FULL_ROSTER: ChampionGuide[] = [
           "archetypeColor": "#FB7185"
         },
         {
-          "championName": "Bardo",
-          "championId": "bardo",
+          "championName": "Milio",
+          "championId": "milio",
           "lane": "suporte",
           "advantage": "fraco",
-          "reason": "Bardo costuma punir erros de posicionamento e vence trocas prolongadas contra Annie.",
+          "reason": "Milio costuma punir erros de posicionamento e vence trocas prolongadas contra Annie.",
           "tip": "Jogue com paciência perto da torre e peça apoio do caçador antes de avançar.",
           "archetypeColor": "#FB7185"
         },
@@ -1519,11 +1519,11 @@ export const FULL_ROSTER: ChampionGuide[] = [
           "archetypeColor": "#FB7185"
         },
         {
-          "championName": "Jinx",
-          "championId": "jinx",
+          "championName": "Samira",
+          "championId": "samira",
           "lane": "dragao",
           "advantage": "fraco",
-          "reason": "Jinx costuma punir erros de posicionamento e vence trocas prolongadas contra Ashe.",
+          "reason": "Samira costuma punir erros de posicionamento e vence trocas prolongadas contra Ashe.",
           "tip": "Jogue com paciência perto da torre e peça apoio do caçador antes de avançar.",
           "archetypeColor": "#FB7185"
         },
@@ -1603,7 +1603,7 @@ export const FULL_ROSTER: ChampionGuide[] = [
       "orbe_infinito",
       "rabadon",
       "liandry",
-      "coroa_rainha"
+      "veu_banshee"
     ],
     "situationalItems": [
       {
@@ -1691,11 +1691,11 @@ export const FULL_ROSTER: ChampionGuide[] = [
           "archetypeColor": "#FB7185"
         },
         {
-          "championName": "Ekko",
-          "championId": "ekko",
+          "championName": "Lissandra",
+          "championId": "lissandra",
           "lane": "meio",
           "advantage": "fraco",
-          "reason": "Ekko costuma punir erros de posicionamento e vence trocas prolongadas contra Aurelion Sol.",
+          "reason": "Lissandra costuma punir erros de posicionamento e vence trocas prolongadas contra Aurelion Sol.",
           "tip": "Jogue com paciência perto da torre e peça apoio do caçador antes de avançar.",
           "archetypeColor": "#FB7185"
         },
@@ -1775,7 +1775,7 @@ export const FULL_ROSTER: ChampionGuide[] = [
       "orbe_infinito",
       "eco_luden",
       "rabadon",
-      "coroa_rainha",
+      "veu_banshee",
       "liandry"
     ],
     "situationalItems": [
@@ -1864,11 +1864,11 @@ export const FULL_ROSTER: ChampionGuide[] = [
           "archetypeColor": "#FB7185"
         },
         {
-          "championName": "Hwei",
-          "championId": "hwei",
+          "championName": "Lissandra",
+          "championId": "lissandra",
           "lane": "meio",
           "advantage": "fraco",
-          "reason": "Hwei costuma punir erros de posicionamento e vence trocas prolongadas contra Aurora.",
+          "reason": "Lissandra costuma punir erros de posicionamento e vence trocas prolongadas contra Aurora.",
           "tip": "Jogue com paciência perto da torre e peça apoio do caçador antes de avançar.",
           "archetypeColor": "#FB7185"
         },
@@ -1948,7 +1948,7 @@ export const FULL_ROSTER: ChampionGuide[] = [
       "orbe_infinito",
       "rabadon",
       "liandry",
-      "coroa_rainha"
+      "veu_banshee"
     ],
     "situationalItems": [
       {
@@ -2036,11 +2036,11 @@ export const FULL_ROSTER: ChampionGuide[] = [
           "archetypeColor": "#FB7185"
         },
         {
-          "championName": "Yuumi",
-          "championId": "yuumi",
+          "championName": "Pyke",
+          "championId": "pyke",
           "lane": "suporte",
           "advantage": "fraco",
-          "reason": "Yuumi costuma punir erros de posicionamento e vence trocas prolongadas contra Bardo.",
+          "reason": "Pyke costuma punir erros de posicionamento e vence trocas prolongadas contra Bardo.",
           "tip": "Jogue com paciência perto da torre e peça apoio do caçador antes de avançar.",
           "archetypeColor": "#FB7185"
         },
@@ -2135,7 +2135,7 @@ export const FULL_ROSTER: ChampionGuide[] = [
     "runes": {
       "keystone": "pos_choque",
       "primary": [
-        "marca_fracos",
+        "ataque_sequencia",
         "lealdade",
         "perseveranca"
       ],
@@ -2208,11 +2208,11 @@ export const FULL_ROSTER: ChampionGuide[] = [
           "archetypeColor": "#FB7185"
         },
         {
-          "championName": "Janna",
-          "championId": "janna",
+          "championName": "Senna",
+          "championId": "senna",
           "lane": "suporte",
           "advantage": "fraco",
-          "reason": "Janna costuma punir erros de posicionamento e vence trocas prolongadas contra Blitzcrank.",
+          "reason": "Senna costuma punir erros de posicionamento e vence trocas prolongadas contra Blitzcrank.",
           "tip": "Jogue com paciência perto da torre e peça apoio do caçador antes de avançar.",
           "archetypeColor": "#FB7185"
         },
@@ -2293,7 +2293,7 @@ export const FULL_ROSTER: ChampionGuide[] = [
       "orbe_infinito",
       "rabadon",
       "liandry",
-      "coroa_rainha"
+      "veu_banshee"
     ],
     "situationalItems": [
       {
@@ -2381,11 +2381,11 @@ export const FULL_ROSTER: ChampionGuide[] = [
           "archetypeColor": "#FB7185"
         },
         {
-          "championName": "Yasuo",
-          "championId": "yasuo",
+          "championName": "Katarina",
+          "championId": "katarina",
           "lane": "meio",
           "advantage": "fraco",
-          "reason": "Yasuo costuma punir erros de posicionamento e vence trocas prolongadas contra Brand.",
+          "reason": "Katarina costuma punir erros de posicionamento e vence trocas prolongadas contra Brand.",
           "tip": "Jogue com paciência perto da torre e peça apoio do caçador antes de avançar.",
           "archetypeColor": "#FB7185"
         },
@@ -2480,7 +2480,7 @@ export const FULL_ROSTER: ChampionGuide[] = [
     "runes": {
       "keystone": "pos_choque",
       "primary": [
-        "marca_fracos",
+        "ataque_sequencia",
         "lealdade",
         "perseveranca"
       ],
@@ -2553,11 +2553,11 @@ export const FULL_ROSTER: ChampionGuide[] = [
           "archetypeColor": "#FB7185"
         },
         {
-          "championName": "Rakan",
-          "championId": "rakan",
+          "championName": "Thresh",
+          "championId": "thresh",
           "lane": "suporte",
           "advantage": "fraco",
-          "reason": "Rakan costuma punir erros de posicionamento e vence trocas prolongadas contra Braum.",
+          "reason": "Thresh costuma punir erros de posicionamento e vence trocas prolongadas contra Braum.",
           "tip": "Jogue com paciência perto da torre e peça apoio do caçador antes de avançar.",
           "archetypeColor": "#FB7185"
         },
@@ -2725,11 +2725,11 @@ export const FULL_ROSTER: ChampionGuide[] = [
           "archetypeColor": "#FB7185"
         },
         {
-          "championName": "Smolder",
-          "championId": "smolder",
+          "championName": "Yunara",
+          "championId": "yunara",
           "lane": "dragao",
           "advantage": "fraco",
-          "reason": "Smolder costuma punir erros de posicionamento e vence trocas prolongadas contra Caitlyn.",
+          "reason": "Yunara costuma punir erros de posicionamento e vence trocas prolongadas contra Caitlyn.",
           "tip": "Jogue com paciência perto da torre e peça apoio do caçador antes de avançar.",
           "archetypeColor": "#FB7185"
         },
@@ -2902,11 +2902,11 @@ export const FULL_ROSTER: ChampionGuide[] = [
           "archetypeColor": "#FB7185"
         },
         {
-          "championName": "Gnar",
-          "championId": "gnar",
+          "championName": "Renekton",
+          "championId": "renekton",
           "lane": "barao",
           "advantage": "fraco",
-          "reason": "Gnar costuma punir erros de posicionamento e vence trocas prolongadas contra Camille.",
+          "reason": "Renekton costuma punir erros de posicionamento e vence trocas prolongadas contra Camille.",
           "tip": "Jogue com paciência perto da torre e peça apoio do caçador antes de avançar.",
           "archetypeColor": "#FB7185"
         },
@@ -3075,11 +3075,11 @@ export const FULL_ROSTER: ChampionGuide[] = [
           "archetypeColor": "#FB7185"
         },
         {
-          "championName": "Jax",
-          "championId": "jax",
+          "championName": "Riven",
+          "championId": "riven",
           "lane": "barao",
           "advantage": "fraco",
-          "reason": "Jax costuma punir erros de posicionamento e vence trocas prolongadas contra Cho'Gath.",
+          "reason": "Riven costuma punir erros de posicionamento e vence trocas prolongadas contra Cho'Gath.",
           "tip": "Jogue com paciência perto da torre e peça apoio do caçador antes de avançar.",
           "archetypeColor": "#FB7185"
         },
@@ -3248,11 +3248,11 @@ export const FULL_ROSTER: ChampionGuide[] = [
           "archetypeColor": "#FB7185"
         },
         {
-          "championName": "Smolder",
-          "championId": "smolder",
+          "championName": "Caitlyn",
+          "championId": "caitlyn",
           "lane": "dragao",
           "advantage": "fraco",
-          "reason": "Smolder costuma punir erros de posicionamento e vence trocas prolongadas contra Corki.",
+          "reason": "Caitlyn costuma punir erros de posicionamento e vence trocas prolongadas contra Corki.",
           "tip": "Jogue com paciência perto da torre e peça apoio do caçador antes de avançar.",
           "archetypeColor": "#FB7185"
         },
@@ -3424,11 +3424,11 @@ export const FULL_ROSTER: ChampionGuide[] = [
           "archetypeColor": "#FB7185"
         },
         {
-          "championName": "Singed",
-          "championId": "singed",
+          "championName": "Ornn",
+          "championId": "ornn",
           "lane": "barao",
           "advantage": "fraco",
-          "reason": "Singed costuma punir erros de posicionamento e vence trocas prolongadas contra Darius.",
+          "reason": "Ornn costuma punir erros de posicionamento e vence trocas prolongadas contra Darius.",
           "tip": "Jogue com paciência perto da torre e peça apoio do caçador antes de avançar.",
           "archetypeColor": "#FB7185"
         },
@@ -3517,7 +3517,7 @@ export const FULL_ROSTER: ChampionGuide[] = [
         "reason": "Se o inimigo curar muito."
       },
       {
-        "itemId": "coroa_rainha",
+        "itemId": "veu_banshee",
         "reason": "Mais segurança contra explosões."
       }
     ],
@@ -3597,11 +3597,11 @@ export const FULL_ROSTER: ChampionGuide[] = [
           "archetypeColor": "#FB7185"
         },
         {
-          "championName": "Swain",
-          "championId": "swain",
+          "championName": "Syndra",
+          "championId": "syndra",
           "lane": "meio",
           "advantage": "fraco",
-          "reason": "Swain costuma punir erros de posicionamento e vence trocas prolongadas contra Diana.",
+          "reason": "Syndra costuma punir erros de posicionamento e vence trocas prolongadas contra Diana.",
           "tip": "Jogue com paciência perto da torre e peça apoio do caçador antes de avançar.",
           "archetypeColor": "#FB7185"
         },
@@ -3770,11 +3770,11 @@ export const FULL_ROSTER: ChampionGuide[] = [
           "archetypeColor": "#FB7185"
         },
         {
-          "championName": "Darius",
-          "championId": "darius",
+          "championName": "Sett",
+          "championId": "sett",
           "lane": "barao",
           "advantage": "fraco",
-          "reason": "Darius costuma punir erros de posicionamento e vence trocas prolongadas contra Dr. Mundo.",
+          "reason": "Sett costuma punir erros de posicionamento e vence trocas prolongadas contra Dr. Mundo.",
           "tip": "Jogue com paciência perto da torre e peça apoio do caçador antes de avançar.",
           "archetypeColor": "#FB7185"
         },
@@ -3942,11 +3942,11 @@ export const FULL_ROSTER: ChampionGuide[] = [
           "archetypeColor": "#FB7185"
         },
         {
-          "championName": "Kog'Maw",
-          "championId": "kog_maw",
+          "championName": "Lucian",
+          "championId": "lucian",
           "lane": "dragao",
           "advantage": "fraco",
-          "reason": "Kog'Maw costuma punir erros de posicionamento e vence trocas prolongadas contra Draven.",
+          "reason": "Lucian costuma punir erros de posicionamento e vence trocas prolongadas contra Draven.",
           "tip": "Jogue com paciência perto da torre e peça apoio do caçador antes de avançar.",
           "archetypeColor": "#FB7185"
         },
@@ -4035,7 +4035,7 @@ export const FULL_ROSTER: ChampionGuide[] = [
         "reason": "Se o inimigo curar muito."
       },
       {
-        "itemId": "coroa_rainha",
+        "itemId": "veu_banshee",
         "reason": "Mais segurança contra explosões."
       }
     ],
@@ -4115,11 +4115,11 @@ export const FULL_ROSTER: ChampionGuide[] = [
           "archetypeColor": "#FB7185"
         },
         {
-          "championName": "Lissandra",
-          "championId": "lissandra",
+          "championName": "Vel'Koz",
+          "championId": "vel_koz",
           "lane": "meio",
           "advantage": "fraco",
-          "reason": "Lissandra costuma punir erros de posicionamento e vence trocas prolongadas contra Ekko.",
+          "reason": "Vel'Koz costuma punir erros de posicionamento e vence trocas prolongadas contra Ekko.",
           "tip": "Jogue com paciência perto da torre e peça apoio do caçador antes de avançar.",
           "archetypeColor": "#FB7185"
         },
@@ -4207,7 +4207,7 @@ export const FULL_ROSTER: ChampionGuide[] = [
         "reason": "Se o inimigo curar muito."
       },
       {
-        "itemId": "coroa_rainha",
+        "itemId": "veu_banshee",
         "reason": "Mais segurança contra explosões."
       }
     ],
@@ -4287,11 +4287,11 @@ export const FULL_ROSTER: ChampionGuide[] = [
           "archetypeColor": "#FB7185"
         },
         {
-          "championName": "Kindred",
-          "championId": "kindred",
+          "championName": "Lillia",
+          "championId": "lillia",
           "lane": "selva",
           "advantage": "fraco",
-          "reason": "Kindred costuma punir erros de posicionamento e vence trocas prolongadas contra Evelynn.",
+          "reason": "Lillia costuma punir erros de posicionamento e vence trocas prolongadas contra Evelynn.",
           "tip": "Jogue com paciência perto da torre e peça apoio do caçador antes de avançar.",
           "archetypeColor": "#FB7185"
         },
@@ -4459,11 +4459,11 @@ export const FULL_ROSTER: ChampionGuide[] = [
           "archetypeColor": "#FB7185"
         },
         {
-          "championName": "Nilah",
-          "championId": "nilah",
+          "championName": "Samira",
+          "championId": "samira",
           "lane": "dragao",
           "advantage": "fraco",
-          "reason": "Nilah costuma punir erros de posicionamento e vence trocas prolongadas contra Ezreal.",
+          "reason": "Samira costuma punir erros de posicionamento e vence trocas prolongadas contra Ezreal.",
           "tip": "Jogue com paciência perto da torre e peça apoio do caçador antes de avançar.",
           "archetypeColor": "#FB7185"
         },
@@ -4551,7 +4551,7 @@ export const FULL_ROSTER: ChampionGuide[] = [
         "reason": "Se o inimigo curar muito."
       },
       {
-        "itemId": "coroa_rainha",
+        "itemId": "veu_banshee",
         "reason": "Mais segurança contra explosões."
       }
     ],
@@ -4631,11 +4631,11 @@ export const FULL_ROSTER: ChampionGuide[] = [
           "archetypeColor": "#FB7185"
         },
         {
-          "championName": "Kindred",
-          "championId": "kindred",
+          "championName": "Nidalee",
+          "championId": "nidalee",
           "lane": "selva",
           "advantage": "fraco",
-          "reason": "Kindred costuma punir erros de posicionamento e vence trocas prolongadas contra Fiddlesticks.",
+          "reason": "Nidalee costuma punir erros de posicionamento e vence trocas prolongadas contra Fiddlesticks.",
           "tip": "Jogue com paciência perto da torre e peça apoio do caçador antes de avançar.",
           "archetypeColor": "#FB7185"
         },
@@ -4807,11 +4807,11 @@ export const FULL_ROSTER: ChampionGuide[] = [
           "archetypeColor": "#FB7185"
         },
         {
-          "championName": "Gnar",
-          "championId": "gnar",
+          "championName": "Wukong",
+          "championId": "wukong",
           "lane": "barao",
           "advantage": "fraco",
-          "reason": "Gnar costuma punir erros de posicionamento e vence trocas prolongadas contra Fiora.",
+          "reason": "Wukong costuma punir erros de posicionamento e vence trocas prolongadas contra Fiora.",
           "tip": "Jogue com paciência perto da torre e peça apoio do caçador antes de avançar.",
           "archetypeColor": "#FB7185"
         },
@@ -4890,7 +4890,7 @@ export const FULL_ROSTER: ChampionGuide[] = [
       "orbe_infinito",
       "eco_luden",
       "rabadon",
-      "coroa_rainha",
+      "veu_banshee",
       "liandry"
     ],
     "situationalItems": [
@@ -4979,11 +4979,11 @@ export const FULL_ROSTER: ChampionGuide[] = [
           "archetypeColor": "#FB7185"
         },
         {
-          "championName": "Akali",
-          "championId": "akali",
+          "championName": "Viktor",
+          "championId": "viktor",
           "lane": "meio",
           "advantage": "fraco",
-          "reason": "Akali costuma punir erros de posicionamento e vence trocas prolongadas contra Fizz.",
+          "reason": "Viktor costuma punir erros de posicionamento e vence trocas prolongadas contra Fizz.",
           "tip": "Jogue com paciência perto da torre e peça apoio do caçador antes de avançar.",
           "archetypeColor": "#FB7185"
         },
@@ -5064,7 +5064,7 @@ export const FULL_ROSTER: ChampionGuide[] = [
       "orbe_infinito",
       "rabadon",
       "liandry",
-      "coroa_rainha"
+      "veu_banshee"
     ],
     "situationalItems": [
       {
@@ -5152,11 +5152,11 @@ export const FULL_ROSTER: ChampionGuide[] = [
           "archetypeColor": "#FB7185"
         },
         {
-          "championName": "Zyra",
-          "championId": "zyra",
+          "championName": "Viktor",
+          "championId": "viktor",
           "lane": "meio",
           "advantage": "fraco",
-          "reason": "Zyra costuma punir erros de posicionamento e vence trocas prolongadas contra Galio.",
+          "reason": "Viktor costuma punir erros de posicionamento e vence trocas prolongadas contra Galio.",
           "tip": "Jogue com paciência perto da torre e peça apoio do caçador antes de avançar.",
           "archetypeColor": "#FB7185"
         },
@@ -5328,11 +5328,11 @@ export const FULL_ROSTER: ChampionGuide[] = [
           "archetypeColor": "#FB7185"
         },
         {
-          "championName": "Cho'Gath",
-          "championId": "cho_gath",
+          "championName": "Darius",
+          "championId": "darius",
           "lane": "barao",
           "advantage": "fraco",
-          "reason": "Cho'Gath costuma punir erros de posicionamento e vence trocas prolongadas contra Garen.",
+          "reason": "Darius costuma punir erros de posicionamento e vence trocas prolongadas contra Garen.",
           "tip": "Jogue com paciência perto da torre e peça apoio do caçador antes de avançar.",
           "archetypeColor": "#FB7185"
         },
@@ -5500,11 +5500,11 @@ export const FULL_ROSTER: ChampionGuide[] = [
           "archetypeColor": "#FB7185"
         },
         {
-          "championName": "Ambessa",
-          "championId": "ambessa",
+          "championName": "Darius",
+          "championId": "darius",
           "lane": "barao",
           "advantage": "fraco",
-          "reason": "Ambessa costuma punir erros de posicionamento e vence trocas prolongadas contra Gnar.",
+          "reason": "Darius costuma punir erros de posicionamento e vence trocas prolongadas contra Gnar.",
           "tip": "Jogue com paciência perto da torre e peça apoio do caçador antes de avançar.",
           "archetypeColor": "#FB7185"
         },
@@ -5593,7 +5593,7 @@ export const FULL_ROSTER: ChampionGuide[] = [
         "reason": "Se o inimigo curar muito."
       },
       {
-        "itemId": "coroa_rainha",
+        "itemId": "veu_banshee",
         "reason": "Mais segurança contra explosões."
       }
     ],
@@ -5673,11 +5673,11 @@ export const FULL_ROSTER: ChampionGuide[] = [
           "archetypeColor": "#FB7185"
         },
         {
-          "championName": "Gnar",
-          "championId": "gnar",
+          "championName": "Garen",
+          "championId": "garen",
           "lane": "barao",
           "advantage": "fraco",
-          "reason": "Gnar costuma punir erros de posicionamento e vence trocas prolongadas contra Gragas.",
+          "reason": "Garen costuma punir erros de posicionamento e vence trocas prolongadas contra Gragas.",
           "tip": "Jogue com paciência perto da torre e peça apoio do caçador antes de avançar.",
           "archetypeColor": "#FB7185"
         },
@@ -5845,11 +5845,11 @@ export const FULL_ROSTER: ChampionGuide[] = [
           "archetypeColor": "#FB7185"
         },
         {
-          "championName": "Kha'Zix",
-          "championId": "kha_zix",
+          "championName": "Talon",
+          "championId": "talon",
           "lane": "selva",
           "advantage": "fraco",
-          "reason": "Kha'Zix costuma punir erros de posicionamento e vence trocas prolongadas contra Graves.",
+          "reason": "Talon costuma punir erros de posicionamento e vence trocas prolongadas contra Graves.",
           "tip": "Jogue com paciência perto da torre e peça apoio do caçador antes de avançar.",
           "archetypeColor": "#FB7185"
         },
@@ -5938,7 +5938,7 @@ export const FULL_ROSTER: ChampionGuide[] = [
         "reason": "Se o inimigo curar muito."
       },
       {
-        "itemId": "coroa_rainha",
+        "itemId": "veu_banshee",
         "reason": "Mais segurança contra explosões."
       }
     ],
@@ -6018,11 +6018,11 @@ export const FULL_ROSTER: ChampionGuide[] = [
           "archetypeColor": "#FB7185"
         },
         {
-          "championName": "Jax",
-          "championId": "jax",
+          "championName": "Gragas",
+          "championId": "gragas",
           "lane": "barao",
           "advantage": "fraco",
-          "reason": "Jax costuma punir erros de posicionamento e vence trocas prolongadas contra Gwen.",
+          "reason": "Gragas costuma punir erros de posicionamento e vence trocas prolongadas contra Gwen.",
           "tip": "Jogue com paciência perto da torre e peça apoio do caçador antes de avançar.",
           "archetypeColor": "#FB7185"
         },
@@ -6190,11 +6190,11 @@ export const FULL_ROSTER: ChampionGuide[] = [
           "archetypeColor": "#FB7185"
         },
         {
-          "championName": "Rek'Sai",
-          "championId": "rek_sai",
+          "championName": "Viego",
+          "championId": "viego",
           "lane": "selva",
           "advantage": "fraco",
-          "reason": "Rek'Sai costuma punir erros de posicionamento e vence trocas prolongadas contra Hecarim.",
+          "reason": "Viego costuma punir erros de posicionamento e vence trocas prolongadas contra Hecarim.",
           "tip": "Jogue com paciência perto da torre e peça apoio do caçador antes de avançar.",
           "archetypeColor": "#FB7185"
         },
@@ -6275,7 +6275,7 @@ export const FULL_ROSTER: ChampionGuide[] = [
       "orbe_infinito",
       "rabadon",
       "liandry",
-      "coroa_rainha"
+      "veu_banshee"
     ],
     "situationalItems": [
       {
@@ -6363,11 +6363,11 @@ export const FULL_ROSTER: ChampionGuide[] = [
           "archetypeColor": "#FB7185"
         },
         {
-          "championName": "Pantheon",
-          "championId": "pantheon",
+          "championName": "Aurelion Sol",
+          "championId": "aurelion_sol",
           "lane": "meio",
           "advantage": "fraco",
-          "reason": "Pantheon costuma punir erros de posicionamento e vence trocas prolongadas contra Heimerdinger.",
+          "reason": "Aurelion Sol costuma punir erros de posicionamento e vence trocas prolongadas contra Heimerdinger.",
           "tip": "Jogue com paciência perto da torre e peça apoio do caçador antes de avançar.",
           "archetypeColor": "#FB7185"
         },
@@ -6448,7 +6448,7 @@ export const FULL_ROSTER: ChampionGuide[] = [
       "orbe_infinito",
       "rabadon",
       "liandry",
-      "coroa_rainha"
+      "veu_banshee"
     ],
     "situationalItems": [
       {
@@ -6536,11 +6536,11 @@ export const FULL_ROSTER: ChampionGuide[] = [
           "archetypeColor": "#FB7185"
         },
         {
-          "championName": "Morgana",
-          "championId": "morgana",
+          "championName": "Aurora",
+          "championId": "aurora",
           "lane": "meio",
           "advantage": "fraco",
-          "reason": "Morgana costuma punir erros de posicionamento e vence trocas prolongadas contra Hwei.",
+          "reason": "Aurora costuma punir erros de posicionamento e vence trocas prolongadas contra Hwei.",
           "tip": "Jogue com paciência perto da torre e peça apoio do caçador antes de avançar.",
           "archetypeColor": "#FB7185"
         },
@@ -6712,11 +6712,11 @@ export const FULL_ROSTER: ChampionGuide[] = [
           "archetypeColor": "#FB7185"
         },
         {
-          "championName": "Vex",
-          "championId": "vex",
+          "championName": "Brand",
+          "championId": "brand",
           "lane": "meio",
           "advantage": "fraco",
-          "reason": "Vex costuma punir erros de posicionamento e vence trocas prolongadas contra Irelia.",
+          "reason": "Brand costuma punir erros de posicionamento e vence trocas prolongadas contra Irelia.",
           "tip": "Jogue com paciência perto da torre e peça apoio do caçador antes de avançar.",
           "archetypeColor": "#FB7185"
         },
@@ -6796,7 +6796,7 @@ export const FULL_ROSTER: ChampionGuide[] = [
       "turibulo_ardente",
       "cajado_agua_fluida",
       "promessa_protetor",
-      "coroa_rainha"
+      "veu_banshee"
     ],
     "situationalItems": [
       {
@@ -6884,11 +6884,11 @@ export const FULL_ROSTER: ChampionGuide[] = [
           "archetypeColor": "#FB7185"
         },
         {
-          "championName": "Yuumi",
-          "championId": "yuumi",
+          "championName": "Leona",
+          "championId": "leona",
           "lane": "suporte",
           "advantage": "fraco",
-          "reason": "Yuumi costuma punir erros de posicionamento e vence trocas prolongadas contra Janna.",
+          "reason": "Leona costuma punir erros de posicionamento e vence trocas prolongadas contra Janna.",
           "tip": "Jogue com paciência perto da torre e peça apoio do caçador antes de avançar.",
           "archetypeColor": "#FB7185"
         },
@@ -7057,11 +7057,11 @@ export const FULL_ROSTER: ChampionGuide[] = [
           "archetypeColor": "#FB7185"
         },
         {
-          "championName": "Kha'Zix",
-          "championId": "kha_zix",
+          "championName": "Kayn",
+          "championId": "kayn",
           "lane": "selva",
           "advantage": "fraco",
-          "reason": "Kha'Zix costuma punir erros de posicionamento e vence trocas prolongadas contra Jarvan IV.",
+          "reason": "Kayn costuma punir erros de posicionamento e vence trocas prolongadas contra Jarvan IV.",
           "tip": "Jogue com paciência perto da torre e peça apoio do caçador antes de avançar.",
           "archetypeColor": "#FB7185"
         },
@@ -7234,11 +7234,11 @@ export const FULL_ROSTER: ChampionGuide[] = [
           "archetypeColor": "#FB7185"
         },
         {
-          "championName": "Volibear",
-          "championId": "volibear",
+          "championName": "Kennen",
+          "championId": "kennen",
           "lane": "barao",
           "advantage": "fraco",
-          "reason": "Volibear costuma punir erros de posicionamento e vence trocas prolongadas contra Jax.",
+          "reason": "Kennen costuma punir erros de posicionamento e vence trocas prolongadas contra Jax.",
           "tip": "Jogue com paciência perto da torre e peça apoio do caçador antes de avançar.",
           "archetypeColor": "#FB7185"
         },
@@ -7407,11 +7407,11 @@ export const FULL_ROSTER: ChampionGuide[] = [
           "archetypeColor": "#FB7185"
         },
         {
-          "championName": "Camille",
-          "championId": "camille",
+          "championName": "Mordekaiser",
+          "championId": "mordekaiser",
           "lane": "barao",
           "advantage": "fraco",
-          "reason": "Camille costuma punir erros de posicionamento e vence trocas prolongadas contra Jayce.",
+          "reason": "Mordekaiser costuma punir erros de posicionamento e vence trocas prolongadas contra Jayce.",
           "tip": "Jogue com paciência perto da torre e peça apoio do caçador antes de avançar.",
           "archetypeColor": "#FB7185"
         },
@@ -7579,11 +7579,11 @@ export const FULL_ROSTER: ChampionGuide[] = [
           "archetypeColor": "#FB7185"
         },
         {
-          "championName": "Sivir",
-          "championId": "sivir",
+          "championName": "Samira",
+          "championId": "samira",
           "lane": "dragao",
           "advantage": "fraco",
-          "reason": "Sivir costuma punir erros de posicionamento e vence trocas prolongadas contra Jhin.",
+          "reason": "Samira costuma punir erros de posicionamento e vence trocas prolongadas contra Jhin.",
           "tip": "Jogue com paciência perto da torre e peça apoio do caçador antes de avançar.",
           "archetypeColor": "#FB7185"
         },
@@ -7751,11 +7751,11 @@ export const FULL_ROSTER: ChampionGuide[] = [
           "archetypeColor": "#FB7185"
         },
         {
-          "championName": "Kalista",
-          "championId": "kalista",
+          "championName": "Tristana",
+          "championId": "tristana",
           "lane": "dragao",
           "advantage": "fraco",
-          "reason": "Kalista costuma punir erros de posicionamento e vence trocas prolongadas contra Jinx.",
+          "reason": "Tristana costuma punir erros de posicionamento e vence trocas prolongadas contra Jinx.",
           "tip": "Jogue com paciência perto da torre e peça apoio do caçador antes de avançar.",
           "archetypeColor": "#FB7185"
         },
@@ -7923,11 +7923,11 @@ export const FULL_ROSTER: ChampionGuide[] = [
           "archetypeColor": "#FB7185"
         },
         {
-          "championName": "Sett",
-          "championId": "sett",
+          "championName": "Nasus",
+          "championId": "nasus",
           "lane": "barao",
           "advantage": "fraco",
-          "reason": "Sett costuma punir erros de posicionamento e vence trocas prolongadas contra K'Sante.",
+          "reason": "Nasus costuma punir erros de posicionamento e vence trocas prolongadas contra K'Sante.",
           "tip": "Jogue com paciência perto da torre e peça apoio do caçador antes de avançar.",
           "archetypeColor": "#FB7185"
         },
@@ -8095,11 +8095,11 @@ export const FULL_ROSTER: ChampionGuide[] = [
           "archetypeColor": "#FB7185"
         },
         {
-          "championName": "Jinx",
-          "championId": "jinx",
+          "championName": "Varus",
+          "championId": "varus",
           "lane": "dragao",
           "advantage": "fraco",
-          "reason": "Jinx costuma punir erros de posicionamento e vence trocas prolongadas contra Kai'Sa.",
+          "reason": "Varus costuma punir erros de posicionamento e vence trocas prolongadas contra Kai'Sa.",
           "tip": "Jogue com paciência perto da torre e peça apoio do caçador antes de avançar.",
           "archetypeColor": "#FB7185"
         },
@@ -8267,11 +8267,11 @@ export const FULL_ROSTER: ChampionGuide[] = [
           "archetypeColor": "#FB7185"
         },
         {
-          "championName": "Draven",
-          "championId": "draven",
+          "championName": "Twitch",
+          "championId": "twitch",
           "lane": "dragao",
           "advantage": "fraco",
-          "reason": "Draven costuma punir erros de posicionamento e vence trocas prolongadas contra Kalista.",
+          "reason": "Twitch costuma punir erros de posicionamento e vence trocas prolongadas contra Kalista.",
           "tip": "Jogue com paciência perto da torre e peça apoio do caçador antes de avançar.",
           "archetypeColor": "#FB7185"
         },
@@ -8352,7 +8352,7 @@ export const FULL_ROSTER: ChampionGuide[] = [
       "turibulo_ardente",
       "cajado_agua_fluida",
       "promessa_protetor",
-      "coroa_rainha"
+      "veu_banshee"
     ],
     "situationalItems": [
       {
@@ -8440,11 +8440,11 @@ export const FULL_ROSTER: ChampionGuide[] = [
           "archetypeColor": "#FB7185"
         },
         {
-          "championName": "Bardo",
-          "championId": "bardo",
+          "championName": "Seraphine",
+          "championId": "seraphine",
           "lane": "suporte",
           "advantage": "fraco",
-          "reason": "Bardo costuma punir erros de posicionamento e vence trocas prolongadas contra Karma.",
+          "reason": "Seraphine costuma punir erros de posicionamento e vence trocas prolongadas contra Karma.",
           "tip": "Jogue com paciência perto da torre e peça apoio do caçador antes de avançar.",
           "archetypeColor": "#FB7185"
         },
@@ -8523,7 +8523,7 @@ export const FULL_ROSTER: ChampionGuide[] = [
       "orbe_infinito",
       "eco_luden",
       "rabadon",
-      "coroa_rainha",
+      "veu_banshee",
       "liandry"
     ],
     "situationalItems": [
@@ -8612,11 +8612,11 @@ export const FULL_ROSTER: ChampionGuide[] = [
           "archetypeColor": "#FB7185"
         },
         {
-          "championName": "Mel",
-          "championId": "mel",
+          "championName": "Pantheon",
+          "championId": "pantheon",
           "lane": "meio",
           "advantage": "fraco",
-          "reason": "Mel costuma punir erros de posicionamento e vence trocas prolongadas contra Kassadin.",
+          "reason": "Pantheon costuma punir erros de posicionamento e vence trocas prolongadas contra Kassadin.",
           "tip": "Jogue com paciência perto da torre e peça apoio do caçador antes de avançar.",
           "archetypeColor": "#FB7185"
         },
@@ -8695,7 +8695,7 @@ export const FULL_ROSTER: ChampionGuide[] = [
       "orbe_infinito",
       "eco_luden",
       "rabadon",
-      "coroa_rainha",
+      "veu_banshee",
       "liandry"
     ],
     "situationalItems": [
@@ -8784,11 +8784,11 @@ export const FULL_ROSTER: ChampionGuide[] = [
           "archetypeColor": "#FB7185"
         },
         {
-          "championName": "Kassadin",
-          "championId": "kassadin",
+          "championName": "Swain",
+          "championId": "swain",
           "lane": "meio",
           "advantage": "fraco",
-          "reason": "Kassadin costuma punir erros de posicionamento e vence trocas prolongadas contra Katarina.",
+          "reason": "Swain costuma punir erros de posicionamento e vence trocas prolongadas contra Katarina.",
           "tip": "Jogue com paciência perto da torre e peça apoio do caçador antes de avançar.",
           "archetypeColor": "#FB7185"
         },
@@ -8957,11 +8957,11 @@ export const FULL_ROSTER: ChampionGuide[] = [
           "archetypeColor": "#FB7185"
         },
         {
-          "championName": "Jayce",
-          "championId": "jayce",
+          "championName": "Teemo",
+          "championId": "teemo",
           "lane": "barao",
           "advantage": "fraco",
-          "reason": "Jayce costuma punir erros de posicionamento e vence trocas prolongadas contra Kayle.",
+          "reason": "Teemo costuma punir erros de posicionamento e vence trocas prolongadas contra Kayle.",
           "tip": "Jogue com paciência perto da torre e peça apoio do caçador antes de avançar.",
           "archetypeColor": "#FB7185"
         },
@@ -9129,11 +9129,11 @@ export const FULL_ROSTER: ChampionGuide[] = [
           "archetypeColor": "#FB7185"
         },
         {
-          "championName": "Lillia",
-          "championId": "lillia",
+          "championName": "Talon",
+          "championId": "talon",
           "lane": "selva",
           "advantage": "fraco",
-          "reason": "Lillia costuma punir erros de posicionamento e vence trocas prolongadas contra Kayn.",
+          "reason": "Talon costuma punir erros de posicionamento e vence trocas prolongadas contra Kayn.",
           "tip": "Jogue com paciência perto da torre e peça apoio do caçador antes de avançar.",
           "archetypeColor": "#FB7185"
         },
@@ -9214,7 +9214,7 @@ export const FULL_ROSTER: ChampionGuide[] = [
       "orbe_infinito",
       "rabadon",
       "liandry",
-      "coroa_rainha"
+      "veu_banshee"
     ],
     "situationalItems": [
       {
@@ -9302,11 +9302,11 @@ export const FULL_ROSTER: ChampionGuide[] = [
           "archetypeColor": "#FB7185"
         },
         {
-          "championName": "Nasus",
-          "championId": "nasus",
+          "championName": "Urgot",
+          "championId": "urgot",
           "lane": "barao",
           "advantage": "fraco",
-          "reason": "Nasus costuma punir erros de posicionamento e vence trocas prolongadas contra Kennen.",
+          "reason": "Urgot costuma punir erros de posicionamento e vence trocas prolongadas contra Kennen.",
           "tip": "Jogue com paciência perto da torre e peça apoio do caçador antes de avançar.",
           "archetypeColor": "#FB7185"
         },
@@ -9474,11 +9474,11 @@ export const FULL_ROSTER: ChampionGuide[] = [
           "archetypeColor": "#FB7185"
         },
         {
-          "championName": "Nocturne",
-          "championId": "nocturne",
+          "championName": "Viego",
+          "championId": "viego",
           "lane": "selva",
           "advantage": "fraco",
-          "reason": "Nocturne costuma punir erros de posicionamento e vence trocas prolongadas contra Kha'Zix.",
+          "reason": "Viego costuma punir erros de posicionamento e vence trocas prolongadas contra Kha'Zix.",
           "tip": "Jogue com paciência perto da torre e peça apoio do caçador antes de avançar.",
           "archetypeColor": "#FB7185"
         },
@@ -9646,11 +9646,11 @@ export const FULL_ROSTER: ChampionGuide[] = [
           "archetypeColor": "#FB7185"
         },
         {
-          "championName": "Xin Zhao",
-          "championId": "xin_zhao",
+          "championName": "Viego",
+          "championId": "viego",
           "lane": "selva",
           "advantage": "fraco",
-          "reason": "Xin Zhao costuma punir erros de posicionamento e vence trocas prolongadas contra Kindred.",
+          "reason": "Viego costuma punir erros de posicionamento e vence trocas prolongadas contra Kindred.",
           "tip": "Jogue com paciência perto da torre e peça apoio do caçador antes de avançar.",
           "archetypeColor": "#FB7185"
         },
@@ -9818,11 +9818,11 @@ export const FULL_ROSTER: ChampionGuide[] = [
           "archetypeColor": "#FB7185"
         },
         {
-          "championName": "Zeri",
-          "championId": "zeri",
+          "championName": "Jinx",
+          "championId": "jinx",
           "lane": "dragao",
           "advantage": "fraco",
-          "reason": "Zeri costuma punir erros de posicionamento e vence trocas prolongadas contra Kog'Maw.",
+          "reason": "Jinx costuma punir erros de posicionamento e vence trocas prolongadas contra Kog'Maw.",
           "tip": "Jogue com paciência perto da torre e peça apoio do caçador antes de avançar.",
           "archetypeColor": "#FB7185"
         },
@@ -9994,11 +9994,11 @@ export const FULL_ROSTER: ChampionGuide[] = [
           "archetypeColor": "#FB7185"
         },
         {
-          "championName": "Viego",
-          "championId": "viego",
+          "championName": "Amumu",
+          "championId": "amumu",
           "lane": "selva",
           "advantage": "fraco",
-          "reason": "Viego costuma punir erros de posicionamento e vence trocas prolongadas contra Lee Sin.",
+          "reason": "Amumu costuma punir erros de posicionamento e vence trocas prolongadas contra Lee Sin.",
           "tip": "Jogue com paciência perto da torre e peça apoio do caçador antes de avançar.",
           "archetypeColor": "#FB7185"
         },
@@ -10093,7 +10093,7 @@ export const FULL_ROSTER: ChampionGuide[] = [
     "runes": {
       "keystone": "pos_choque",
       "primary": [
-        "marca_fracos",
+        "ataque_sequencia",
         "lealdade",
         "perseveranca"
       ],
@@ -10166,11 +10166,11 @@ export const FULL_ROSTER: ChampionGuide[] = [
           "archetypeColor": "#FB7185"
         },
         {
-          "championName": "Janna",
-          "championId": "janna",
+          "championName": "Nautilus",
+          "championId": "nautilus",
           "lane": "suporte",
           "advantage": "fraco",
-          "reason": "Janna costuma punir erros de posicionamento e vence trocas prolongadas contra Leona.",
+          "reason": "Nautilus costuma punir erros de posicionamento e vence trocas prolongadas contra Leona.",
           "tip": "Jogue com paciência perto da torre e peça apoio do caçador antes de avançar.",
           "archetypeColor": "#FB7185"
         },
@@ -10258,7 +10258,7 @@ export const FULL_ROSTER: ChampionGuide[] = [
         "reason": "Se o inimigo curar muito."
       },
       {
-        "itemId": "coroa_rainha",
+        "itemId": "veu_banshee",
         "reason": "Mais segurança contra explosões."
       }
     ],
@@ -10338,11 +10338,11 @@ export const FULL_ROSTER: ChampionGuide[] = [
           "archetypeColor": "#FB7185"
         },
         {
-          "championName": "Nunu e Willump",
-          "championId": "nunu_e_willump",
+          "championName": "Fiddlesticks",
+          "championId": "fiddlesticks",
           "lane": "selva",
           "advantage": "fraco",
-          "reason": "Nunu e Willump costuma punir erros de posicionamento e vence trocas prolongadas contra Lillia.",
+          "reason": "Fiddlesticks costuma punir erros de posicionamento e vence trocas prolongadas contra Lillia.",
           "tip": "Jogue com paciência perto da torre e peça apoio do caçador antes de avançar.",
           "archetypeColor": "#FB7185"
         },
@@ -10422,7 +10422,7 @@ export const FULL_ROSTER: ChampionGuide[] = [
       "orbe_infinito",
       "rabadon",
       "liandry",
-      "coroa_rainha"
+      "veu_banshee"
     ],
     "situationalItems": [
       {
@@ -10510,11 +10510,11 @@ export const FULL_ROSTER: ChampionGuide[] = [
           "archetypeColor": "#FB7185"
         },
         {
-          "championName": "Morgana",
-          "championId": "morgana",
+          "championName": "Yasuo",
+          "championId": "yasuo",
           "lane": "meio",
           "advantage": "fraco",
-          "reason": "Morgana costuma punir erros de posicionamento e vence trocas prolongadas contra Lissandra.",
+          "reason": "Yasuo costuma punir erros de posicionamento e vence trocas prolongadas contra Lissandra.",
           "tip": "Jogue com paciência perto da torre e peça apoio do caçador antes de avançar.",
           "archetypeColor": "#FB7185"
         },
@@ -10683,11 +10683,11 @@ export const FULL_ROSTER: ChampionGuide[] = [
           "archetypeColor": "#FB7185"
         },
         {
-          "championName": "Ezreal",
-          "championId": "ezreal",
+          "championName": "Sivir",
+          "championId": "sivir",
           "lane": "dragao",
           "advantage": "fraco",
-          "reason": "Ezreal costuma punir erros de posicionamento e vence trocas prolongadas contra Lucian.",
+          "reason": "Sivir costuma punir erros de posicionamento e vence trocas prolongadas contra Lucian.",
           "tip": "Jogue com paciência perto da torre e peça apoio do caçador antes de avançar.",
           "archetypeColor": "#FB7185"
         },
@@ -10767,7 +10767,7 @@ export const FULL_ROSTER: ChampionGuide[] = [
       "turibulo_ardente",
       "cajado_agua_fluida",
       "promessa_protetor",
-      "coroa_rainha"
+      "veu_banshee"
     ],
     "situationalItems": [
       {
@@ -10855,11 +10855,11 @@ export const FULL_ROSTER: ChampionGuide[] = [
           "archetypeColor": "#FB7185"
         },
         {
-          "championName": "Seraphine",
-          "championId": "seraphine",
+          "championName": "Rell",
+          "championId": "rell",
           "lane": "suporte",
           "advantage": "fraco",
-          "reason": "Seraphine costuma punir erros de posicionamento e vence trocas prolongadas contra Lulu.",
+          "reason": "Rell costuma punir erros de posicionamento e vence trocas prolongadas contra Lulu.",
           "tip": "Jogue com paciência perto da torre e peça apoio do caçador antes de avançar.",
           "archetypeColor": "#FB7185"
         },
@@ -10940,7 +10940,7 @@ export const FULL_ROSTER: ChampionGuide[] = [
       "orbe_infinito",
       "rabadon",
       "liandry",
-      "coroa_rainha"
+      "veu_banshee"
     ],
     "situationalItems": [
       {
@@ -11028,11 +11028,11 @@ export const FULL_ROSTER: ChampionGuide[] = [
           "archetypeColor": "#FB7185"
         },
         {
-          "championName": "Galio",
-          "championId": "galio",
+          "championName": "Ziggs",
+          "championId": "ziggs",
           "lane": "meio",
           "advantage": "fraco",
-          "reason": "Galio costuma punir erros de posicionamento e vence trocas prolongadas contra Lux.",
+          "reason": "Ziggs costuma punir erros de posicionamento e vence trocas prolongadas contra Lux.",
           "tip": "Jogue com paciência perto da torre e peça apoio do caçador antes de avançar.",
           "archetypeColor": "#FB7185"
         },
@@ -11201,11 +11201,11 @@ export const FULL_ROSTER: ChampionGuide[] = [
           "archetypeColor": "#FB7185"
         },
         {
-          "championName": "Aatrox",
-          "championId": "aatrox",
+          "championName": "Gwen",
+          "championId": "gwen",
           "lane": "barao",
           "advantage": "fraco",
-          "reason": "Aatrox costuma punir erros de posicionamento e vence trocas prolongadas contra Malphite.",
+          "reason": "Gwen costuma punir erros de posicionamento e vence trocas prolongadas contra Malphite.",
           "tip": "Jogue com paciência perto da torre e peça apoio do caçador antes de avançar.",
           "archetypeColor": "#FB7185"
         },
@@ -11301,7 +11301,7 @@ export const FULL_ROSTER: ChampionGuide[] = [
     "runes": {
       "keystone": "pos_choque",
       "primary": [
-        "marca_fracos",
+        "ataque_sequencia",
         "lealdade",
         "perseveranca"
       ],
@@ -11374,11 +11374,11 @@ export const FULL_ROSTER: ChampionGuide[] = [
           "archetypeColor": "#FB7185"
         },
         {
-          "championName": "Seraphine",
-          "championId": "seraphine",
+          "championName": "Soraka",
+          "championId": "soraka",
           "lane": "suporte",
           "advantage": "fraco",
-          "reason": "Seraphine costuma punir erros de posicionamento e vence trocas prolongadas contra Maokai.",
+          "reason": "Soraka costuma punir erros de posicionamento e vence trocas prolongadas contra Maokai.",
           "tip": "Jogue com paciência perto da torre e peça apoio do caçador antes de avançar.",
           "archetypeColor": "#FB7185"
         },
@@ -11550,11 +11550,11 @@ export const FULL_ROSTER: ChampionGuide[] = [
           "archetypeColor": "#FB7185"
         },
         {
-          "championName": "Talon",
-          "championId": "talon",
+          "championName": "Lillia",
+          "championId": "lillia",
           "lane": "selva",
           "advantage": "fraco",
-          "reason": "Talon costuma punir erros de posicionamento e vence trocas prolongadas contra Master Yi.",
+          "reason": "Lillia costuma punir erros de posicionamento e vence trocas prolongadas contra Master Yi.",
           "tip": "Jogue com paciência perto da torre e peça apoio do caçador antes de avançar.",
           "archetypeColor": "#FB7185"
         },
@@ -11635,7 +11635,7 @@ export const FULL_ROSTER: ChampionGuide[] = [
       "orbe_infinito",
       "rabadon",
       "liandry",
-      "coroa_rainha"
+      "veu_banshee"
     ],
     "situationalItems": [
       {
@@ -11723,11 +11723,11 @@ export const FULL_ROSTER: ChampionGuide[] = [
           "archetypeColor": "#FB7185"
         },
         {
-          "championName": "Ryze",
-          "championId": "ryze",
+          "championName": "Akali",
+          "championId": "akali",
           "lane": "meio",
           "advantage": "fraco",
-          "reason": "Ryze costuma punir erros de posicionamento e vence trocas prolongadas contra Mel.",
+          "reason": "Akali costuma punir erros de posicionamento e vence trocas prolongadas contra Mel.",
           "tip": "Jogue com paciência perto da torre e peça apoio do caçador antes de avançar.",
           "archetypeColor": "#FB7185"
         },
@@ -11807,7 +11807,7 @@ export const FULL_ROSTER: ChampionGuide[] = [
       "turibulo_ardente",
       "cajado_agua_fluida",
       "promessa_protetor",
-      "coroa_rainha"
+      "veu_banshee"
     ],
     "situationalItems": [
       {
@@ -11895,11 +11895,11 @@ export const FULL_ROSTER: ChampionGuide[] = [
           "archetypeColor": "#FB7185"
         },
         {
-          "championName": "Seraphine",
-          "championId": "seraphine",
+          "championName": "Alistar",
+          "championId": "alistar",
           "lane": "suporte",
           "advantage": "fraco",
-          "reason": "Seraphine costuma punir erros de posicionamento e vence trocas prolongadas contra Milio.",
+          "reason": "Alistar costuma punir erros de posicionamento e vence trocas prolongadas contra Milio.",
           "tip": "Jogue com paciência perto da torre e peça apoio do caçador antes de avançar.",
           "archetypeColor": "#FB7185"
         },
@@ -12067,11 +12067,11 @@ export const FULL_ROSTER: ChampionGuide[] = [
           "archetypeColor": "#FB7185"
         },
         {
-          "championName": "Vayne",
-          "championId": "vayne",
+          "championName": "Corki",
+          "championId": "corki",
           "lane": "dragao",
           "advantage": "fraco",
-          "reason": "Vayne costuma punir erros de posicionamento e vence trocas prolongadas contra Miss Fortune.",
+          "reason": "Corki costuma punir erros de posicionamento e vence trocas prolongadas contra Miss Fortune.",
           "tip": "Jogue com paciência perto da torre e peça apoio do caçador antes de avançar.",
           "archetypeColor": "#FB7185"
         },
@@ -12160,7 +12160,7 @@ export const FULL_ROSTER: ChampionGuide[] = [
         "reason": "Se o inimigo curar muito."
       },
       {
-        "itemId": "coroa_rainha",
+        "itemId": "veu_banshee",
         "reason": "Mais segurança contra explosões."
       }
     ],
@@ -12240,11 +12240,11 @@ export const FULL_ROSTER: ChampionGuide[] = [
           "archetypeColor": "#FB7185"
         },
         {
-          "championName": "Sett",
-          "championId": "sett",
+          "championName": "Kayle",
+          "championId": "kayle",
           "lane": "barao",
           "advantage": "fraco",
-          "reason": "Sett costuma punir erros de posicionamento e vence trocas prolongadas contra Mordekaiser.",
+          "reason": "Kayle costuma punir erros de posicionamento e vence trocas prolongadas contra Mordekaiser.",
           "tip": "Jogue com paciência perto da torre e peça apoio do caçador antes de avançar.",
           "archetypeColor": "#FB7185"
         },
@@ -12325,7 +12325,7 @@ export const FULL_ROSTER: ChampionGuide[] = [
       "orbe_infinito",
       "rabadon",
       "liandry",
-      "coroa_rainha"
+      "veu_banshee"
     ],
     "situationalItems": [
       {
@@ -12413,11 +12413,11 @@ export const FULL_ROSTER: ChampionGuide[] = [
           "archetypeColor": "#FB7185"
         },
         {
-          "championName": "Twisted Fate",
-          "championId": "twisted_fate",
+          "championName": "Brand",
+          "championId": "brand",
           "lane": "meio",
           "advantage": "fraco",
-          "reason": "Twisted Fate costuma punir erros de posicionamento e vence trocas prolongadas contra Morgana.",
+          "reason": "Brand costuma punir erros de posicionamento e vence trocas prolongadas contra Morgana.",
           "tip": "Jogue com paciência perto da torre e peça apoio do caçador antes de avançar.",
           "archetypeColor": "#FB7185"
         },
@@ -12497,7 +12497,7 @@ export const FULL_ROSTER: ChampionGuide[] = [
       "turibulo_ardente",
       "cajado_agua_fluida",
       "promessa_protetor",
-      "coroa_rainha"
+      "veu_banshee"
     ],
     "situationalItems": [
       {
@@ -12585,11 +12585,11 @@ export const FULL_ROSTER: ChampionGuide[] = [
           "archetypeColor": "#FB7185"
         },
         {
-          "championName": "Maokai",
-          "championId": "maokai",
+          "championName": "Leona",
+          "championId": "leona",
           "lane": "suporte",
           "advantage": "fraco",
-          "reason": "Maokai costuma punir erros de posicionamento e vence trocas prolongadas contra Nami.",
+          "reason": "Leona costuma punir erros de posicionamento e vence trocas prolongadas contra Nami.",
           "tip": "Jogue com paciência perto da torre e peça apoio do caçador antes de avançar.",
           "archetypeColor": "#FB7185"
         },
@@ -12757,11 +12757,11 @@ export const FULL_ROSTER: ChampionGuide[] = [
           "archetypeColor": "#FB7185"
         },
         {
-          "championName": "Volibear",
-          "championId": "volibear",
+          "championName": "Olaf",
+          "championId": "olaf",
           "lane": "barao",
           "advantage": "fraco",
-          "reason": "Volibear costuma punir erros de posicionamento e vence trocas prolongadas contra Nasus.",
+          "reason": "Olaf costuma punir erros de posicionamento e vence trocas prolongadas contra Nasus.",
           "tip": "Jogue com paciência perto da torre e peça apoio do caçador antes de avançar.",
           "archetypeColor": "#FB7185"
         },
@@ -12857,7 +12857,7 @@ export const FULL_ROSTER: ChampionGuide[] = [
     "runes": {
       "keystone": "pos_choque",
       "primary": [
-        "marca_fracos",
+        "ataque_sequencia",
         "lealdade",
         "perseveranca"
       ],
@@ -12930,11 +12930,11 @@ export const FULL_ROSTER: ChampionGuide[] = [
           "archetypeColor": "#FB7185"
         },
         {
-          "championName": "Nami",
-          "championId": "nami",
+          "championName": "Maokai",
+          "championId": "maokai",
           "lane": "suporte",
           "advantage": "fraco",
-          "reason": "Nami costuma punir erros de posicionamento e vence trocas prolongadas contra Nautilus.",
+          "reason": "Maokai costuma punir erros de posicionamento e vence trocas prolongadas contra Nautilus.",
           "tip": "Jogue com paciência perto da torre e peça apoio do caçador antes de avançar.",
           "archetypeColor": "#FB7185"
         },
@@ -13022,7 +13022,7 @@ export const FULL_ROSTER: ChampionGuide[] = [
         "reason": "Se o inimigo curar muito."
       },
       {
-        "itemId": "coroa_rainha",
+        "itemId": "veu_banshee",
         "reason": "Mais segurança contra explosões."
       }
     ],
@@ -13102,11 +13102,11 @@ export const FULL_ROSTER: ChampionGuide[] = [
           "archetypeColor": "#FB7185"
         },
         {
-          "championName": "Kindred",
-          "championId": "kindred",
+          "championName": "Xin Zhao",
+          "championId": "xin_zhao",
           "lane": "selva",
           "advantage": "fraco",
-          "reason": "Kindred costuma punir erros de posicionamento e vence trocas prolongadas contra Nidalee.",
+          "reason": "Xin Zhao costuma punir erros de posicionamento e vence trocas prolongadas contra Nidalee.",
           "tip": "Jogue com paciência perto da torre e peça apoio do caçador antes de avançar.",
           "archetypeColor": "#FB7185"
         },
@@ -13278,11 +13278,11 @@ export const FULL_ROSTER: ChampionGuide[] = [
           "archetypeColor": "#FB7185"
         },
         {
-          "championName": "Corki",
-          "championId": "corki",
+          "championName": "Lucian",
+          "championId": "lucian",
           "lane": "dragao",
           "advantage": "fraco",
-          "reason": "Corki costuma punir erros de posicionamento e vence trocas prolongadas contra Nilah.",
+          "reason": "Lucian costuma punir erros de posicionamento e vence trocas prolongadas contra Nilah.",
           "tip": "Jogue com paciência perto da torre e peça apoio do caçador antes de avançar.",
           "archetypeColor": "#FB7185"
         },
@@ -13450,11 +13450,11 @@ export const FULL_ROSTER: ChampionGuide[] = [
           "archetypeColor": "#FB7185"
         },
         {
-          "championName": "Vi",
-          "championId": "vi",
+          "championName": "Fiddlesticks",
+          "championId": "fiddlesticks",
           "lane": "selva",
           "advantage": "fraco",
-          "reason": "Vi costuma punir erros de posicionamento e vence trocas prolongadas contra Nocturne.",
+          "reason": "Fiddlesticks costuma punir erros de posicionamento e vence trocas prolongadas contra Nocturne.",
           "tip": "Jogue com paciência perto da torre e peça apoio do caçador antes de avançar.",
           "archetypeColor": "#FB7185"
         },
@@ -13535,7 +13535,7 @@ export const FULL_ROSTER: ChampionGuide[] = [
       "orbe_infinito",
       "rabadon",
       "liandry",
-      "coroa_rainha"
+      "veu_banshee"
     ],
     "situationalItems": [
       {
@@ -13623,11 +13623,11 @@ export const FULL_ROSTER: ChampionGuide[] = [
           "archetypeColor": "#FB7185"
         },
         {
-          "championName": "Pantheon",
-          "championId": "pantheon",
+          "championName": "Irelia",
+          "championId": "irelia",
           "lane": "meio",
           "advantage": "fraco",
-          "reason": "Pantheon costuma punir erros de posicionamento e vence trocas prolongadas contra Norra.",
+          "reason": "Irelia costuma punir erros de posicionamento e vence trocas prolongadas contra Norra.",
           "tip": "Jogue com paciência perto da torre e peça apoio do caçador antes de avançar.",
           "archetypeColor": "#FB7185"
         },
@@ -13795,11 +13795,11 @@ export const FULL_ROSTER: ChampionGuide[] = [
           "archetypeColor": "#FB7185"
         },
         {
-          "championName": "Shyvana",
-          "championId": "shyvana",
+          "championName": "Graves",
+          "championId": "graves",
           "lane": "selva",
           "advantage": "fraco",
-          "reason": "Shyvana costuma punir erros de posicionamento e vence trocas prolongadas contra Nunu e Willump.",
+          "reason": "Graves costuma punir erros de posicionamento e vence trocas prolongadas contra Nunu e Willump.",
           "tip": "Jogue com paciência perto da torre e peça apoio do caçador antes de avançar.",
           "archetypeColor": "#FB7185"
         },
@@ -13968,11 +13968,11 @@ export const FULL_ROSTER: ChampionGuide[] = [
           "archetypeColor": "#FB7185"
         },
         {
-          "championName": "Sion",
-          "championId": "sion",
+          "championName": "Tryndamere",
+          "championId": "tryndamere",
           "lane": "barao",
           "advantage": "fraco",
-          "reason": "Sion costuma punir erros de posicionamento e vence trocas prolongadas contra Olaf.",
+          "reason": "Tryndamere costuma punir erros de posicionamento e vence trocas prolongadas contra Olaf.",
           "tip": "Jogue com paciência perto da torre e peça apoio do caçador antes de avançar.",
           "archetypeColor": "#FB7185"
         },
@@ -14052,7 +14052,7 @@ export const FULL_ROSTER: ChampionGuide[] = [
       "orbe_infinito",
       "rabadon",
       "liandry",
-      "coroa_rainha"
+      "veu_banshee"
     ],
     "situationalItems": [
       {
@@ -14140,11 +14140,11 @@ export const FULL_ROSTER: ChampionGuide[] = [
           "archetypeColor": "#FB7185"
         },
         {
-          "championName": "Vex",
-          "championId": "vex",
+          "championName": "Lissandra",
+          "championId": "lissandra",
           "lane": "meio",
           "advantage": "fraco",
-          "reason": "Vex costuma punir erros de posicionamento e vence trocas prolongadas contra Orianna.",
+          "reason": "Lissandra costuma punir erros de posicionamento e vence trocas prolongadas contra Orianna.",
           "tip": "Jogue com paciência perto da torre e peça apoio do caçador antes de avançar.",
           "archetypeColor": "#FB7185"
         },
@@ -14312,11 +14312,11 @@ export const FULL_ROSTER: ChampionGuide[] = [
           "archetypeColor": "#FB7185"
         },
         {
-          "championName": "Renekton",
-          "championId": "renekton",
+          "championName": "Urgot",
+          "championId": "urgot",
           "lane": "barao",
           "advantage": "fraco",
-          "reason": "Renekton costuma punir erros de posicionamento e vence trocas prolongadas contra Ornn.",
+          "reason": "Urgot costuma punir erros de posicionamento e vence trocas prolongadas contra Ornn.",
           "tip": "Jogue com paciência perto da torre e peça apoio do caçador antes de avançar.",
           "archetypeColor": "#FB7185"
         },
@@ -14489,11 +14489,11 @@ export const FULL_ROSTER: ChampionGuide[] = [
           "archetypeColor": "#FB7185"
         },
         {
-          "championName": "Yasuo",
-          "championId": "yasuo",
+          "championName": "Mel",
+          "championId": "mel",
           "lane": "meio",
           "advantage": "fraco",
-          "reason": "Yasuo costuma punir erros de posicionamento e vence trocas prolongadas contra Pantheon.",
+          "reason": "Mel costuma punir erros de posicionamento e vence trocas prolongadas contra Pantheon.",
           "tip": "Jogue com paciência perto da torre e peça apoio do caçador antes de avançar.",
           "archetypeColor": "#FB7185"
         },
@@ -14662,11 +14662,11 @@ export const FULL_ROSTER: ChampionGuide[] = [
           "archetypeColor": "#FB7185"
         },
         {
-          "championName": "Kayle",
-          "championId": "kayle",
+          "championName": "Aatrox",
+          "championId": "aatrox",
           "lane": "barao",
           "advantage": "fraco",
-          "reason": "Kayle costuma punir erros de posicionamento e vence trocas prolongadas contra Poppy.",
+          "reason": "Aatrox costuma punir erros de posicionamento e vence trocas prolongadas contra Poppy.",
           "tip": "Jogue com paciência perto da torre e peça apoio do caçador antes de avançar.",
           "archetypeColor": "#FB7185"
         },
@@ -14834,11 +14834,11 @@ export const FULL_ROSTER: ChampionGuide[] = [
           "archetypeColor": "#FB7185"
         },
         {
-          "championName": "Leona",
-          "championId": "leona",
+          "championName": "Alistar",
+          "championId": "alistar",
           "lane": "suporte",
           "advantage": "fraco",
-          "reason": "Leona costuma punir erros de posicionamento e vence trocas prolongadas contra Pyke.",
+          "reason": "Alistar costuma punir erros de posicionamento e vence trocas prolongadas contra Pyke.",
           "tip": "Jogue com paciência perto da torre e peça apoio do caçador antes de avançar.",
           "archetypeColor": "#FB7185"
         },
@@ -15010,11 +15010,11 @@ export const FULL_ROSTER: ChampionGuide[] = [
           "archetypeColor": "#FB7185"
         },
         {
-          "championName": "Blitzcrank",
-          "championId": "blitzcrank",
+          "championName": "Bardo",
+          "championId": "bardo",
           "lane": "suporte",
           "advantage": "fraco",
-          "reason": "Blitzcrank costuma punir erros de posicionamento e vence trocas prolongadas contra Rakan.",
+          "reason": "Bardo costuma punir erros de posicionamento e vence trocas prolongadas contra Rakan.",
           "tip": "Jogue com paciência perto da torre e peça apoio do caçador antes de avançar.",
           "archetypeColor": "#FB7185"
         },
@@ -15182,11 +15182,11 @@ export const FULL_ROSTER: ChampionGuide[] = [
           "archetypeColor": "#FB7185"
         },
         {
-          "championName": "Talon",
-          "championId": "talon",
+          "championName": "Nidalee",
+          "championId": "nidalee",
           "lane": "selva",
           "advantage": "fraco",
-          "reason": "Talon costuma punir erros de posicionamento e vence trocas prolongadas contra Rammus.",
+          "reason": "Nidalee costuma punir erros de posicionamento e vence trocas prolongadas contra Rammus.",
           "tip": "Jogue com paciência perto da torre e peça apoio do caçador antes de avançar.",
           "archetypeColor": "#FB7185"
         },
@@ -15354,11 +15354,11 @@ export const FULL_ROSTER: ChampionGuide[] = [
           "archetypeColor": "#FB7185"
         },
         {
-          "championName": "Vi",
-          "championId": "vi",
+          "championName": "Nocturne",
+          "championId": "nocturne",
           "lane": "selva",
           "advantage": "fraco",
-          "reason": "Vi costuma punir erros de posicionamento e vence trocas prolongadas contra Rek'Sai.",
+          "reason": "Nocturne costuma punir erros de posicionamento e vence trocas prolongadas contra Rek'Sai.",
           "tip": "Jogue com paciência perto da torre e peça apoio do caçador antes de avançar.",
           "archetypeColor": "#FB7185"
         },
@@ -15453,7 +15453,7 @@ export const FULL_ROSTER: ChampionGuide[] = [
     "runes": {
       "keystone": "pos_choque",
       "primary": [
-        "marca_fracos",
+        "ataque_sequencia",
         "lealdade",
         "perseveranca"
       ],
@@ -15526,11 +15526,11 @@ export const FULL_ROSTER: ChampionGuide[] = [
           "archetypeColor": "#FB7185"
         },
         {
-          "championName": "Thresh",
-          "championId": "thresh",
+          "championName": "Janna",
+          "championId": "janna",
           "lane": "suporte",
           "advantage": "fraco",
-          "reason": "Thresh costuma punir erros de posicionamento e vence trocas prolongadas contra Rell.",
+          "reason": "Janna costuma punir erros de posicionamento e vence trocas prolongadas contra Rell.",
           "tip": "Jogue com paciência perto da torre e peça apoio do caçador antes de avançar.",
           "archetypeColor": "#FB7185"
         },
@@ -15698,11 +15698,11 @@ export const FULL_ROSTER: ChampionGuide[] = [
           "archetypeColor": "#FB7185"
         },
         {
-          "championName": "Mordekaiser",
-          "championId": "mordekaiser",
+          "championName": "Fiora",
+          "championId": "fiora",
           "lane": "barao",
           "advantage": "fraco",
-          "reason": "Mordekaiser costuma punir erros de posicionamento e vence trocas prolongadas contra Renekton.",
+          "reason": "Fiora costuma punir erros de posicionamento e vence trocas prolongadas contra Renekton.",
           "tip": "Jogue com paciência perto da torre e peça apoio do caçador antes de avançar.",
           "archetypeColor": "#FB7185"
         },
@@ -15871,11 +15871,11 @@ export const FULL_ROSTER: ChampionGuide[] = [
           "archetypeColor": "#FB7185"
         },
         {
-          "championName": "Viego",
-          "championId": "viego",
+          "championName": "Talon",
+          "championId": "talon",
           "lane": "selva",
           "advantage": "fraco",
-          "reason": "Viego costuma punir erros de posicionamento e vence trocas prolongadas contra Rengar.",
+          "reason": "Talon costuma punir erros de posicionamento e vence trocas prolongadas contra Rengar.",
           "tip": "Jogue com paciência perto da torre e peça apoio do caçador antes de avançar.",
           "archetypeColor": "#FB7185"
         },
@@ -16048,11 +16048,11 @@ export const FULL_ROSTER: ChampionGuide[] = [
           "archetypeColor": "#FB7185"
         },
         {
-          "championName": "Shen",
-          "championId": "shen",
+          "championName": "Gnar",
+          "championId": "gnar",
           "lane": "barao",
           "advantage": "fraco",
-          "reason": "Shen costuma punir erros de posicionamento e vence trocas prolongadas contra Riven.",
+          "reason": "Gnar costuma punir erros de posicionamento e vence trocas prolongadas contra Riven.",
           "tip": "Jogue com paciência perto da torre e peça apoio do caçador antes de avançar.",
           "archetypeColor": "#FB7185"
         },
@@ -16141,7 +16141,7 @@ export const FULL_ROSTER: ChampionGuide[] = [
         "reason": "Se o inimigo curar muito."
       },
       {
-        "itemId": "coroa_rainha",
+        "itemId": "veu_banshee",
         "reason": "Mais segurança contra explosões."
       }
     ],
@@ -16221,11 +16221,11 @@ export const FULL_ROSTER: ChampionGuide[] = [
           "archetypeColor": "#FB7185"
         },
         {
-          "championName": "Shen",
-          "championId": "shen",
+          "championName": "Gragas",
+          "championId": "gragas",
           "lane": "barao",
           "advantage": "fraco",
-          "reason": "Shen costuma punir erros de posicionamento e vence trocas prolongadas contra Rumble.",
+          "reason": "Gragas costuma punir erros de posicionamento e vence trocas prolongadas contra Rumble.",
           "tip": "Jogue com paciência perto da torre e peça apoio do caçador antes de avançar.",
           "archetypeColor": "#FB7185"
         },
@@ -16305,7 +16305,7 @@ export const FULL_ROSTER: ChampionGuide[] = [
       "orbe_infinito",
       "rabadon",
       "liandry",
-      "coroa_rainha"
+      "veu_banshee"
     ],
     "situationalItems": [
       {
@@ -16393,11 +16393,11 @@ export const FULL_ROSTER: ChampionGuide[] = [
           "archetypeColor": "#FB7185"
         },
         {
-          "championName": "Fizz",
-          "championId": "fizz",
+          "championName": "Yone",
+          "championId": "yone",
           "lane": "meio",
           "advantage": "fraco",
-          "reason": "Fizz costuma punir erros de posicionamento e vence trocas prolongadas contra Ryze.",
+          "reason": "Yone costuma punir erros de posicionamento e vence trocas prolongadas contra Ryze.",
           "tip": "Jogue com paciência perto da torre e peça apoio do caçador antes de avançar.",
           "archetypeColor": "#FB7185"
         },
@@ -16565,11 +16565,11 @@ export const FULL_ROSTER: ChampionGuide[] = [
           "archetypeColor": "#FB7185"
         },
         {
-          "championName": "Jhin",
-          "championId": "jhin",
+          "championName": "Smolder",
+          "championId": "smolder",
           "lane": "dragao",
           "advantage": "fraco",
-          "reason": "Jhin costuma punir erros de posicionamento e vence trocas prolongadas contra Samira.",
+          "reason": "Smolder costuma punir erros de posicionamento e vence trocas prolongadas contra Samira.",
           "tip": "Jogue com paciência perto da torre e peça apoio do caçador antes de avançar.",
           "archetypeColor": "#FB7185"
         },
@@ -16738,11 +16738,11 @@ export const FULL_ROSTER: ChampionGuide[] = [
           "archetypeColor": "#FB7185"
         },
         {
-          "championName": "Nami",
-          "championId": "nami",
+          "championName": "Rell",
+          "championId": "rell",
           "lane": "suporte",
           "advantage": "fraco",
-          "reason": "Nami costuma punir erros de posicionamento e vence trocas prolongadas contra Senna.",
+          "reason": "Rell costuma punir erros de posicionamento e vence trocas prolongadas contra Senna.",
           "tip": "Jogue com paciência perto da torre e peça apoio do caçador antes de avançar.",
           "archetypeColor": "#FB7185"
         },
@@ -16823,7 +16823,7 @@ export const FULL_ROSTER: ChampionGuide[] = [
       "turibulo_ardente",
       "cajado_agua_fluida",
       "promessa_protetor",
-      "coroa_rainha"
+      "veu_banshee"
     ],
     "situationalItems": [
       {
@@ -16911,11 +16911,11 @@ export const FULL_ROSTER: ChampionGuide[] = [
           "archetypeColor": "#FB7185"
         },
         {
-          "championName": "Thresh",
-          "championId": "thresh",
+          "championName": "Rell",
+          "championId": "rell",
           "lane": "suporte",
           "advantage": "fraco",
-          "reason": "Thresh costuma punir erros de posicionamento e vence trocas prolongadas contra Seraphine.",
+          "reason": "Rell costuma punir erros de posicionamento e vence trocas prolongadas contra Seraphine.",
           "tip": "Jogue com paciência perto da torre e peça apoio do caçador antes de avançar.",
           "archetypeColor": "#FB7185"
         },
@@ -17084,11 +17084,11 @@ export const FULL_ROSTER: ChampionGuide[] = [
           "archetypeColor": "#FB7185"
         },
         {
-          "championName": "Rumble",
-          "championId": "rumble",
+          "championName": "Kayle",
+          "championId": "kayle",
           "lane": "barao",
           "advantage": "fraco",
-          "reason": "Rumble costuma punir erros de posicionamento e vence trocas prolongadas contra Sett.",
+          "reason": "Kayle costuma punir erros de posicionamento e vence trocas prolongadas contra Sett.",
           "tip": "Jogue com paciência perto da torre e peça apoio do caçador antes de avançar.",
           "archetypeColor": "#FB7185"
         },
@@ -17257,11 +17257,11 @@ export const FULL_ROSTER: ChampionGuide[] = [
           "archetypeColor": "#FB7185"
         },
         {
-          "championName": "Garen",
-          "championId": "garen",
+          "championName": "Ornn",
+          "championId": "ornn",
           "lane": "barao",
           "advantage": "fraco",
-          "reason": "Garen costuma punir erros de posicionamento e vence trocas prolongadas contra Shen.",
+          "reason": "Ornn costuma punir erros de posicionamento e vence trocas prolongadas contra Shen.",
           "tip": "Jogue com paciência perto da torre e peça apoio do caçador antes de avançar.",
           "archetypeColor": "#FB7185"
         },
@@ -17430,11 +17430,11 @@ export const FULL_ROSTER: ChampionGuide[] = [
           "archetypeColor": "#FB7185"
         },
         {
-          "championName": "Amumu",
-          "championId": "amumu",
+          "championName": "Kha'Zix",
+          "championId": "kha_zix",
           "lane": "selva",
           "advantage": "fraco",
-          "reason": "Amumu costuma punir erros de posicionamento e vence trocas prolongadas contra Shyvana.",
+          "reason": "Kha'Zix costuma punir erros de posicionamento e vence trocas prolongadas contra Shyvana.",
           "tip": "Jogue com paciência perto da torre e peça apoio do caçador antes de avançar.",
           "archetypeColor": "#FB7185"
         },
@@ -17514,7 +17514,7 @@ export const FULL_ROSTER: ChampionGuide[] = [
       "orbe_infinito",
       "rabadon",
       "liandry",
-      "coroa_rainha"
+      "veu_banshee"
     ],
     "situationalItems": [
       {
@@ -17602,11 +17602,11 @@ export const FULL_ROSTER: ChampionGuide[] = [
           "archetypeColor": "#FB7185"
         },
         {
-          "championName": "Kayle",
-          "championId": "kayle",
+          "championName": "Renekton",
+          "championId": "renekton",
           "lane": "barao",
           "advantage": "fraco",
-          "reason": "Kayle costuma punir erros de posicionamento e vence trocas prolongadas contra Singed.",
+          "reason": "Renekton costuma punir erros de posicionamento e vence trocas prolongadas contra Singed.",
           "tip": "Jogue com paciência perto da torre e peça apoio do caçador antes de avançar.",
           "archetypeColor": "#FB7185"
         },
@@ -17775,11 +17775,11 @@ export const FULL_ROSTER: ChampionGuide[] = [
           "archetypeColor": "#FB7185"
         },
         {
-          "championName": "Mordekaiser",
-          "championId": "mordekaiser",
+          "championName": "Riven",
+          "championId": "riven",
           "lane": "barao",
           "advantage": "fraco",
-          "reason": "Mordekaiser costuma punir erros de posicionamento e vence trocas prolongadas contra Sion.",
+          "reason": "Riven costuma punir erros de posicionamento e vence trocas prolongadas contra Sion.",
           "tip": "Jogue com paciência perto da torre e peça apoio do caçador antes de avançar.",
           "archetypeColor": "#FB7185"
         },
@@ -17947,11 +17947,11 @@ export const FULL_ROSTER: ChampionGuide[] = [
           "archetypeColor": "#FB7185"
         },
         {
-          "championName": "Samira",
-          "championId": "samira",
+          "championName": "Caitlyn",
+          "championId": "caitlyn",
           "lane": "dragao",
           "advantage": "fraco",
-          "reason": "Samira costuma punir erros de posicionamento e vence trocas prolongadas contra Sivir.",
+          "reason": "Caitlyn costuma punir erros de posicionamento e vence trocas prolongadas contra Sivir.",
           "tip": "Jogue com paciência perto da torre e peça apoio do caçador antes de avançar.",
           "archetypeColor": "#FB7185"
         },
@@ -18119,11 +18119,11 @@ export const FULL_ROSTER: ChampionGuide[] = [
           "archetypeColor": "#FB7185"
         },
         {
-          "championName": "Vi",
-          "championId": "vi",
+          "championName": "Lillia",
+          "championId": "lillia",
           "lane": "selva",
           "advantage": "fraco",
-          "reason": "Vi costuma punir erros de posicionamento e vence trocas prolongadas contra Skarner.",
+          "reason": "Lillia costuma punir erros de posicionamento e vence trocas prolongadas contra Skarner.",
           "tip": "Jogue com paciência perto da torre e peça apoio do caçador antes de avançar.",
           "archetypeColor": "#FB7185"
         },
@@ -18292,11 +18292,11 @@ export const FULL_ROSTER: ChampionGuide[] = [
           "archetypeColor": "#FB7185"
         },
         {
-          "championName": "Twitch",
-          "championId": "twitch",
+          "championName": "Draven",
+          "championId": "draven",
           "lane": "dragao",
           "advantage": "fraco",
-          "reason": "Twitch costuma punir erros de posicionamento e vence trocas prolongadas contra Smolder.",
+          "reason": "Draven costuma punir erros de posicionamento e vence trocas prolongadas contra Smolder.",
           "tip": "Jogue com paciência perto da torre e peça apoio do caçador antes de avançar.",
           "archetypeColor": "#FB7185"
         },
@@ -18376,7 +18376,7 @@ export const FULL_ROSTER: ChampionGuide[] = [
       "turibulo_ardente",
       "cajado_agua_fluida",
       "promessa_protetor",
-      "coroa_rainha"
+      "veu_banshee"
     ],
     "situationalItems": [
       {
@@ -18464,11 +18464,11 @@ export const FULL_ROSTER: ChampionGuide[] = [
           "archetypeColor": "#FB7185"
         },
         {
-          "championName": "Zilean",
-          "championId": "zilean",
+          "championName": "Janna",
+          "championId": "janna",
           "lane": "suporte",
           "advantage": "fraco",
-          "reason": "Zilean costuma punir erros de posicionamento e vence trocas prolongadas contra Sona.",
+          "reason": "Janna costuma punir erros de posicionamento e vence trocas prolongadas contra Sona.",
           "tip": "Jogue com paciência perto da torre e peça apoio do caçador antes de avançar.",
           "archetypeColor": "#FB7185"
         },
@@ -18548,7 +18548,7 @@ export const FULL_ROSTER: ChampionGuide[] = [
       "turibulo_ardente",
       "cajado_agua_fluida",
       "promessa_protetor",
-      "coroa_rainha"
+      "veu_banshee"
     ],
     "situationalItems": [
       {
@@ -18636,11 +18636,11 @@ export const FULL_ROSTER: ChampionGuide[] = [
           "archetypeColor": "#FB7185"
         },
         {
-          "championName": "Maokai",
-          "championId": "maokai",
+          "championName": "Lulu",
+          "championId": "lulu",
           "lane": "suporte",
           "advantage": "fraco",
-          "reason": "Maokai costuma punir erros de posicionamento e vence trocas prolongadas contra Soraka.",
+          "reason": "Lulu costuma punir erros de posicionamento e vence trocas prolongadas contra Soraka.",
           "tip": "Jogue com paciência perto da torre e peça apoio do caçador antes de avançar.",
           "archetypeColor": "#FB7185"
         },
@@ -18721,7 +18721,7 @@ export const FULL_ROSTER: ChampionGuide[] = [
       "orbe_infinito",
       "rabadon",
       "liandry",
-      "coroa_rainha"
+      "veu_banshee"
     ],
     "situationalItems": [
       {
@@ -18809,11 +18809,11 @@ export const FULL_ROSTER: ChampionGuide[] = [
           "archetypeColor": "#FB7185"
         },
         {
-          "championName": "Pantheon",
-          "championId": "pantheon",
+          "championName": "Galio",
+          "championId": "galio",
           "lane": "meio",
           "advantage": "fraco",
-          "reason": "Pantheon costuma punir erros de posicionamento e vence trocas prolongadas contra Swain.",
+          "reason": "Galio costuma punir erros de posicionamento e vence trocas prolongadas contra Swain.",
           "tip": "Jogue com paciência perto da torre e peça apoio do caçador antes de avançar.",
           "archetypeColor": "#FB7185"
         },
@@ -18902,7 +18902,7 @@ export const FULL_ROSTER: ChampionGuide[] = [
         "reason": "Se o inimigo curar muito."
       },
       {
-        "itemId": "coroa_rainha",
+        "itemId": "veu_banshee",
         "reason": "Mais segurança contra explosões."
       }
     ],
@@ -18982,11 +18982,11 @@ export const FULL_ROSTER: ChampionGuide[] = [
           "archetypeColor": "#FB7185"
         },
         {
-          "championName": "Vladimir",
-          "championId": "vladimir",
+          "championName": "Heimerdinger",
+          "championId": "heimerdinger",
           "lane": "meio",
           "advantage": "fraco",
-          "reason": "Vladimir costuma punir erros de posicionamento e vence trocas prolongadas contra Sylas.",
+          "reason": "Heimerdinger costuma punir erros de posicionamento e vence trocas prolongadas contra Sylas.",
           "tip": "Jogue com paciência perto da torre e peça apoio do caçador antes de avançar.",
           "archetypeColor": "#FB7185"
         },
@@ -19066,7 +19066,7 @@ export const FULL_ROSTER: ChampionGuide[] = [
       "orbe_infinito",
       "rabadon",
       "liandry",
-      "coroa_rainha"
+      "veu_banshee"
     ],
     "situationalItems": [
       {
@@ -19154,11 +19154,11 @@ export const FULL_ROSTER: ChampionGuide[] = [
           "archetypeColor": "#FB7185"
         },
         {
-          "championName": "Mel",
-          "championId": "mel",
+          "championName": "Kassadin",
+          "championId": "kassadin",
           "lane": "meio",
           "advantage": "fraco",
-          "reason": "Mel costuma punir erros de posicionamento e vence trocas prolongadas contra Syndra.",
+          "reason": "Kassadin costuma punir erros de posicionamento e vence trocas prolongadas contra Syndra.",
           "tip": "Jogue com paciência perto da torre e peça apoio do caçador antes de avançar.",
           "archetypeColor": "#FB7185"
         },
@@ -19239,7 +19239,7 @@ export const FULL_ROSTER: ChampionGuide[] = [
       "orbe_infinito",
       "rabadon",
       "liandry",
-      "coroa_rainha"
+      "veu_banshee"
     ],
     "situationalItems": [
       {
@@ -19327,11 +19327,11 @@ export const FULL_ROSTER: ChampionGuide[] = [
           "archetypeColor": "#FB7185"
         },
         {
-          "championName": "Yone",
-          "championId": "yone",
+          "championName": "Irelia",
+          "championId": "irelia",
           "lane": "meio",
           "advantage": "fraco",
-          "reason": "Yone costuma punir erros de posicionamento e vence trocas prolongadas contra Taliyah.",
+          "reason": "Irelia costuma punir erros de posicionamento e vence trocas prolongadas contra Taliyah.",
           "tip": "Jogue com paciência perto da torre e peça apoio do caçador antes de avançar.",
           "archetypeColor": "#FB7185"
         },
@@ -19500,11 +19500,11 @@ export const FULL_ROSTER: ChampionGuide[] = [
           "archetypeColor": "#FB7185"
         },
         {
-          "championName": "Vi",
-          "championId": "vi",
+          "championName": "Warwick",
+          "championId": "warwick",
           "lane": "selva",
           "advantage": "fraco",
-          "reason": "Vi costuma punir erros de posicionamento e vence trocas prolongadas contra Talon.",
+          "reason": "Warwick costuma punir erros de posicionamento e vence trocas prolongadas contra Talon.",
           "tip": "Jogue com paciência perto da torre e peça apoio do caçador antes de avançar.",
           "archetypeColor": "#FB7185"
         },
@@ -19673,11 +19673,11 @@ export const FULL_ROSTER: ChampionGuide[] = [
           "archetypeColor": "#FB7185"
         },
         {
-          "championName": "Malphite",
-          "championId": "malphite",
+          "championName": "Ambessa",
+          "championId": "ambessa",
           "lane": "barao",
           "advantage": "fraco",
-          "reason": "Malphite costuma punir erros de posicionamento e vence trocas prolongadas contra Teemo.",
+          "reason": "Ambessa costuma punir erros de posicionamento e vence trocas prolongadas contra Teemo.",
           "tip": "Jogue com paciência perto da torre e peça apoio do caçador antes de avançar.",
           "archetypeColor": "#FB7185"
         },
@@ -19772,7 +19772,7 @@ export const FULL_ROSTER: ChampionGuide[] = [
     "runes": {
       "keystone": "pos_choque",
       "primary": [
-        "marca_fracos",
+        "ataque_sequencia",
         "lealdade",
         "perseveranca"
       ],
@@ -19789,7 +19789,7 @@ export const FULL_ROSTER: ChampionGuide[] = [
         "key": "2",
         "name": "Passagem Sombria",
         "priority": 2,
-        "description": "Thresh arremessa uma lanterna que protege Campeões aliados próximos contra danos. Aliados podem clicar na lanterna para avançar na direção…"
+        "description": "Thresh arremessa uma lanterna que protege Campeões aliados próximos contra danos. Aliados podem tocar na lanterna para avançar na direção…"
       },
       {
         "key": "3",
@@ -19845,11 +19845,11 @@ export const FULL_ROSTER: ChampionGuide[] = [
           "archetypeColor": "#FB7185"
         },
         {
-          "championName": "Alistar",
-          "championId": "alistar",
+          "championName": "Rakan",
+          "championId": "rakan",
           "lane": "suporte",
           "advantage": "fraco",
-          "reason": "Alistar costuma punir erros de posicionamento e vence trocas prolongadas contra Thresh.",
+          "reason": "Rakan costuma punir erros de posicionamento e vence trocas prolongadas contra Thresh.",
           "tip": "Jogue com paciência perto da torre e peça apoio do caçador antes de avançar.",
           "archetypeColor": "#FB7185"
         },
@@ -20018,11 +20018,11 @@ export const FULL_ROSTER: ChampionGuide[] = [
           "archetypeColor": "#FB7185"
         },
         {
-          "championName": "Vayne",
-          "championId": "vayne",
+          "championName": "Varus",
+          "championId": "varus",
           "lane": "dragao",
           "advantage": "fraco",
-          "reason": "Vayne costuma punir erros de posicionamento e vence trocas prolongadas contra Tristana.",
+          "reason": "Varus costuma punir erros de posicionamento e vence trocas prolongadas contra Tristana.",
           "tip": "Jogue com paciência perto da torre e peça apoio do caçador antes de avançar.",
           "archetypeColor": "#FB7185"
         },
@@ -20195,11 +20195,11 @@ export const FULL_ROSTER: ChampionGuide[] = [
           "archetypeColor": "#FB7185"
         },
         {
-          "championName": "Aatrox",
-          "championId": "aatrox",
+          "championName": "Fiora",
+          "championId": "fiora",
           "lane": "barao",
           "advantage": "fraco",
-          "reason": "Aatrox costuma punir erros de posicionamento e vence trocas prolongadas contra Tryndamere.",
+          "reason": "Fiora costuma punir erros de posicionamento e vence trocas prolongadas contra Tryndamere.",
           "tip": "Jogue com paciência perto da torre e peça apoio do caçador antes de avançar.",
           "archetypeColor": "#FB7185"
         },
@@ -20367,11 +20367,11 @@ export const FULL_ROSTER: ChampionGuide[] = [
           "archetypeColor": "#FB7185"
         },
         {
-          "championName": "Zoe",
-          "championId": "zoe",
+          "championName": "Norra",
+          "championId": "norra",
           "lane": "meio",
           "advantage": "fraco",
-          "reason": "Zoe costuma punir erros de posicionamento e vence trocas prolongadas contra Twisted Fate.",
+          "reason": "Norra costuma punir erros de posicionamento e vence trocas prolongadas contra Twisted Fate.",
           "tip": "Jogue com paciência perto da torre e peça apoio do caçador antes de avançar.",
           "archetypeColor": "#FB7185"
         },
@@ -20540,11 +20540,11 @@ export const FULL_ROSTER: ChampionGuide[] = [
           "archetypeColor": "#FB7185"
         },
         {
-          "championName": "Jhin",
-          "championId": "jhin",
+          "championName": "Yunara",
+          "championId": "yunara",
           "lane": "dragao",
           "advantage": "fraco",
-          "reason": "Jhin costuma punir erros de posicionamento e vence trocas prolongadas contra Twitch.",
+          "reason": "Yunara costuma punir erros de posicionamento e vence trocas prolongadas contra Twitch.",
           "tip": "Jogue com paciência perto da torre e peça apoio do caçador antes de avançar.",
           "archetypeColor": "#FB7185"
         },
@@ -20712,11 +20712,11 @@ export const FULL_ROSTER: ChampionGuide[] = [
           "archetypeColor": "#FB7185"
         },
         {
-          "championName": "Fiora",
-          "championId": "fiora",
+          "championName": "Jayce",
+          "championId": "jayce",
           "lane": "barao",
           "advantage": "fraco",
-          "reason": "Fiora costuma punir erros de posicionamento e vence trocas prolongadas contra Urgot.",
+          "reason": "Jayce costuma punir erros de posicionamento e vence trocas prolongadas contra Urgot.",
           "tip": "Jogue com paciência perto da torre e peça apoio do caçador antes de avançar.",
           "archetypeColor": "#FB7185"
         },
@@ -20885,11 +20885,11 @@ export const FULL_ROSTER: ChampionGuide[] = [
           "archetypeColor": "#FB7185"
         },
         {
-          "championName": "Twitch",
-          "championId": "twitch",
+          "championName": "Corki",
+          "championId": "corki",
           "lane": "dragao",
           "advantage": "fraco",
-          "reason": "Twitch costuma punir erros de posicionamento e vence trocas prolongadas contra Varus.",
+          "reason": "Corki costuma punir erros de posicionamento e vence trocas prolongadas contra Varus.",
           "tip": "Jogue com paciência perto da torre e peça apoio do caçador antes de avançar.",
           "archetypeColor": "#FB7185"
         },
@@ -21058,11 +21058,11 @@ export const FULL_ROSTER: ChampionGuide[] = [
           "archetypeColor": "#FB7185"
         },
         {
-          "championName": "Draven",
-          "championId": "draven",
+          "championName": "Ezreal",
+          "championId": "ezreal",
           "lane": "dragao",
           "advantage": "fraco",
-          "reason": "Draven costuma punir erros de posicionamento e vence trocas prolongadas contra Vayne.",
+          "reason": "Ezreal costuma punir erros de posicionamento e vence trocas prolongadas contra Vayne.",
           "tip": "Jogue com paciência perto da torre e peça apoio do caçador antes de avançar.",
           "archetypeColor": "#FB7185"
         },
@@ -21142,7 +21142,7 @@ export const FULL_ROSTER: ChampionGuide[] = [
       "orbe_infinito",
       "rabadon",
       "liandry",
-      "coroa_rainha"
+      "veu_banshee"
     ],
     "situationalItems": [
       {
@@ -21230,11 +21230,11 @@ export const FULL_ROSTER: ChampionGuide[] = [
           "archetypeColor": "#FB7185"
         },
         {
-          "championName": "Zyra",
-          "championId": "zyra",
+          "championName": "Sylas",
+          "championId": "sylas",
           "lane": "meio",
           "advantage": "fraco",
-          "reason": "Zyra costuma punir erros de posicionamento e vence trocas prolongadas contra Veigar.",
+          "reason": "Sylas costuma punir erros de posicionamento e vence trocas prolongadas contra Veigar.",
           "tip": "Jogue com paciência perto da torre e peça apoio do caçador antes de avançar.",
           "archetypeColor": "#FB7185"
         },
@@ -21315,7 +21315,7 @@ export const FULL_ROSTER: ChampionGuide[] = [
       "orbe_infinito",
       "rabadon",
       "liandry",
-      "coroa_rainha"
+      "veu_banshee"
     ],
     "situationalItems": [
       {
@@ -21403,11 +21403,11 @@ export const FULL_ROSTER: ChampionGuide[] = [
           "archetypeColor": "#FB7185"
         },
         {
-          "championName": "Fizz",
-          "championId": "fizz",
+          "championName": "Vex",
+          "championId": "vex",
           "lane": "meio",
           "advantage": "fraco",
-          "reason": "Fizz costuma punir erros de posicionamento e vence trocas prolongadas contra Vel'Koz.",
+          "reason": "Vex costuma punir erros de posicionamento e vence trocas prolongadas contra Vel'Koz.",
           "tip": "Jogue com paciência perto da torre e peça apoio do caçador antes de avançar.",
           "archetypeColor": "#FB7185"
         },
@@ -21487,7 +21487,7 @@ export const FULL_ROSTER: ChampionGuide[] = [
       "orbe_infinito",
       "rabadon",
       "liandry",
-      "coroa_rainha"
+      "veu_banshee"
     ],
     "situationalItems": [
       {
@@ -21575,11 +21575,11 @@ export const FULL_ROSTER: ChampionGuide[] = [
           "archetypeColor": "#FB7185"
         },
         {
-          "championName": "Aurelion Sol",
-          "championId": "aurelion_sol",
+          "championName": "Veigar",
+          "championId": "veigar",
           "lane": "meio",
           "advantage": "fraco",
-          "reason": "Aurelion Sol costuma punir erros de posicionamento e vence trocas prolongadas contra Vex.",
+          "reason": "Veigar costuma punir erros de posicionamento e vence trocas prolongadas contra Vex.",
           "tip": "Jogue com paciência perto da torre e peça apoio do caçador antes de avançar.",
           "archetypeColor": "#FB7185"
         },
@@ -21751,11 +21751,11 @@ export const FULL_ROSTER: ChampionGuide[] = [
           "archetypeColor": "#FB7185"
         },
         {
-          "championName": "Nocturne",
-          "championId": "nocturne",
+          "championName": "Rammus",
+          "championId": "rammus",
           "lane": "selva",
           "advantage": "fraco",
-          "reason": "Nocturne costuma punir erros de posicionamento e vence trocas prolongadas contra Vi.",
+          "reason": "Rammus costuma punir erros de posicionamento e vence trocas prolongadas contra Vi.",
           "tip": "Jogue com paciência perto da torre e peça apoio do caçador antes de avançar.",
           "archetypeColor": "#FB7185"
         },
@@ -21927,11 +21927,11 @@ export const FULL_ROSTER: ChampionGuide[] = [
           "archetypeColor": "#FB7185"
         },
         {
-          "championName": "Rek'Sai",
-          "championId": "rek_sai",
+          "championName": "Rammus",
+          "championId": "rammus",
           "lane": "selva",
           "advantage": "fraco",
-          "reason": "Rek'Sai costuma punir erros de posicionamento e vence trocas prolongadas contra Viego.",
+          "reason": "Rammus costuma punir erros de posicionamento e vence trocas prolongadas contra Viego.",
           "tip": "Jogue com paciência perto da torre e peça apoio do caçador antes de avançar.",
           "archetypeColor": "#FB7185"
         },
@@ -22011,7 +22011,7 @@ export const FULL_ROSTER: ChampionGuide[] = [
       "orbe_infinito",
       "rabadon",
       "liandry",
-      "coroa_rainha"
+      "veu_banshee"
     ],
     "situationalItems": [
       {
@@ -22099,11 +22099,11 @@ export const FULL_ROSTER: ChampionGuide[] = [
           "archetypeColor": "#FB7185"
         },
         {
-          "championName": "Yasuo",
-          "championId": "yasuo",
+          "championName": "Vladimir",
+          "championId": "vladimir",
           "lane": "meio",
           "advantage": "fraco",
-          "reason": "Yasuo costuma punir erros de posicionamento e vence trocas prolongadas contra Viktor.",
+          "reason": "Vladimir costuma punir erros de posicionamento e vence trocas prolongadas contra Viktor.",
           "tip": "Jogue com paciência perto da torre e peça apoio do caçador antes de avançar.",
           "archetypeColor": "#FB7185"
         },
@@ -22184,7 +22184,7 @@ export const FULL_ROSTER: ChampionGuide[] = [
       "orbe_infinito",
       "rabadon",
       "liandry",
-      "coroa_rainha"
+      "veu_banshee"
     ],
     "situationalItems": [
       {
@@ -22272,11 +22272,11 @@ export const FULL_ROSTER: ChampionGuide[] = [
           "archetypeColor": "#FB7185"
         },
         {
-          "championName": "Twisted Fate",
-          "championId": "twisted_fate",
+          "championName": "Zed",
+          "championId": "zed",
           "lane": "meio",
           "advantage": "fraco",
-          "reason": "Twisted Fate costuma punir erros de posicionamento e vence trocas prolongadas contra Vladimir.",
+          "reason": "Zed costuma punir erros de posicionamento e vence trocas prolongadas contra Vladimir.",
           "tip": "Jogue com paciência perto da torre e peça apoio do caçador antes de avançar.",
           "archetypeColor": "#FB7185"
         },
@@ -22445,11 +22445,11 @@ export const FULL_ROSTER: ChampionGuide[] = [
           "archetypeColor": "#FB7185"
         },
         {
-          "championName": "Aatrox",
-          "championId": "aatrox",
+          "championName": "Olaf",
+          "championId": "olaf",
           "lane": "barao",
           "advantage": "fraco",
-          "reason": "Aatrox costuma punir erros de posicionamento e vence trocas prolongadas contra Volibear.",
+          "reason": "Olaf costuma punir erros de posicionamento e vence trocas prolongadas contra Volibear.",
           "tip": "Jogue com paciência perto da torre e peça apoio do caçador antes de avançar.",
           "archetypeColor": "#FB7185"
         },
@@ -22618,11 +22618,11 @@ export const FULL_ROSTER: ChampionGuide[] = [
           "archetypeColor": "#FB7185"
         },
         {
-          "championName": "Viego",
-          "championId": "viego",
+          "championName": "Talon",
+          "championId": "talon",
           "lane": "selva",
           "advantage": "fraco",
-          "reason": "Viego costuma punir erros de posicionamento e vence trocas prolongadas contra Warwick.",
+          "reason": "Talon costuma punir erros de posicionamento e vence trocas prolongadas contra Warwick.",
           "tip": "Jogue com paciência perto da torre e peça apoio do caçador antes de avançar.",
           "archetypeColor": "#FB7185"
         },
@@ -22791,11 +22791,11 @@ export const FULL_ROSTER: ChampionGuide[] = [
           "archetypeColor": "#FB7185"
         },
         {
-          "championName": "Kayle",
-          "championId": "kayle",
+          "championName": "Rumble",
+          "championId": "rumble",
           "lane": "barao",
           "advantage": "fraco",
-          "reason": "Kayle costuma punir erros de posicionamento e vence trocas prolongadas contra Wukong.",
+          "reason": "Rumble costuma punir erros de posicionamento e vence trocas prolongadas contra Wukong.",
           "tip": "Jogue com paciência perto da torre e peça apoio do caçador antes de avançar.",
           "archetypeColor": "#FB7185"
         },
@@ -22963,11 +22963,11 @@ export const FULL_ROSTER: ChampionGuide[] = [
           "archetypeColor": "#FB7185"
         },
         {
-          "championName": "Twitch",
-          "championId": "twitch",
+          "championName": "Varus",
+          "championId": "varus",
           "lane": "dragao",
           "advantage": "fraco",
-          "reason": "Twitch costuma punir erros de posicionamento e vence trocas prolongadas contra Xayah.",
+          "reason": "Varus costuma punir erros de posicionamento e vence trocas prolongadas contra Xayah.",
           "tip": "Jogue com paciência perto da torre e peça apoio do caçador antes de avançar.",
           "archetypeColor": "#FB7185"
         },
@@ -23135,11 +23135,11 @@ export const FULL_ROSTER: ChampionGuide[] = [
           "archetypeColor": "#FB7185"
         },
         {
-          "championName": "Kayn",
-          "championId": "kayn",
+          "championName": "Fiddlesticks",
+          "championId": "fiddlesticks",
           "lane": "selva",
           "advantage": "fraco",
-          "reason": "Kayn costuma punir erros de posicionamento e vence trocas prolongadas contra Xin Zhao.",
+          "reason": "Fiddlesticks costuma punir erros de posicionamento e vence trocas prolongadas contra Xin Zhao.",
           "tip": "Jogue com paciência perto da torre e peça apoio do caçador antes de avançar.",
           "archetypeColor": "#FB7185"
         },
@@ -23312,11 +23312,11 @@ export const FULL_ROSTER: ChampionGuide[] = [
           "archetypeColor": "#FB7185"
         },
         {
-          "championName": "Zoe",
-          "championId": "zoe",
+          "championName": "Aurelion Sol",
+          "championId": "aurelion_sol",
           "lane": "meio",
           "advantage": "fraco",
-          "reason": "Zoe costuma punir erros de posicionamento e vence trocas prolongadas contra Yasuo.",
+          "reason": "Aurelion Sol costuma punir erros de posicionamento e vence trocas prolongadas contra Yasuo.",
           "tip": "Jogue com paciência perto da torre e peça apoio do caçador antes de avançar.",
           "archetypeColor": "#FB7185"
         },
@@ -23489,11 +23489,11 @@ export const FULL_ROSTER: ChampionGuide[] = [
           "archetypeColor": "#FB7185"
         },
         {
-          "championName": "Vladimir",
-          "championId": "vladimir",
+          "championName": "Aurelion Sol",
+          "championId": "aurelion_sol",
           "lane": "meio",
           "advantage": "fraco",
-          "reason": "Vladimir costuma punir erros de posicionamento e vence trocas prolongadas contra Yone.",
+          "reason": "Aurelion Sol costuma punir erros de posicionamento e vence trocas prolongadas contra Yone.",
           "tip": "Jogue com paciência perto da torre e peça apoio do caçador antes de avançar.",
           "archetypeColor": "#FB7185"
         },
@@ -23661,11 +23661,11 @@ export const FULL_ROSTER: ChampionGuide[] = [
           "archetypeColor": "#FB7185"
         },
         {
-          "championName": "Corki",
-          "championId": "corki",
+          "championName": "Ashe",
+          "championId": "ashe",
           "lane": "dragao",
           "advantage": "fraco",
-          "reason": "Corki costuma punir erros de posicionamento e vence trocas prolongadas contra Yunara.",
+          "reason": "Ashe costuma punir erros de posicionamento e vence trocas prolongadas contra Yunara.",
           "tip": "Jogue com paciência perto da torre e peça apoio do caçador antes de avançar.",
           "archetypeColor": "#FB7185"
         },
@@ -23745,7 +23745,7 @@ export const FULL_ROSTER: ChampionGuide[] = [
       "turibulo_ardente",
       "cajado_agua_fluida",
       "promessa_protetor",
-      "coroa_rainha"
+      "veu_banshee"
     ],
     "situationalItems": [
       {
@@ -23833,11 +23833,11 @@ export const FULL_ROSTER: ChampionGuide[] = [
           "archetypeColor": "#FB7185"
         },
         {
-          "championName": "Blitzcrank",
-          "championId": "blitzcrank",
+          "championName": "Bardo",
+          "championId": "bardo",
           "lane": "suporte",
           "advantage": "fraco",
-          "reason": "Blitzcrank costuma punir erros de posicionamento e vence trocas prolongadas contra Yuumi.",
+          "reason": "Bardo costuma punir erros de posicionamento e vence trocas prolongadas contra Yuumi.",
           "tip": "Jogue com paciência perto da torre e peça apoio do caçador antes de avançar.",
           "archetypeColor": "#FB7185"
         },
@@ -24006,11 +24006,11 @@ export const FULL_ROSTER: ChampionGuide[] = [
           "archetypeColor": "#FB7185"
         },
         {
-          "championName": "Taliyah",
-          "championId": "taliyah",
+          "championName": "Diana",
+          "championId": "diana",
           "lane": "meio",
           "advantage": "fraco",
-          "reason": "Taliyah costuma punir erros de posicionamento e vence trocas prolongadas contra Zed.",
+          "reason": "Diana costuma punir erros de posicionamento e vence trocas prolongadas contra Zed.",
           "tip": "Jogue com paciência perto da torre e peça apoio do caçador antes de avançar.",
           "archetypeColor": "#FB7185"
         },
@@ -24178,11 +24178,11 @@ export const FULL_ROSTER: ChampionGuide[] = [
           "archetypeColor": "#FB7185"
         },
         {
-          "championName": "Kalista",
-          "championId": "kalista",
+          "championName": "Jinx",
+          "championId": "jinx",
           "lane": "dragao",
           "advantage": "fraco",
-          "reason": "Kalista costuma punir erros de posicionamento e vence trocas prolongadas contra Zeri.",
+          "reason": "Jinx costuma punir erros de posicionamento e vence trocas prolongadas contra Zeri.",
           "tip": "Jogue com paciência perto da torre e peça apoio do caçador antes de avançar.",
           "archetypeColor": "#FB7185"
         },
@@ -24262,7 +24262,7 @@ export const FULL_ROSTER: ChampionGuide[] = [
       "orbe_infinito",
       "rabadon",
       "liandry",
-      "coroa_rainha"
+      "veu_banshee"
     ],
     "situationalItems": [
       {
@@ -24350,11 +24350,11 @@ export const FULL_ROSTER: ChampionGuide[] = [
           "archetypeColor": "#FB7185"
         },
         {
-          "championName": "Swain",
-          "championId": "swain",
+          "championName": "Fizz",
+          "championId": "fizz",
           "lane": "meio",
           "advantage": "fraco",
-          "reason": "Swain costuma punir erros de posicionamento e vence trocas prolongadas contra Ziggs.",
+          "reason": "Fizz costuma punir erros de posicionamento e vence trocas prolongadas contra Ziggs.",
           "tip": "Jogue com paciência perto da torre e peça apoio do caçador antes de avançar.",
           "archetypeColor": "#FB7185"
         },
@@ -24435,7 +24435,7 @@ export const FULL_ROSTER: ChampionGuide[] = [
       "turibulo_ardente",
       "cajado_agua_fluida",
       "promessa_protetor",
-      "coroa_rainha"
+      "veu_banshee"
     ],
     "situationalItems": [
       {
@@ -24523,11 +24523,11 @@ export const FULL_ROSTER: ChampionGuide[] = [
           "archetypeColor": "#FB7185"
         },
         {
-          "championName": "Nami",
-          "championId": "nami",
+          "championName": "Leona",
+          "championId": "leona",
           "lane": "suporte",
           "advantage": "fraco",
-          "reason": "Nami costuma punir erros de posicionamento e vence trocas prolongadas contra Zilean.",
+          "reason": "Leona costuma punir erros de posicionamento e vence trocas prolongadas contra Zilean.",
           "tip": "Jogue com paciência perto da torre e peça apoio do caçador antes de avançar.",
           "archetypeColor": "#FB7185"
         },
@@ -24607,7 +24607,7 @@ export const FULL_ROSTER: ChampionGuide[] = [
       "orbe_infinito",
       "rabadon",
       "liandry",
-      "coroa_rainha"
+      "veu_banshee"
     ],
     "situationalItems": [
       {
@@ -24695,11 +24695,11 @@ export const FULL_ROSTER: ChampionGuide[] = [
           "archetypeColor": "#FB7185"
         },
         {
-          "championName": "Zyra",
-          "championId": "zyra",
+          "championName": "Hwei",
+          "championId": "hwei",
           "lane": "meio",
           "advantage": "fraco",
-          "reason": "Zyra costuma punir erros de posicionamento e vence trocas prolongadas contra Zoe.",
+          "reason": "Hwei costuma punir erros de posicionamento e vence trocas prolongadas contra Zoe.",
           "tip": "Jogue com paciência perto da torre e peça apoio do caçador antes de avançar.",
           "archetypeColor": "#FB7185"
         },
@@ -24780,7 +24780,7 @@ export const FULL_ROSTER: ChampionGuide[] = [
       "orbe_infinito",
       "rabadon",
       "liandry",
-      "coroa_rainha"
+      "veu_banshee"
     ],
     "situationalItems": [
       {
@@ -24868,11 +24868,11 @@ export const FULL_ROSTER: ChampionGuide[] = [
           "archetypeColor": "#FB7185"
         },
         {
-          "championName": "Aurora",
-          "championId": "aurora",
+          "championName": "Katarina",
+          "championId": "katarina",
           "lane": "meio",
           "advantage": "fraco",
-          "reason": "Aurora costuma punir erros de posicionamento e vence trocas prolongadas contra Zyra.",
+          "reason": "Katarina costuma punir erros de posicionamento e vence trocas prolongadas contra Zyra.",
           "tip": "Jogue com paciência perto da torre e peça apoio do caçador antes de avançar.",
           "archetypeColor": "#FB7185"
         },

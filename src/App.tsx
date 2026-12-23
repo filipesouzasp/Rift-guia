@@ -24,11 +24,15 @@ import { CounterPickerView } from './components/CounterPickerView';
 import { ItemsCatalogView } from './components/ItemsCatalogView';
 import { MiniGuideView } from './components/MiniGuideView';
 import { InstallAppStrip } from './components/InstallAppBanner';
+import { AffiliateAccessoriesSection } from './components/AffiliateAccessoriesSection';
+import { AdSlot } from './components/AdSlot';
+import { PrivacyPolicyModal, CookieConsent } from './components/PrivacyPolicyModal';
 import { usePWAInstall } from './hooks/usePWAInstall';
 
 type AppPage = 'campeoes' | 'tierlist' | 'counters' | 'itens';
 
 const FAVORITES_KEY = 'riftguia_favoritos_v1';
+const COOKIE_CONSENT_KEY = 'riftguia_cookies_v2';
 const LANE_OPTIONS: ('todas' | Lane)[] = [
   'todas',
   'barao',
@@ -51,6 +55,25 @@ export default function App() {
   const [tierFilter, setTierFilter] = useState<'todos' | Tier>('todos');
   const [sortBy, setSortBy] = useState<'meta' | 'nome'>('meta');
   const [onlyFavorites, setOnlyFavorites] = useState(false);
+  const [privacyOpen, setPrivacyOpen] = useState(false);
+  const [cookieConsent, setCookieConsent] = useState<CookieConsent>(() => {
+    try {
+      const saved = localStorage.getItem(COOKIE_CONSENT_KEY);
+      if (saved === 'accepted' || saved === 'essential') return saved;
+    } catch {
+      // ignora erro de armazenamento local
+    }
+    return 'unset';
+  });
+
+  const updateCookieConsent = (next: CookieConsent) => {
+    setCookieConsent(next);
+    try {
+      localStorage.setItem(COOKIE_CONSENT_KEY, next);
+    } catch {
+      // ignora erro de armazenamento local
+    }
+  };
 
   const [favorites, setFavorites] = useState<string[]>(() => {
     try {
@@ -229,14 +252,21 @@ export default function App() {
       {/* CONTEÚDO PRINCIPAL */}
       <main className="flex-1">
         {selectedChampion ? (
-          <ChampionDetailView
-            champion={selectedChampion}
-            isFavorite={favorites.includes(selectedChampion.id)}
-            onToggleFavorite={toggleFavorite}
-            onBack={() => setSelectedChampion(null)}
-            onSelectChampion={openChampion}
-            onOpenMiniGuide={(champ) => setMiniGuideChampion(champ)}
-          />
+          <>
+            <ChampionDetailView
+              champion={selectedChampion}
+              isFavorite={favorites.includes(selectedChampion.id)}
+              onToggleFavorite={toggleFavorite}
+              onBack={() => setSelectedChampion(null)}
+              onSelectChampion={openChampion}
+              onOpenMiniGuide={(champ) => setMiniGuideChampion(champ)}
+            />
+            <AdSlot
+              slotKey="championBottom"
+              consentGranted={cookieConsent === 'accepted'}
+              className="pb-10"
+            />
+          </>
         ) : page === 'tierlist' ? (
           <TierListView champions={CHAMPIONS} onSelectChampion={openChampion} />
         ) : page === 'counters' ? (
@@ -316,7 +346,7 @@ export default function App() {
             </section>
 
             {/* FILTROS E GRADE DE CAMPEÕES */}
-            <section className="max-w-6xl mx-auto px-4 sm:px-6 py-8 pb-28 md:pb-16">
+            <section className="max-w-6xl mx-auto px-4 sm:px-6 pt-8 pb-4">
               {/* Faixa discreta: Instalar App + Modo Mini Guia */}
               <div className="mb-7">
                 <InstallAppStrip
@@ -550,17 +580,42 @@ export default function App() {
                 </div>
               )}
             </section>
+
+            {/* Espaço pronto para anúncio horizontal (oculto até ativação + consentimento) */}
+            <AdSlot
+              slotKey="homeHorizontal"
+              consentGranted={cookieConsent === 'accepted'}
+            />
+
+            {/* Seção discreta de acessórios para links de afiliados */}
+            <AffiliateAccessoriesSection />
           </>
         )}
       </main>
 
-      {/* RODAPÉ SIMPLES */}
-      <footer className="hidden md:block border-t border-white/[0.06] py-6">
-        <div className="max-w-6xl mx-auto px-6 flex flex-col sm:flex-row items-center justify-between gap-2 text-xs text-slate-400">
-          <span>
-            RiftGuia · Guia independente focado em League of Legends: Wild Rift (mobile)
-          </span>
-          <span className="font-mono tabular-nums">Meta referência · Patch 7.3</span>
+      {/* RODAPÉ COM AVISO RIOT GAMES (LEGAL JIBBER JABBER) E POLÍTICA DE PRIVACIDADE */}
+      <footer className="border-t border-white/[0.06] pt-6 pb-20 md:pb-6">
+        <div className="max-w-6xl mx-auto px-4 sm:px-6 flex flex-col gap-3 text-xs text-slate-400">
+          <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-2">
+            <span>
+              RiftGuia · Criado sob a política &ldquo;Legal Jibber Jabber&rdquo; da Riot Games.
+            </span>
+            <div className="flex flex-wrap items-center gap-3 shrink-0">
+              <button
+                onClick={() => setPrivacyOpen(true)}
+                className="text-slate-300 hover:text-[#E6B34B] transition-colors underline underline-offset-2 cursor-pointer"
+              >
+                Política de Privacidade e Cookies
+              </button>
+              <span aria-hidden="true" className="text-slate-600">
+                ·
+              </span>
+              <span className="font-mono tabular-nums">Patch 7.3</span>
+            </div>
+          </div>
+          <p className="text-[11px] text-slate-500 leading-relaxed">
+            Usa ativos de propriedade da Riot Games. A Riot Games não endossa nem patrocina este projeto. Taxas de vitória/escolha são estimativas de referência editorial. Links de acessórios são publicidade/afiliados sem custo extra para você.
+          </p>
         </div>
       </footer>
 
@@ -589,9 +644,55 @@ export default function App() {
           );
         })}
       </nav>
+      {/* Aviso de privacidade e escolha de cookies (padrão LGPD / ANPD) */}
+      {cookieConsent === 'unset' && (
+        <div
+          role="region"
+          aria-label="Aviso de privacidade e cookies"
+          className="fixed bottom-16 md:bottom-4 right-4 left-4 md:left-auto md:max-w-md z-40 rounded-2xl bg-[#121B2B]/95 backdrop-blur-md border border-white/12 p-4 shadow-xl"
+        >
+          <p className="text-xs text-slate-300 leading-relaxed mb-3">
+            Usamos armazenamento local essencial para salvar favoritos e modo offline. Você decide se permite cookies de anúncios quando forem ativados.{' '}
+            <button
+              onClick={() => setPrivacyOpen(true)}
+              className="text-[#E6B34B] underline underline-offset-2 cursor-pointer"
+            >
+              Ver política
+            </button>
+            .
+          </p>
+          <div className="grid grid-cols-2 gap-2">
+            <button
+              onClick={() => updateCookieConsent('essential')}
+              className="px-3 py-2 rounded-xl text-xs font-semibold text-white bg-[#182336] border border-white/15 hover:border-white/30 transition-colors min-h-[40px] cursor-pointer"
+            >
+              Apenas essenciais
+            </button>
+            <button
+              onClick={() => updateCookieConsent('accepted')}
+              className="px-3 py-2 rounded-xl text-xs font-semibold text-[#0B111C] bg-[#E6B34B] hover:bg-[#F0C466] transition-colors min-h-[40px] cursor-pointer"
+            >
+              Aceitar anúncios
+            </button>
+          </div>
+        </div>
+      )}
+
+      {/* Modal de Política de Privacidade e Aviso Legal */}
+      <PrivacyPolicyModal
+        open={privacyOpen}
+        onClose={() => setPrivacyOpen(false)}
+        cookieConsent={cookieConsent}
+        onChangeConsent={updateCookieConsent}
+      />
+
       {/* Aviso sutil de modo offline */}
       {!isOnline && (
-        <div className="fixed bottom-16 md:bottom-4 left-4 z-50 px-3.5 py-2 rounded-xl bg-[#182336] border border-[#E6B34B]/45 text-xs font-medium text-[#F5C45E] shadow-lg">
+        <div
+          className={`fixed left-4 z-50 px-3.5 py-2 rounded-xl bg-[#182336] border border-[#E6B34B]/45 text-xs font-medium text-[#F5C45E] shadow-lg ${
+            cookieConsent === 'unset' ? 'bottom-48 md:bottom-4' : 'bottom-16 md:bottom-4'
+          }`}
+        >
           Modo offline · exibindo dados salvos
         </div>
       )}

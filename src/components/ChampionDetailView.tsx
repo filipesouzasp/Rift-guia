@@ -156,10 +156,13 @@ export function ChampionDetailView({
                 </div>
               </div>
               <div className="hidden sm:block ml-auto text-right">
-                <div className="text-xs text-slate-400 mb-0.5">Meta Wild Rift</div>
+                <div className="text-xs text-slate-400 mb-0.5">Meta Wild Rift · Estimativa</div>
                 <div className="text-sm text-[#E6B34B] font-medium">{champion.patchNote}</div>
               </div>
             </div>
+            <p className="text-[11px] text-slate-500 mt-2">
+              Percentuais de vitória, escolha e banimento são estimativas de referência editorial (não dados em tempo real da Riot).
+            </p>
           </div>
         </div>
       </section>

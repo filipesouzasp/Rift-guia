@@ -429,7 +429,7 @@ const FEATURED_GUIDES: ChampionGuide[] = [
     ],
     weaknesses: [
       'Perde força no fim da partida se não abrir vantagem cedo',
-      'Precisa acertar o Q (Habilidade 1) para iniciar bem',
+      'Precisa acertar a Onda Sônica (Habilidade 1) para iniciar bem',
     ],
     spells: ['flash', 'golpear'],
     boots: 'botas_lucidez',
@@ -688,7 +688,7 @@ const FEATURED_GUIDES: ChampionGuide[] = [
     ],
     runes: {
       keystone: 'pos_choque',
-      primary: ['marca_fracos', 'perseveranca', 'crescimento_excessivo'],
+      primary: ['ataque_sequencia', 'perseveranca', 'crescimento_excessivo'],
       secondary: 'triunfo',
     },
     skills: [
@@ -801,7 +801,7 @@ const FEATURED_GUIDES: ChampionGuide[] = [
       'orbe_infinito',
       'rabadon',
       'liandry',
-      'coroa_rainha',
+      'veu_banshee',
     ],
     situationalItems: [
       { itemId: 'morellonomicon', reason: 'Se o time inimigo tiver muita cura.' },
@@ -870,7 +870,7 @@ const FEATURED_GUIDES: ChampionGuide[] = [
           lane: 'meio',
           advantage: 'fraco',
           reason: 'A Ultimate de alvo único para a Ahri no meio dos avanços.',
-          tip: 'Compre Estase (Zhonya) cedo ou Coroa da Rainha.',
+          tip: 'Compre Estase (Zhonya) cedo ou Véu da Banshee.',
           archetypeColor: '#22D3EE',
         },
       ],
@@ -918,7 +918,7 @@ const FEATURED_GUIDES: ChampionGuide[] = [
       'orbe_infinito',
       'rabadon',
       'liandry',
-      'coroa_rainha',
+      'veu_banshee',
     ],
     situationalItems: [
       { itemId: 'morellonomicon', reason: 'Contra times com muita cura.' },
@@ -1038,7 +1038,7 @@ const FEATURED_GUIDES: ChampionGuide[] = [
       'orbe_infinito',
       'rabadon',
       'liandry',
-      'coroa_rainha',
+      'veu_banshee',
     ],
     situationalItems: [
       { itemId: 'morellonomicon', reason: 'Se enfrentar campeões com cura forte.' },
@@ -1525,7 +1525,7 @@ const FEATURED_GUIDES: ChampionGuide[] = [
     ],
     runes: {
       keystone: 'pos_choque',
-      primary: ['marca_fracos', 'lealdade', 'perseveranca'],
+      primary: ['ataque_sequencia', 'lealdade', 'perseveranca'],
       secondary: 'hexflash',
     },
     skills: [
@@ -1755,7 +1755,7 @@ const FEATURED_GUIDES: ChampionGuide[] = [
       'turibulo_ardente',
       'cajado_agua_fluida',
       'promessa_protetor',
-      'coroa_rainha',
+      'veu_banshee',
     ],
     situationalItems: [
       { itemId: 'morellonomicon', reason: 'Para cortar a cura inimiga quando seu time não tiver.' },
