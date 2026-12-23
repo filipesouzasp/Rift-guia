@@ -8,6 +8,7 @@ import {
   Trophy,
   X,
   ArrowRight,
+  ScrollText,
 } from 'lucide-react';
 import { CHAMPIONS, CHAMPION_BY_ID } from './data/champions';
 import { ITEMS, LANE_LABELS } from './data/itemsAndRunes';
@@ -22,6 +23,7 @@ import { ChampionDetailView } from './components/ChampionDetailView';
 import { TierListView } from './components/TierListView';
 import { CounterPickerView } from './components/CounterPickerView';
 import { ItemsCatalogView } from './components/ItemsCatalogView';
+import { PatchNotesView } from './components/PatchNotesView';
 import { MiniGuideView } from './components/MiniGuideView';
 import { InstallAppStrip } from './components/InstallAppBanner';
 import { AffiliateAccessoriesSection } from './components/AffiliateAccessoriesSection';
@@ -29,7 +31,7 @@ import { AdSlot } from './components/AdSlot';
 import { PrivacyPolicyModal, CookieConsent } from './components/PrivacyPolicyModal';
 import { usePWAInstall } from './hooks/usePWAInstall';
 
-type AppPage = 'campeoes' | 'tierlist' | 'counters' | 'itens';
+type AppPage = 'campeoes' | 'tierlist' | 'counters' | 'itens' | 'patches';
 
 const FAVORITES_KEY = 'riftguia_favoritos_v1';
 const COOKIE_CONSENT_KEY = 'riftguia_cookies_v2';
@@ -165,6 +167,7 @@ export default function App() {
     { id: 'tierlist', label: 'Tier List', icon: Trophy },
     { id: 'counters', label: 'Counters', icon: ShieldAlert },
     { id: 'itens', label: 'Itens', icon: BookOpen },
+    { id: 'patches', label: 'Patches', icon: ScrollText },
   ];
 
   const garen = CHAMPION_BY_ID['garen'];
@@ -273,6 +276,8 @@ export default function App() {
           <CounterPickerView champions={CHAMPIONS} onSelectChampion={openChampion} />
         ) : page === 'itens' ? (
           <ItemsCatalogView />
+        ) : page === 'patches' ? (
+          <PatchNotesView onSelectChampion={openChampion} />
         ) : (
           <>
             {/* HERO ILUSTRADO */}
@@ -621,7 +626,7 @@ export default function App() {
 
       {/* BARRA INFERIOR MOBILE (altura compacta para respeitar limite de 15%) */}
       <nav
-        className="md:hidden fixed bottom-0 left-0 right-0 z-30 h-14 bg-[#0B111C]/95 backdrop-blur-md border-t border-white/[0.08] grid grid-cols-4"
+        className="md:hidden fixed bottom-0 left-0 right-0 z-30 h-14 bg-[#0B111C]/95 backdrop-blur-md border-t border-white/[0.08] grid grid-cols-5"
         aria-label="Navegação móvel"
       >
         {navItems.map((item) => {
