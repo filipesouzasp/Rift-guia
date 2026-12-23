@@ -9,6 +9,7 @@ import {
   Swords,
   ArrowRight,
   Info,
+  Smartphone,
 } from 'lucide-react';
 import { ChampionGuide, ItemInfo } from '../data/types';
 import { ITEMS, LANE_LABELS, RUNES, SPELLS } from '../data/itemsAndRunes';
@@ -30,6 +31,7 @@ interface ChampionDetailViewProps {
   onToggleFavorite: (id: string) => void;
   onBack: () => void;
   onSelectChampion: (champion: ChampionGuide) => void;
+  onOpenMiniGuide: (champion: ChampionGuide) => void;
 }
 
 export function ChampionDetailView({
@@ -38,6 +40,7 @@ export function ChampionDetailView({
   onToggleFavorite,
   onBack,
   onSelectChampion,
+  onOpenMiniGuide,
 }: ChampionDetailViewProps) {
   const [activeTab, setActiveTab] = useState<DetailTab>('build');
   const [selectedItem, setSelectedItem] = useState<ItemInfo | null>(
@@ -71,17 +74,29 @@ export function ChampionDetailView({
           Voltar para campeões
         </button>
 
-        <button
-          onClick={() => onToggleFavorite(champion.id)}
-          className={`inline-flex items-center gap-2 px-4 py-2 rounded-xl text-sm font-medium border transition-colors min-h-[44px] cursor-pointer whitespace-nowrap shrink-0 ${
-            isFavorite
-              ? 'bg-[#E6B34B]/15 border-[#E6B34B]/50 text-[#F5C45E]'
-              : 'bg-[#121B2B] border-white/10 text-slate-200 hover:border-white/25'
-          }`}
-        >
-          <Heart className={`w-4 h-4 ${isFavorite ? 'fill-[#F5C45E]' : ''}`} />
-          {isFavorite ? 'Salvo nos favoritos' : 'Salvar campeão'}
-        </button>
+        <div className="flex items-center gap-2 shrink-0">
+          <button
+            onClick={() => onOpenMiniGuide(champion)}
+            className="inline-flex items-center gap-2 px-4 py-2 rounded-xl text-sm font-medium bg-[#121B2B] border border-white/10 text-slate-200 hover:border-[#E6B34B]/50 hover:text-white transition-colors min-h-[44px] cursor-pointer whitespace-nowrap shrink-0"
+          >
+            <Smartphone className="w-4 h-4 text-[#E6B34B]" />
+            Mini Guia
+          </button>
+
+          <button
+            onClick={() => onToggleFavorite(champion.id)}
+            className={`inline-flex items-center gap-2 px-4 py-2 rounded-xl text-sm font-medium border transition-colors min-h-[44px] cursor-pointer whitespace-nowrap shrink-0 ${
+              isFavorite
+                ? 'bg-[#E6B34B]/15 border-[#E6B34B]/50 text-[#F5C45E]'
+                : 'bg-[#121B2B] border-white/10 text-slate-200 hover:border-white/25'
+            }`}
+          >
+            <Heart className={`w-4 h-4 ${isFavorite ? 'fill-[#F5C45E]' : ''}`} />
+            <span className="hidden sm:inline">
+              {isFavorite ? 'Salvo nos favoritos' : 'Salvar campeão'}
+            </span>
+          </button>
+        </div>
       </div>
 
       {/* Cabeçalho do Campeão */}

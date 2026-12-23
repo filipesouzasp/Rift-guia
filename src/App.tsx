@@ -22,6 +22,9 @@ import { ChampionDetailView } from './components/ChampionDetailView';
 import { TierListView } from './components/TierListView';
 import { CounterPickerView } from './components/CounterPickerView';
 import { ItemsCatalogView } from './components/ItemsCatalogView';
+import { MiniGuideView } from './components/MiniGuideView';
+import { InstallAppStrip } from './components/InstallAppBanner';
+import { usePWAInstall } from './hooks/usePWAInstall';
 
 type AppPage = 'campeoes' | 'tierlist' | 'counters' | 'itens';
 
@@ -39,7 +42,9 @@ const TIER_OPTIONS: ('todos' | Tier)[] = ['todos', 'S+', 'S', 'A', 'B'];
 export default function App() {
   const [page, setPage] = useState<AppPage>('campeoes');
   const [selectedChampion, setSelectedChampion] = useState<ChampionGuide | null>(null);
+  const [miniGuideChampion, setMiniGuideChampion] = useState<ChampionGuide | null>(null);
   const [heroImgError, setHeroImgError] = useState(false);
+  const { isOnline } = usePWAInstall();
 
   const [query, setQuery] = useState('');
   const [laneFilter, setLaneFilter] = useState<'todas' | Lane>('todas');
@@ -141,6 +146,19 @@ export default function App() {
 
   const garen = CHAMPION_BY_ID['garen'];
 
+  // Modo Mini Guia em tela dedicada ultra compacta (para janela flutuante Android)
+  if (miniGuideChampion) {
+    return (
+      <MiniGuideView
+        champion={miniGuideChampion}
+        champions={CHAMPIONS}
+        favorites={favorites}
+        onChangeChampion={(champ) => setMiniGuideChampion(champ)}
+        onExit={() => setMiniGuideChampion(null)}
+      />
+    );
+  }
+
   return (
     <div className="min-h-screen flex flex-col bg-[#0B111C] text-[#EEF2F7]">
       {/* TOP BAR CONTRACT: 3 zonas limpas, single-line */}
@@ -217,6 +235,7 @@ export default function App() {
             onToggleFavorite={toggleFavorite}
             onBack={() => setSelectedChampion(null)}
             onSelectChampion={openChampion}
+            onOpenMiniGuide={(champ) => setMiniGuideChampion(champ)}
           />
         ) : page === 'tierlist' ? (
           <TierListView champions={CHAMPIONS} onSelectChampion={openChampion} />
@@ -298,6 +317,17 @@ export default function App() {
 
             {/* FILTROS E GRADE DE CAMPEÕES */}
             <section className="max-w-6xl mx-auto px-4 sm:px-6 py-8 pb-28 md:pb-16">
+              {/* Faixa discreta: Instalar App + Modo Mini Guia */}
+              <div className="mb-7">
+                <InstallAppStrip
+                  onOpenMiniGuide={() =>
+                    setMiniGuideChampion(
+                      CHAMPION_BY_ID[favorites[0]] || garen || CHAMPIONS[0]
+                    )
+                  }
+                />
+              </div>
+
               {/* Barra de filtros simples */}
               <div className="flex flex-col lg:flex-row lg:items-center justify-between gap-4 mb-6">
                 <div className="flex gap-2 overflow-x-auto pb-1">
@@ -559,6 +589,12 @@ export default function App() {
           );
         })}
       </nav>
+      {/* Aviso sutil de modo offline */}
+      {!isOnline && (
+        <div className="fixed bottom-16 md:bottom-4 left-4 z-50 px-3.5 py-2 rounded-xl bg-[#182336] border border-[#E6B34B]/45 text-xs font-medium text-[#F5C45E] shadow-lg">
+          Modo offline · exibindo dados salvos
+        </div>
+      )}
     </div>
   );
 }
