@@ -49,6 +49,8 @@ export const BUILD_CONSTRAINTS = {
   TITLE_MAX: 60,
   NOTES_MAX: 300,
   CORE_ITEMS_COUNT: 6,
+  MAX_SITUATIONAL_ITEMS: 4,
+  MAX_MATCHUPS: 4,
   MINOR_RUNES_COUNT: 4,
   CHAMPION_ID_REGEX: /^[a-z0-9_]+$/,
   LIST_LIMIT: 60,
@@ -67,6 +69,9 @@ export interface CommunityBuild {
   notes: string;
   rank?: CommunityRank;
   patch?: CommunityPatch;
+  situationalItems: string[];
+  goodMatchups: string[];
+  badMatchups: string[];
   visibility: 'public';
   likesCount: number;
   createdAtMs: number;
@@ -84,6 +89,9 @@ export interface CommunityBuildDraft {
   notes: string;
   rank: CommunityRank;
   patch: CommunityPatch;
+  situationalItems: string[];
+  goodMatchups: string[];
+  badMatchups: string[];
 }
 
 export type BuildValidationErrorCode =
@@ -96,6 +104,8 @@ export type BuildValidationErrorCode =
   | 'title_length'
   | 'coreItems_invalid'
   | 'coreItems_duplicate'
+  | 'situational_invalid'
+  | 'matchups_invalid'
   | 'keystone_invalid'
   | 'runes_invalid'
   | 'runes_duplicate'
@@ -164,6 +174,23 @@ export function validateCommunityBuildDraft(
     return { valid: false, code: 'coreItems_duplicate' };
   }
 
+  const situationalItems = Array.from(new Set(draft.situationalItems || []));
+  if (
+    situationalItems.length > BUILD_CONSTRAINTS.MAX_SITUATIONAL_ITEMS ||
+    !situationalItems.every((id) => ITEMS[id] && ITEMS[id].category !== 'encantamento')
+  ) {
+    return { valid: false, code: 'situational_invalid' };
+  }
+
+  const goodMatchups = Array.from(new Set(draft.goodMatchups || []));
+  const badMatchups = Array.from(new Set(draft.badMatchups || []));
+  const isValidChampList = (list: string[]) =>
+    list.length <= BUILD_CONSTRAINTS.MAX_MATCHUPS &&
+    list.every((id) => BUILD_CONSTRAINTS.CHAMPION_ID_REGEX.test(id) && CHAMPION_BY_ID[id]);
+  if (!isValidChampList(goodMatchups) || !isValidChampList(badMatchups)) {
+    return { valid: false, code: 'matchups_invalid' };
+  }
+
   const keystoneRune = RUNES[draft.keystone];
   if (!keystoneRune || keystoneRune.tree !== 'Chave') {
     return { valid: false, code: 'keystone_invalid' };
@@ -203,6 +230,9 @@ export function validateCommunityBuildDraft(
       notes,
       rank: draft.rank,
       patch: draft.patch,
+      situationalItems,
+      goodMatchups,
+      badMatchups,
     },
   };
 }
@@ -269,6 +299,15 @@ function parseBuildDoc(id: string, data: Record<string, unknown>): CommunityBuil
       typeof data.patch === 'string' && COMMUNITY_PATCHES.includes(data.patch as CommunityPatch)
         ? (data.patch as CommunityPatch)
         : undefined,
+    situationalItems: Array.isArray(data.situationalItems)
+      ? data.situationalItems.map((x) => String(x)).filter((id) => Boolean(ITEMS[id])).slice(0, BUILD_CONSTRAINTS.MAX_SITUATIONAL_ITEMS)
+      : [],
+    goodMatchups: Array.isArray(data.goodMatchups)
+      ? data.goodMatchups.map((x) => String(x)).filter((id) => Boolean(CHAMPION_BY_ID[id])).slice(0, BUILD_CONSTRAINTS.MAX_MATCHUPS)
+      : [],
+    badMatchups: Array.isArray(data.badMatchups)
+      ? data.badMatchups.map((x) => String(x)).filter((id) => Boolean(CHAMPION_BY_ID[id])).slice(0, BUILD_CONSTRAINTS.MAX_MATCHUPS)
+      : [],
     visibility: 'public',
     likesCount: typeof data.likesCount === 'number' ? data.likesCount : 0,
     createdAtMs: toMillis(data.createdAt),
@@ -351,6 +390,9 @@ export async function createCommunityBuild(
       notes: s.notes,
       rank: s.rank,
       patch: s.patch,
+      situationalItems: s.situationalItems,
+      goodMatchups: s.goodMatchups,
+      badMatchups: s.badMatchups,
       visibility: 'public',
       likesCount: 0,
       createdAt: serverTimestamp(),
@@ -374,6 +416,9 @@ export async function createCommunityBuild(
     notes: s.notes,
     rank: s.rank,
     patch: s.patch,
+    situationalItems: s.situationalItems,
+    goodMatchups: s.goodMatchups,
+    badMatchups: s.badMatchups,
     visibility: 'public',
     likesCount: 0,
     createdAtMs: now,
@@ -406,6 +451,9 @@ export async function updateCommunityBuild(
       notes: s.notes,
       rank: s.rank,
       patch: s.patch,
+      situationalItems: s.situationalItems,
+      goodMatchups: s.goodMatchups,
+      badMatchups: s.badMatchups,
       updatedAt: serverTimestamp(),
     });
   } catch (error) {

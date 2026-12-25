@@ -1,6 +1,6 @@
 import { FormEvent, useEffect, useMemo, useState } from 'react';
-import { Check, Info, Search, Sparkles, X } from 'lucide-react';
-import { CHAMPIONS, CHAMPION_BY_ID } from '../data/champions';
+import { Check, Info, Search, ShieldAlert, ShieldCheck, Sparkles, X } from 'lucide-react';
+import { CHAMPIONS, CHAMPION_BY_ID, CHAMPION_BY_NAME } from '../data/champions';
 import { ITEMS, RUNES } from '../data/itemsAndRunes';
 import { ItemCategory, ItemInfo, RuneInfo } from '../data/types';
 import { useAppSettings } from '../contexts/AppSettingsContext';
@@ -47,6 +47,15 @@ const BUILD_CATEGORIES: ('todos' | Exclude<ItemCategory, 'encantamento'>)[] = [
   'botas',
 ];
 
+type MinorRuneTree = Exclude<RuneInfo['tree'], 'Chave'>;
+
+const MINOR_TREES: { id: MinorRuneTree; dot: string; activeBorder: string; activeBg: string }[] = [
+  { id: 'Precisão', dot: '#F59E0B', activeBorder: 'border-[#F59E0B]', activeBg: 'bg-[#F59E0B]/15' },
+  { id: 'Dominação', dot: '#FB7185', activeBorder: 'border-[#FB7185]', activeBg: 'bg-[#FB7185]/15' },
+  { id: 'Determinação', dot: '#34D399', activeBorder: 'border-[#34D399]', activeBg: 'bg-[#34D399]/15' },
+  { id: 'Inspiração', dot: '#60A5FA', activeBorder: 'border-[#60A5FA]', activeBg: 'bg-[#60A5FA]/15' },
+];
+
 const ALL_BUILD_ITEMS: ItemInfo[] = Object.values(ITEMS).filter(
   (item) => item.category !== 'encantamento'
 );
@@ -82,15 +91,24 @@ export function CommunityBuildFormModal({
   const [patch, setPatch] = useState<CommunityPatch>(DEFAULT_COMMUNITY_PATCH);
   const [title, setTitle] = useState('');
   const [coreItems, setCoreItems] = useState<string[]>([]);
+  const [situationalItems, setSituationalItems] = useState<string[]>([]);
+  const [itemTarget, setItemTarget] = useState<'core' | 'situational'>('core');
   const [itemSearch, setItemSearch] = useState('');
   const [itemCatFilter, setItemCatFilter] = useState<
     'todos' | Exclude<ItemCategory, 'encantamento'>
   >('todos');
   const [inspectedItem, setInspectedItem] = useState<ItemInfo | null>(null);
   const [keystone, setKeystone] = useState('');
-  const [runes, setRunes] = useState<string[]>([]);
+  const [primaryRunes, setPrimaryRunes] = useState<string[]>([]);
+  const [secondaryRune, setSecondaryRune] = useState('');
+  const [primaryTree, setPrimaryTree] = useState<MinorRuneTree>('Precisão');
+  const [secondaryTree, setSecondaryTree] = useState<MinorRuneTree>('Determinação');
   const [runeSearch, setRuneSearch] = useState('');
   const [inspectedRune, setInspectedRune] = useState<RuneInfo | null>(null);
+  const [goodMatchups, setGoodMatchups] = useState<string[]>([]);
+  const [badMatchups, setBadMatchups] = useState<string[]>([]);
+  const [matchupTab, setMatchupTab] = useState<'good' | 'bad'>('good');
+  const [matchupSearch, setMatchupSearch] = useState('');
   const [notes, setNotes] = useState('');
 
   const [errorText, setErrorText] = useState<string | null>(null);
@@ -102,7 +120,10 @@ export function CommunityBuildFormModal({
     setChampSearch('');
     setItemSearch('');
     setRuneSearch('');
+    setMatchupSearch('');
     setItemCatFilter('todos');
+    setItemTarget('core');
+    setMatchupTab('good');
     setInspectedItem(null);
     setInspectedRune(null);
     if (editingBuild) {
@@ -113,8 +134,18 @@ export function CommunityBuildFormModal({
       setPatch(editingBuild.patch || DEFAULT_COMMUNITY_PATCH);
       setTitle(editingBuild.title);
       setCoreItems([...editingBuild.coreItems]);
+      setSituationalItems([...(editingBuild.situationalItems || [])]);
       setKeystone(editingBuild.keystone);
-      setRunes([...editingBuild.runes]);
+      const pRunes = editingBuild.runes.slice(0, 3);
+      const sRune = editingBuild.runes[3] || '';
+      setPrimaryRunes(pRunes);
+      setSecondaryRune(sRune);
+      const firstTree = pRunes[0] && RUNES[pRunes[0]]?.tree;
+      if (firstTree && firstTree !== 'Chave') setPrimaryTree(firstTree);
+      const secTree = sRune && RUNES[sRune]?.tree;
+      if (secTree && secTree !== 'Chave') setSecondaryTree(secTree);
+      setGoodMatchups([...(editingBuild.goodMatchups || [])]);
+      setBadMatchups([...(editingBuild.badMatchups || [])]);
       setNotes(editingBuild.notes);
     } else {
       setAuthorName(deriveSafeDefaultNickname(defaultDisplayName));
@@ -124,8 +155,14 @@ export function CommunityBuildFormModal({
       setPatch(DEFAULT_COMMUNITY_PATCH);
       setTitle('');
       setCoreItems([]);
+      setSituationalItems([]);
       setKeystone('');
-      setRunes([]);
+      setPrimaryRunes([]);
+      setSecondaryRune('');
+      setPrimaryTree('Precisão');
+      setSecondaryTree('Determinação');
+      setGoodMatchups([]);
+      setBadMatchups([]);
       setNotes('');
     }
   }, [open, editingBuild, defaultDisplayName]);
@@ -144,6 +181,19 @@ export function CommunityBuildFormModal({
     return list.slice(0, q ? 18 : 12);
   }, [champSearch]);
 
+  const filteredMatchupChampions = useMemo(() => {
+    const q = matchupSearch.trim().toLowerCase();
+    const list = CHAMPIONS.filter((c) => {
+      if (c.id === championId) return false;
+      if (!q) return true;
+      return (
+        c.name.toLowerCase().includes(q) ||
+        c.roleClass.toLowerCase().includes(q)
+      );
+    });
+    return (q ? list : list.sort((a, b) => b.pickRate - a.pickRate)).slice(0, q ? 18 : 12);
+  }, [matchupSearch, championId]);
+
   const filteredBuildItems = useMemo(() => {
     const q = itemSearch.trim().toLowerCase();
     return ALL_BUILD_ITEMS.filter((item) => {
@@ -160,16 +210,22 @@ export function CommunityBuildFormModal({
     });
   }, [itemCatFilter, itemSearch]);
 
-  const filteredMinorRunes = useMemo(() => {
+  const filteredPrimaryRunes = useMemo(() => {
     const q = runeSearch.trim().toLowerCase();
-    if (!q) return MINOR_RUNES_LIST;
-    return MINOR_RUNES_LIST.filter(
-      (rune) =>
-        rune.name.toLowerCase().includes(q) ||
-        rune.tree.toLowerCase().includes(q) ||
-        rune.summary.toLowerCase().includes(q)
-    );
-  }, [runeSearch]);
+    if (q) {
+      return MINOR_RUNES_LIST.filter(
+        (rune) =>
+          rune.name.toLowerCase().includes(q) ||
+          rune.tree.toLowerCase().includes(q) ||
+          rune.summary.toLowerCase().includes(q)
+      );
+    }
+    return MINOR_RUNES_LIST.filter((rune) => rune.tree === primaryTree);
+  }, [runeSearch, primaryTree]);
+
+  const filteredSecondaryRunes = useMemo(() => {
+    return MINOR_RUNES_LIST.filter((rune) => rune.tree === secondaryTree);
+  }, [secondaryTree]);
 
   if (!open) return null;
 
@@ -184,6 +240,8 @@ export function CommunityBuildFormModal({
       title_length: t.commValTitleLength,
       coreItems_invalid: t.commValCoreItems,
       coreItems_duplicate: t.commValCoreDuplicate,
+      situational_invalid: t.commValSituational,
+      matchups_invalid: t.commValMatchups,
       keystone_invalid: t.commValKeystone,
       runes_invalid: t.commValRunes,
       runes_duplicate: t.commValRunesDuplicate,
@@ -196,22 +254,58 @@ export function CommunityBuildFormModal({
     setErrorText(null);
     const info = ITEMS[itemId];
     if (info) setInspectedItem(info);
-    setCoreItems((prev) => {
-      if (prev.includes(itemId)) return prev.filter((id) => id !== itemId);
-      if (prev.length >= BUILD_CONSTRAINTS.CORE_ITEMS_COUNT) return prev;
-      return [...prev, itemId];
-    });
+    if (itemTarget === 'core') {
+      setCoreItems((prev) => {
+        if (prev.includes(itemId)) return prev.filter((id) => id !== itemId);
+        if (prev.length >= BUILD_CONSTRAINTS.CORE_ITEMS_COUNT) return prev;
+        return [...prev, itemId];
+      });
+    } else {
+      setSituationalItems((prev) => {
+        if (prev.includes(itemId)) return prev.filter((id) => id !== itemId);
+        if (prev.length >= BUILD_CONSTRAINTS.MAX_SITUATIONAL_ITEMS) return prev;
+        return [...prev, itemId];
+      });
+    }
   };
 
-  const handleToggleMinorRune = (runeId: string) => {
+  const handleTogglePrimaryRune = (runeId: string) => {
     setErrorText(null);
     const info = RUNES[runeId];
     if (info) setInspectedRune(info);
-    setRunes((prev) => {
+    if (secondaryRune === runeId) return;
+    setPrimaryRunes((prev) => {
       if (prev.includes(runeId)) return prev.filter((id) => id !== runeId);
-      if (prev.length >= BUILD_CONSTRAINTS.MINOR_RUNES_COUNT) return prev;
+      if (prev.length >= 3) return prev;
       return [...prev, runeId];
     });
+  };
+
+  const handleSelectSecondaryRune = (runeId: string) => {
+    setErrorText(null);
+    const info = RUNES[runeId];
+    if (info) setInspectedRune(info);
+    if (primaryRunes.includes(runeId)) return;
+    setSecondaryRune((prev) => (prev === runeId ? '' : runeId));
+  };
+
+  const handleToggleMatchup = (targetChampId: string) => {
+    setErrorText(null);
+    if (matchupTab === 'good') {
+      setGoodMatchups((prev) => {
+        if (prev.includes(targetChampId)) return prev.filter((id) => id !== targetChampId);
+        if (prev.length >= BUILD_CONSTRAINTS.MAX_MATCHUPS) return prev;
+        return [...prev, targetChampId];
+      });
+      setBadMatchups((prev) => prev.filter((id) => id !== targetChampId));
+    } else {
+      setBadMatchups((prev) => {
+        if (prev.includes(targetChampId)) return prev.filter((id) => id !== targetChampId);
+        if (prev.length >= BUILD_CONSTRAINTS.MAX_MATCHUPS) return prev;
+        return [...prev, targetChampId];
+      });
+      setGoodMatchups((prev) => prev.filter((id) => id !== targetChampId));
+    }
   };
 
   const handleFillFromGuide = () => {
@@ -220,16 +314,47 @@ export function CommunityBuildFormModal({
     const uniqueSix = Array.from(
       new Set(rawSix.filter((id) => ITEMS[id] && ITEMS[id].category !== 'encantamento'))
     ).slice(0, 6);
-    const validRunes = [
-      ...selectedChamp.runes.primary,
-      selectedChamp.runes.secondary,
-    ]
+    const sit = Array.from(
+      new Set(
+        selectedChamp.situationalItems
+          .map((s) => s.itemId)
+          .filter((id) => ITEMS[id] && ITEMS[id].category !== 'encantamento')
+      )
+    ).slice(0, BUILD_CONSTRAINTS.MAX_SITUATIONAL_ITEMS);
+    const pRunes = selectedChamp.runes.primary
       .filter((id) => RUNES[id] && RUNES[id].tree !== 'Chave')
-      .slice(0, 4);
+      .slice(0, 3);
+    const sRune = RUNES[selectedChamp.runes.secondary] ? selectedChamp.runes.secondary : '';
+    const good = selectedChamp.matchups.strongAgainst
+      .map(
+        (m) =>
+          (m.championId && CHAMPION_BY_ID[m.championId]?.id) ||
+          CHAMPION_BY_NAME[m.championName.toLowerCase()]?.id
+      )
+      .filter((id): id is string => Boolean(id) && id !== selectedChamp.id)
+      .slice(0, BUILD_CONSTRAINTS.MAX_MATCHUPS);
+    const bad = selectedChamp.matchups.weakAgainst
+      .map(
+        (m) =>
+          (m.championId && CHAMPION_BY_ID[m.championId]?.id) ||
+          CHAMPION_BY_NAME[m.championName.toLowerCase()]?.id
+      )
+      .filter((id): id is string => Boolean(id) && id !== selectedChamp.id)
+      .slice(0, BUILD_CONSTRAINTS.MAX_MATCHUPS);
 
     setCoreItems(uniqueSix);
+    setSituationalItems(sit);
     setKeystone(selectedChamp.runes.keystone);
-    setRunes(validRunes);
+    setPrimaryRunes(pRunes);
+    setSecondaryRune(sRune);
+    if (pRunes[0] && RUNES[pRunes[0]]?.tree && RUNES[pRunes[0]].tree !== 'Chave') {
+      setPrimaryTree(RUNES[pRunes[0]].tree as MinorRuneTree);
+    }
+    if (sRune && RUNES[sRune]?.tree && RUNES[sRune].tree !== 'Chave') {
+      setSecondaryTree(RUNES[sRune].tree as MinorRuneTree);
+    }
+    setGoodMatchups(good);
+    setBadMatchups(bad);
     if (uniqueSix[0] && ITEMS[uniqueSix[0]]) {
       setInspectedItem(ITEMS[uniqueSix[0]]);
     }
@@ -238,6 +363,7 @@ export function CommunityBuildFormModal({
 
   const handleSubmit = async (e: FormEvent) => {
     e.preventDefault();
+    const combinedRunes = [...primaryRunes, ...(secondaryRune ? [secondaryRune] : [])];
     const draft: CommunityBuildDraft = {
       authorName,
       championId,
@@ -245,10 +371,13 @@ export function CommunityBuildFormModal({
       title,
       coreItems,
       keystone,
-      runes,
+      runes: combinedRunes,
       notes,
       rank,
       patch,
+      situationalItems,
+      goodMatchups,
+      badMatchups,
     };
 
     const check = validateCommunityBuildDraft(draft);
@@ -647,59 +776,158 @@ export function CommunityBuildFormModal({
               })}
             </div>
 
-            {/* Item grid with description preview & info button */}
-            <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 gap-2 max-h-60 overflow-y-auto pr-1">
-              {filteredBuildItems.map((item) => {
-                const pickedIndex = coreItems.indexOf(item.id);
-                const picked = pickedIndex >= 0;
-                const full = coreItems.length >= 6 && !picked;
+          {/* Toggle destino do seletor de itens (Principais vs Situacionais) */}
+          <div className="space-y-3">
+            <div className="flex flex-wrap items-center justify-between gap-2">
+              <span className="text-xs font-semibold text-slate-200">
+                {t.commFormSituationalLabel} ({situationalItems.length}/{BUILD_CONSTRAINTS.MAX_SITUATIONAL_ITEMS})
+              </span>
+              {situationalItems.length > 0 && (
+                <button
+                  type="button"
+                  onClick={() => setSituationalItems([])}
+                  className="text-[11px] text-slate-400 hover:text-[#E6B34B] cursor-pointer"
+                >
+                  {t.commClearSelection}
+                </button>
+              )}
+            </div>
+            <span className="text-[11px] text-slate-400 block -mt-1.5">
+              {t.commFormSituationalHint}
+            </span>
+
+            <div className="grid grid-cols-4 gap-2">
+              {[0, 1, 2, 3].map((idx) => {
+                const itemId = situationalItems[idx];
+                const item = itemId ? ITEMS[itemId] : null;
                 return (
-                  <div
-                    key={item.id}
-                    className={`flex items-start gap-2 p-2 rounded-xl border transition-colors ${
-                      picked
-                        ? 'bg-[#E6B34B]/15 border-[#E6B34B] text-white'
-                        : full
-                        ? 'bg-[#0E1624]/40 border-white/[0.04] text-slate-500 opacity-60'
-                        : 'bg-[#0E1624] border-white/[0.06] text-slate-200 hover:border-white/25'
+                  <button
+                    key={idx}
+                    type="button"
+                    onClick={() => {
+                      if (item) {
+                        setInspectedItem(item);
+                        setSituationalItems((prev) => prev.filter((id) => id !== item.id));
+                      } else {
+                        setItemTarget('situational');
+                      }
+                    }}
+                    title={item ? `${item.name} — ${item.summary}` : undefined}
+                    className={`rounded-xl border p-2 flex flex-col items-center justify-center min-h-[70px] transition-colors cursor-pointer ${
+                      item
+                        ? 'bg-[#0E1624] border-[#34D399]/45 hover:border-[#FB7185]'
+                        : itemTarget === 'situational'
+                        ? 'bg-[#0E1624]/80 border-dashed border-[#34D399]/60'
+                        : 'bg-[#0E1624]/60 border-dashed border-white/15'
                     }`}
                   >
-                    <button
-                      type="button"
-                      disabled={full}
-                      onClick={() => handleToggleItem(item.id)}
-                      className={`flex items-start gap-2 min-w-0 flex-1 text-left ${
-                        full ? 'cursor-not-allowed' : 'cursor-pointer'
-                      }`}
-                    >
-                      <ItemIcon item={item} size="sm" />
-                      <div className="min-w-0 flex-1">
-                        <div className="text-[11px] font-semibold truncate leading-tight">
+                    {item ? (
+                      <>
+                        <ItemIcon item={item} size="sm" />
+                        <span className="text-[9px] text-slate-300 truncate max-w-full mt-1">
                           {item.name}
-                        </div>
-                        <div className="text-[10px] text-slate-400 line-clamp-1 leading-tight mt-0.5">
-                          {item.summary}
-                        </div>
-                        <div className="text-[9px] font-mono text-[#E6B34B] mt-0.5">
-                          {picked
-                            ? t.commFormItemSlot(pickedIndex + 1)
-                            : `${item.cost.toLocaleString(lang === 'en' ? 'en-US' : 'pt-BR')} ${t.goldSuffix}`}
-                        </div>
-                      </div>
-                    </button>
-                    <button
-                      type="button"
-                      onClick={() => setInspectedItem(item)}
-                      aria-label={item.name}
-                      title={lang === 'en' ? 'See item description' : 'Ver descrição do item'}
-                      className="p-1 rounded-lg text-slate-400 hover:text-[#E6B34B] hover:bg-white/[0.06] cursor-pointer shrink-0"
-                    >
-                      <Info className="w-3.5 h-3.5" />
-                    </button>
-                  </div>
+                        </span>
+                      </>
+                    ) : (
+                      <span className="text-[10px] text-slate-500">+{idx + 1}</span>
+                    )}
+                  </button>
                 );
               })}
             </div>
+
+            <div className="flex gap-2">
+              <button
+                type="button"
+                onClick={() => setItemTarget('core')}
+                className={`px-3 py-1.5 rounded-lg text-xs font-semibold border cursor-pointer ${
+                  itemTarget === 'core'
+                    ? 'bg-[#E6B34B] text-[#0B111C] border-[#E6B34B]'
+                    : 'bg-[#0E1624] text-slate-300 border-white/10 hover:text-white'
+                }`}
+              >
+                {lang === 'en' ? `Adding to: Core (${coreItems.length}/6)` : `Adicionando em: Principais (${coreItems.length}/6)`}
+              </button>
+              <button
+                type="button"
+                onClick={() => setItemTarget('situational')}
+                className={`px-3 py-1.5 rounded-lg text-xs font-semibold border cursor-pointer ${
+                  itemTarget === 'situational'
+                    ? 'bg-[#34D399] text-[#0B111C] border-[#34D399]'
+                    : 'bg-[#0E1624] text-slate-300 border-white/10 hover:text-white'
+                }`}
+              >
+                {lang === 'en' ? `Adding to: Situational (${situationalItems.length}/4)` : `Adicionando em: Situacionais (${situationalItems.length}/4)`}
+              </button>
+            </div>
+          </div>
+
+          {/* Item grid with description preview & info button */}
+          <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 gap-2 max-h-60 overflow-y-auto pr-1">
+            {filteredBuildItems.map((item) => {
+              const targetList = itemTarget === 'core' ? coreItems : situationalItems;
+              const maxCount =
+                itemTarget === 'core'
+                  ? BUILD_CONSTRAINTS.CORE_ITEMS_COUNT
+                  : BUILD_CONSTRAINTS.MAX_SITUATIONAL_ITEMS;
+              const pickedIndex = targetList.indexOf(item.id);
+              const picked = pickedIndex >= 0;
+              const full = targetList.length >= maxCount && !picked;
+              const activeBorder =
+                itemTarget === 'core'
+                  ? 'bg-[#E6B34B]/15 border-[#E6B34B] text-white'
+                  : 'bg-[#34D399]/15 border-[#34D399] text-white';
+              return (
+                <div
+                  key={item.id}
+                  className={`flex items-start gap-2 p-2 rounded-xl border transition-colors ${
+                    picked
+                      ? activeBorder
+                      : full
+                      ? 'bg-[#0E1624]/40 border-white/[0.04] text-slate-500 opacity-60'
+                      : 'bg-[#0E1624] border-white/[0.06] text-slate-200 hover:border-white/25'
+                  }`}
+                >
+                  <button
+                    type="button"
+                    disabled={full}
+                    onClick={() => handleToggleItem(item.id)}
+                    className={`flex items-start gap-2 min-w-0 flex-1 text-left ${
+                      full ? 'cursor-not-allowed' : 'cursor-pointer'
+                    }`}
+                  >
+                    <ItemIcon item={item} size="sm" />
+                    <div className="min-w-0 flex-1">
+                      <div className="text-[11px] font-semibold truncate leading-tight">
+                        {item.name}
+                      </div>
+                      <div className="text-[10px] text-slate-400 line-clamp-1 leading-tight mt-0.5">
+                        {item.summary}
+                      </div>
+                      <div className="text-[9px] font-mono text-[#E6B34B] mt-0.5">
+                        {picked
+                          ? itemTarget === 'core'
+                            ? t.commFormItemSlot(pickedIndex + 1)
+                            : lang === 'en'
+                            ? 'Situational'
+                            : 'Situacional'
+                          : `${item.cost.toLocaleString(lang === 'en' ? 'en-US' : 'pt-BR')} ${t.goldSuffix}`}
+                      </div>
+                    </div>
+                  </button>
+                  <button
+                    type="button"
+                    onClick={() => setInspectedItem(item)}
+                    aria-label={item.name}
+                    title={lang === 'en' ? 'See item description' : 'Ver descrição do item'}
+                    className="p-1 rounded-lg text-slate-400 hover:text-[#E6B34B] hover:bg-white/[0.06] cursor-pointer shrink-0"
+                  >
+                    <Info className="w-3.5 h-3.5" />
+                  </button>
+                </div>
+              );
+            })}
+          </div>
           </div>
 
           {/* Keystone */}
@@ -772,21 +1000,16 @@ export function CommunityBuildFormModal({
             </div>
           )}
 
-          {/* 4 Minor Runes */}
-          <div className="space-y-2">
+          {/* 3 Runas Primárias (separadas por árvore) */}
+          <div className="space-y-3 rounded-2xl bg-[#0E1624]/50 border border-white/[0.08] p-3.5">
             <div className="flex flex-wrap items-center justify-between gap-2">
-              <div>
-                <span className="text-xs font-semibold text-slate-200 block">
-                  {t.commFormMinorRunesLabel} * ({runes.length}/4)
-                </span>
-                <span className="text-[11px] text-slate-400">
-                  {t.commFormMinorRunesHint}
-                </span>
-              </div>
-              {runes.length > 0 && (
+              <span className="text-xs font-semibold text-slate-100">
+                {t.commFormPrimaryRunesLabel} * ({primaryRunes.length}/3)
+              </span>
+              {primaryRunes.length > 0 && (
                 <button
                   type="button"
-                  onClick={() => setRunes([])}
+                  onClick={() => setPrimaryRunes([])}
                   className="text-[11px] text-slate-400 hover:text-[#E6B34B] cursor-pointer"
                 >
                   {t.commClearSelection}
@@ -794,7 +1017,65 @@ export function CommunityBuildFormModal({
               )}
             </div>
 
-            {/* Busca rápida de runas menores */}
+            {/* Slots das 3 primárias */}
+            <div className="grid grid-cols-3 gap-2">
+              {[0, 1, 2].map((idx) => {
+                const runeId = primaryRunes[idx];
+                const rune = runeId ? RUNES[runeId] : null;
+                return (
+                  <button
+                    key={idx}
+                    type="button"
+                    disabled={!rune}
+                    onClick={() => rune && handleTogglePrimaryRune(rune.id)}
+                    className={`rounded-xl border p-2 flex items-center gap-2 min-h-[52px] text-left ${
+                      rune
+                        ? 'bg-[#121B2B] border-[#E6B34B]/45 hover:border-[#FB7185] cursor-pointer'
+                        : 'bg-[#0B111C]/60 border-dashed border-white/15 cursor-default'
+                    }`}
+                  >
+                    {rune ? (
+                      <>
+                        <RuneIcon name={rune.name} accent={rune.accent} image={rune.image} />
+                        <div className="min-w-0 flex-1">
+                          <div className="text-[10px] font-semibold text-white truncate">{rune.name}</div>
+                          <div className="text-[9px] text-slate-400 truncate">{getRuneTreeLabel(rune.tree, lang)}</div>
+                        </div>
+                      </>
+                    ) : (
+                      <span className="text-[10px] text-slate-500 mx-auto">#{idx + 1}</span>
+                    )}
+                  </button>
+                );
+              })}
+            </div>
+
+            {/* Abas de árvore das primárias */}
+            <div className="flex gap-1.5 overflow-x-auto pb-0.5">
+              {MINOR_TREES.map((tree) => {
+                const active = primaryTree === tree.id && !runeSearch;
+                return (
+                  <button
+                    key={tree.id}
+                    type="button"
+                    onClick={() => {
+                      setPrimaryTree(tree.id);
+                      setRuneSearch('');
+                    }}
+                    className={`inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-xs font-medium border whitespace-nowrap shrink-0 cursor-pointer ${
+                      active
+                        ? `${tree.activeBg} ${tree.activeBorder} text-white`
+                        : 'bg-[#121B2B] border-white/[0.08] text-slate-300 hover:text-white'
+                    }`}
+                  >
+                    <span className="w-2 h-2 rounded-full" style={{ backgroundColor: tree.dot }} />
+                    {getRuneTreeLabel(tree.id, lang)}
+                  </button>
+                );
+              })}
+            </div>
+
+            {/* Busca rápida opcional */}
             <div className="relative">
               <Search className="w-4 h-4 text-slate-400 absolute left-3 top-1/2 -translate-y-1/2 pointer-events-none" />
               <input
@@ -803,10 +1084,10 @@ export function CommunityBuildFormModal({
                 onChange={(e) => setRuneSearch(e.target.value)}
                 placeholder={
                   lang === 'en'
-                    ? `Search ${MINOR_RUNES_LIST.length} runes (e.g. Triumph, Bone Plating, Nimbus)...`
-                    : `Buscar entre ${MINOR_RUNES_LIST.length} runas (ex.: Triunfo, Osso Revestido, Nimbus)...`
+                    ? 'Quick rune search...'
+                    : 'Buscar runa pelo nome...'
                 }
-                className="w-full h-10 pl-9 pr-8 rounded-xl bg-[#0E1624] border border-white/10 text-xs text-white placeholder:text-slate-500 focus:border-[#E6B34B] outline-none"
+                className="w-full h-9 pl-9 pr-8 rounded-xl bg-[#0B111C] border border-white/10 text-xs text-white placeholder:text-slate-500 focus:border-[#E6B34B] outline-none"
               />
               {runeSearch && (
                 <button
@@ -820,41 +1101,41 @@ export function CommunityBuildFormModal({
               )}
             </div>
 
-            <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 gap-2 max-h-56 overflow-y-auto pr-1">
-              {filteredMinorRunes.map((rune) => {
-                const picked = runes.includes(rune.id);
-                const full = runes.length >= 4 && !picked;
+            <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 gap-2">
+              {filteredPrimaryRunes.map((rune) => {
+                const picked = primaryRunes.includes(rune.id);
+                const usedAsSecondary = secondaryRune === rune.id;
+                const full = primaryRunes.length >= 3 && !picked;
+                const disabled = full || usedAsSecondary;
                 return (
                   <div
                     key={rune.id}
                     className={`flex items-center gap-2 p-2 rounded-xl border transition-colors ${
                       picked
                         ? 'bg-[#E6B34B]/15 border-[#E6B34B] text-white'
-                        : full
-                        ? 'bg-[#0E1624]/40 border-white/[0.04] text-slate-500 opacity-60'
-                        : 'bg-[#0E1624] border-white/[0.06] text-slate-300 hover:border-white/25'
+                        : disabled
+                        ? 'bg-[#0B111C]/40 border-white/[0.04] text-slate-500 opacity-50'
+                        : 'bg-[#121B2B] border-white/[0.06] text-slate-300 hover:border-white/25'
                     }`}
                   >
                     <button
                       type="button"
-                      disabled={full}
-                      onClick={() => handleToggleMinorRune(rune.id)}
+                      disabled={disabled}
+                      onClick={() => handleTogglePrimaryRune(rune.id)}
                       className={`flex items-center gap-2 min-w-0 flex-1 text-left ${
-                        full ? 'cursor-not-allowed' : 'cursor-pointer'
+                        disabled ? 'cursor-not-allowed' : 'cursor-pointer'
                       }`}
                     >
-                      <RuneIcon
-                        name={rune.name}
-                        accent={rune.accent}
-                        image={rune.image}
-                      />
+                      <RuneIcon name={rune.name} accent={rune.accent} image={rune.image} />
                       <div className="min-w-0 flex-1">
-                        <div className="text-[11px] font-medium truncate">
-                          {rune.name}
+                        <div className="text-[11px] font-medium truncate flex items-center gap-1">
+                          {picked && <Check className="w-3 h-3 text-[#E6B34B] shrink-0" />}
+                          <span className="truncate">{rune.name}</span>
                         </div>
-                        <div className="text-[10px] text-slate-400 flex items-center gap-1">
-                          {picked && <Check className="w-3 h-3 text-[#E6B34B]" />}
-                          <span>{getRuneTreeLabel(rune.tree, lang)}</span>
+                        <div className="text-[10px] text-slate-400 truncate">
+                          {usedAsSecondary
+                            ? lang === 'en' ? 'Secondary' : 'Secundária'
+                            : getRuneTreeLabel(rune.tree, lang)}
                         </div>
                       </div>
                     </button>
@@ -867,6 +1148,265 @@ export function CommunityBuildFormModal({
                       <Info className="w-3.5 h-3.5" />
                     </button>
                   </div>
+                );
+              })}
+            </div>
+          </div>
+
+          {/* 1 Runa Secundária (separada por árvore) */}
+          <div className="space-y-3 rounded-2xl bg-[#0E1624]/50 border border-white/[0.08] p-3.5">
+            <div className="flex flex-wrap items-center justify-between gap-2">
+              <span className="text-xs font-semibold text-slate-100">
+                {t.commFormSecondaryRuneLabel} * ({secondaryRune ? 1 : 0}/1)
+              </span>
+              {secondaryRune && RUNES[secondaryRune] && (
+                <span className="inline-flex items-center gap-1.5 text-[11px] font-semibold text-[#60A5FA]">
+                  <RuneIcon
+                    name={RUNES[secondaryRune].name}
+                    accent={RUNES[secondaryRune].accent}
+                    image={RUNES[secondaryRune].image}
+                  />
+                  {RUNES[secondaryRune].name}
+                </span>
+              )}
+            </div>
+
+            <div className="flex gap-1.5 overflow-x-auto pb-0.5">
+              {MINOR_TREES.map((tree) => {
+                const active = secondaryTree === tree.id;
+                return (
+                  <button
+                    key={tree.id}
+                    type="button"
+                    onClick={() => setSecondaryTree(tree.id)}
+                    className={`inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-xs font-medium border whitespace-nowrap shrink-0 cursor-pointer ${
+                      active
+                        ? `${tree.activeBg} ${tree.activeBorder} text-white`
+                        : 'bg-[#121B2B] border-white/[0.08] text-slate-300 hover:text-white'
+                    }`}
+                  >
+                    <span className="w-2 h-2 rounded-full" style={{ backgroundColor: tree.dot }} />
+                    {getRuneTreeLabel(tree.id, lang)}
+                  </button>
+                );
+              })}
+            </div>
+
+            <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 gap-2">
+              {filteredSecondaryRunes.map((rune) => {
+                const picked = secondaryRune === rune.id;
+                const usedAsPrimary = primaryRunes.includes(rune.id);
+                return (
+                  <div
+                    key={rune.id}
+                    className={`flex items-center gap-2 p-2 rounded-xl border transition-colors ${
+                      picked
+                        ? 'bg-[#60A5FA]/15 border-[#60A5FA] text-white'
+                        : usedAsPrimary
+                        ? 'bg-[#0B111C]/40 border-white/[0.04] text-slate-500 opacity-50'
+                        : 'bg-[#121B2B] border-white/[0.06] text-slate-300 hover:border-white/25'
+                    }`}
+                  >
+                    <button
+                      type="button"
+                      disabled={usedAsPrimary}
+                      onClick={() => handleSelectSecondaryRune(rune.id)}
+                      className={`flex items-center gap-2 min-w-0 flex-1 text-left ${
+                        usedAsPrimary ? 'cursor-not-allowed' : 'cursor-pointer'
+                      }`}
+                    >
+                      <RuneIcon name={rune.name} accent={rune.accent} image={rune.image} />
+                      <div className="min-w-0 flex-1">
+                        <div className="text-[11px] font-medium truncate flex items-center gap-1">
+                          {picked && <Check className="w-3 h-3 text-[#60A5FA] shrink-0" />}
+                          <span className="truncate">{rune.name}</span>
+                        </div>
+                        <div className="text-[10px] text-slate-400 truncate">
+                          {usedAsPrimary
+                            ? lang === 'en' ? 'Primary' : 'Primária'
+                            : getRuneTreeLabel(rune.tree, lang)}
+                        </div>
+                      </div>
+                    </button>
+                    <button
+                      type="button"
+                      onClick={() => setInspectedRune(rune)}
+                      aria-label={rune.name}
+                      className="p-1 rounded-lg text-slate-400 hover:text-[#E6B34B] hover:bg-white/[0.06] cursor-pointer shrink-0"
+                    >
+                      <Info className="w-3.5 h-3.5" />
+                    </button>
+                  </div>
+                );
+              })}
+            </div>
+          </div>
+
+          {/* Matchups Boas e Ruins */}
+          <div className="space-y-3 rounded-2xl bg-[#0E1624]/50 border border-white/[0.08] p-3.5">
+            <div className="flex flex-wrap items-center justify-between gap-2">
+              <div>
+                <span className="text-xs font-semibold text-slate-100 block">
+                  {lang === 'en' ? 'Good & bad matchups' : 'Matchups boas e ruins'}
+                </span>
+                <span className="text-[11px] text-slate-400">
+                  {t.commFormMatchupsHint}
+                </span>
+              </div>
+            </div>
+
+            <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
+              {/* Lista Bom contra */}
+              <div
+                onClick={() => setMatchupTab('good')}
+                className={`rounded-xl border p-2.5 space-y-2 cursor-pointer transition-colors ${
+                  matchupTab === 'good'
+                    ? 'bg-[#34D399]/10 border-[#34D399]/60'
+                    : 'bg-[#121B2B] border-white/[0.06]'
+                }`}
+              >
+                <div className="flex items-center justify-between text-[11px] font-semibold text-[#34D399]">
+                  <span className="inline-flex items-center gap-1">
+                    <ShieldCheck className="w-3.5 h-3.5" />
+                    {t.commFormGoodMatchupsLabel}
+                  </span>
+                  <span className="font-mono">{goodMatchups.length}/{BUILD_CONSTRAINTS.MAX_MATCHUPS}</span>
+                </div>
+                <div className="flex flex-wrap gap-1.5 min-h-[34px]">
+                  {goodMatchups.length === 0 ? (
+                    <span className="text-[10px] text-slate-500 self-center">
+                      {lang === 'en' ? 'Select below' : 'Selecione abaixo'}
+                    </span>
+                  ) : (
+                    goodMatchups.map((id) => {
+                      const c = CHAMPION_BY_ID[id];
+                      if (!c) return null;
+                      return (
+                        <button
+                          key={id}
+                          type="button"
+                          onClick={(ev) => {
+                            ev.stopPropagation();
+                            setGoodMatchups((prev) => prev.filter((x) => x !== id));
+                          }}
+                          title={c.name}
+                          className="inline-flex items-center gap-1.5 pr-2 py-0.5 pl-0.5 rounded-lg bg-[#0B111C] border border-[#34D399]/40 text-[10px] text-white cursor-pointer"
+                        >
+                          <ChampionArtwork champion={c} className="w-6 h-6" rounded="rounded-md" />
+                          <span>{c.name}</span>
+                          <X className="w-3 h-3 text-slate-400" />
+                        </button>
+                      );
+                    })
+                  )}
+                </div>
+              </div>
+
+              {/* Lista Ruim contra */}
+              <div
+                onClick={() => setMatchupTab('bad')}
+                className={`rounded-xl border p-2.5 space-y-2 cursor-pointer transition-colors ${
+                  matchupTab === 'bad'
+                    ? 'bg-[#FB7185]/10 border-[#FB7185]/60'
+                    : 'bg-[#121B2B] border-white/[0.06]'
+                }`}
+              >
+                <div className="flex items-center justify-between text-[11px] font-semibold text-[#FB7185]">
+                  <span className="inline-flex items-center gap-1">
+                    <ShieldAlert className="w-3.5 h-3.5" />
+                    {t.commFormBadMatchupsLabel}
+                  </span>
+                  <span className="font-mono">{badMatchups.length}/{BUILD_CONSTRAINTS.MAX_MATCHUPS}</span>
+                </div>
+                <div className="flex flex-wrap gap-1.5 min-h-[34px]">
+                  {badMatchups.length === 0 ? (
+                    <span className="text-[10px] text-slate-500 self-center">
+                      {lang === 'en' ? 'Select below' : 'Selecione abaixo'}
+                    </span>
+                  ) : (
+                    badMatchups.map((id) => {
+                      const c = CHAMPION_BY_ID[id];
+                      if (!c) return null;
+                      return (
+                        <button
+                          key={id}
+                          type="button"
+                          onClick={(ev) => {
+                            ev.stopPropagation();
+                            setBadMatchups((prev) => prev.filter((x) => x !== id));
+                          }}
+                          title={c.name}
+                          className="inline-flex items-center gap-1.5 pr-2 py-0.5 pl-0.5 rounded-lg bg-[#0B111C] border border-[#FB7185]/40 text-[10px] text-white cursor-pointer"
+                        >
+                          <ChampionArtwork champion={c} className="w-6 h-6" rounded="rounded-md" />
+                          <span>{c.name}</span>
+                          <X className="w-3 h-3 text-slate-400" />
+                        </button>
+                      );
+                    })
+                  )}
+                </div>
+              </div>
+            </div>
+
+            <div className="relative">
+              <Search className="w-4 h-4 text-slate-400 absolute left-3 top-1/2 -translate-y-1/2 pointer-events-none" />
+              <input
+                type="text"
+                value={matchupSearch}
+                onChange={(e) => setMatchupSearch(e.target.value)}
+                placeholder={
+                  matchupTab === 'good'
+                    ? lang === 'en'
+                      ? 'Search champion to add to Good vs...'
+                      : 'Buscar campeão para adicionar em Bom contra...'
+                    : lang === 'en'
+                    ? 'Search champion to add to Weak vs...'
+                    : 'Buscar campeão para adicionar em Ruim contra...'
+                }
+                className="w-full h-9 pl-9 pr-8 rounded-xl bg-[#0B111C] border border-white/10 text-xs text-white placeholder:text-slate-500 focus:border-[#E6B34B] outline-none"
+              />
+              {matchupSearch && (
+                <button
+                  type="button"
+                  onClick={() => setMatchupSearch('')}
+                  aria-label={t.heroClearSearch}
+                  className="absolute right-2 top-1/2 -translate-y-1/2 p-1 text-slate-400 hover:text-white cursor-pointer"
+                >
+                  <X className="w-3.5 h-3.5" />
+                </button>
+              )}
+            </div>
+
+            <div className="grid grid-cols-3 sm:grid-cols-6 gap-2 max-h-44 overflow-y-auto pr-1">
+              {filteredMatchupChampions.map((c) => {
+                const inGood = goodMatchups.includes(c.id);
+                const inBad = badMatchups.includes(c.id);
+                const active = matchupTab === 'good' ? inGood : inBad;
+                const full =
+                  (matchupTab === 'good' ? goodMatchups.length : badMatchups.length) >=
+                    BUILD_CONSTRAINTS.MAX_MATCHUPS && !active;
+                return (
+                  <button
+                    key={c.id}
+                    type="button"
+                    disabled={full}
+                    onClick={() => handleToggleMatchup(c.id)}
+                    className={`flex flex-col items-center gap-1 p-1.5 rounded-xl border transition-colors ${
+                      inGood
+                        ? 'bg-[#34D399]/15 border-[#34D399] text-white cursor-pointer'
+                        : inBad
+                        ? 'bg-[#FB7185]/15 border-[#FB7185] text-white cursor-pointer'
+                        : full
+                        ? 'bg-[#0B111C]/40 border-white/[0.04] text-slate-500 opacity-50 cursor-not-allowed'
+                        : 'bg-[#121B2B] border-white/[0.06] text-slate-300 hover:border-white/25 cursor-pointer'
+                    }`}
+                  >
+                    <ChampionArtwork champion={c} className="w-8 h-8" rounded="rounded-lg" />
+                    <span className="text-[10px] font-medium truncate max-w-full">
+                      {c.name}
+                    </span>
+                  </button>
                 );
               })}
             </div>

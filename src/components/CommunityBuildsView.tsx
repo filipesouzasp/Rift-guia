@@ -8,6 +8,8 @@ import {
   Pencil,
   Plus,
   Search,
+  ShieldAlert,
+  ShieldCheck,
   Trash2,
   UserCircle2,
   X,
@@ -189,6 +191,9 @@ export function CommunityBuildsView({ onSelectChampion }: CommunityBuildsViewPro
                 notes: draft.notes.trim(),
                 rank: draft.rank,
                 patch: draft.patch,
+                situationalItems: [...draft.situationalItems],
+                goodMatchups: [...draft.goodMatchups],
+                badMatchups: [...draft.badMatchups],
                 updatedAtMs: Date.now(),
               }
             : b
@@ -733,6 +738,94 @@ export function CommunityBuildsView({ onSelectChampion }: CommunityBuildsViewPro
                       ))}
                     </div>
                   </div>
+
+                  {/* Itens situacionais (clicáveis) */}
+                  {build.situationalItems.length > 0 && (
+                    <div className="flex flex-wrap items-center gap-2 pt-2 border-t border-white/[0.06]">
+                      <span className="text-[11px] font-medium text-[#34D399] shrink-0">
+                        {t.commCardSituational}
+                      </span>
+                      {build.situationalItems.map((itemId, idx) => {
+                        const item = ITEMS[itemId];
+                        if (!item) return null;
+                        return (
+                          <button
+                            key={`${item.id}-${idx}`}
+                            type="button"
+                            onClick={() => {
+                              setInspectedRune(null);
+                              setInspectedItem(item);
+                            }}
+                            title={`${item.name} — ${item.summary}`}
+                            className="inline-flex items-center gap-1.5 pr-2 py-0.5 pl-0.5 rounded-lg bg-[#0E1624] border border-[#34D399]/25 hover:border-[#34D399]/70 transition-colors cursor-pointer"
+                          >
+                            <ItemIcon item={item} size="sm" />
+                            <span className="text-[10px] text-slate-200 max-w-[96px] truncate">
+                              {item.name}
+                            </span>
+                          </button>
+                        );
+                      })}
+                    </div>
+                  )}
+
+                  {/* Matchups boas e ruins */}
+                  {(build.goodMatchups.length > 0 || build.badMatchups.length > 0) && (
+                    <div className="grid grid-cols-1 sm:grid-cols-2 gap-2 pt-2 border-t border-white/[0.06]">
+                      {build.goodMatchups.length > 0 && (
+                        <div className="space-y-1.5">
+                          <div className="inline-flex items-center gap-1 text-[10px] font-semibold text-[#34D399]">
+                            <ShieldCheck className="w-3 h-3" />
+                            {t.commCardGoodVs}
+                          </div>
+                          <div className="flex flex-wrap gap-1.5">
+                            {build.goodMatchups.map((id) => {
+                              const mc = CHAMPION_BY_ID[id];
+                              if (!mc) return null;
+                              return (
+                                <button
+                                  key={id}
+                                  type="button"
+                                  onClick={() => onSelectChampion(mc)}
+                                  title={mc.name}
+                                  className="inline-flex items-center gap-1 pr-2 py-0.5 pl-0.5 rounded-lg bg-[#0E1624] border border-[#34D399]/30 hover:border-[#34D399] text-[10px] text-slate-200 cursor-pointer"
+                                >
+                                  <ChampionArtwork champion={mc} className="w-5 h-5" rounded="rounded-md" />
+                                  <span className="truncate max-w-[68px]">{mc.name}</span>
+                                </button>
+                              );
+                            })}
+                          </div>
+                        </div>
+                      )}
+                      {build.badMatchups.length > 0 && (
+                        <div className="space-y-1.5">
+                          <div className="inline-flex items-center gap-1 text-[10px] font-semibold text-[#FB7185]">
+                            <ShieldAlert className="w-3 h-3" />
+                            {t.commCardBadVs}
+                          </div>
+                          <div className="flex flex-wrap gap-1.5">
+                            {build.badMatchups.map((id) => {
+                              const mc = CHAMPION_BY_ID[id];
+                              if (!mc) return null;
+                              return (
+                                <button
+                                  key={id}
+                                  type="button"
+                                  onClick={() => onSelectChampion(mc)}
+                                  title={mc.name}
+                                  className="inline-flex items-center gap-1 pr-2 py-0.5 pl-0.5 rounded-lg bg-[#0E1624] border border-[#FB7185]/30 hover:border-[#FB7185] text-[10px] text-slate-200 cursor-pointer"
+                                >
+                                  <ChampionArtwork champion={mc} className="w-5 h-5" rounded="rounded-md" />
+                                  <span className="truncate max-w-[68px]">{mc.name}</span>
+                                </button>
+                              );
+                            })}
+                          </div>
+                        </div>
+                      )}
+                    </div>
+                  )}
 
                   {/* Optional notes */}
                   {build.notes && (

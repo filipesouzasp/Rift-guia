@@ -90,6 +90,18 @@
           "description": "Wild Rift patch version for which the build was created.",
           "enum": ["7.3", "7.2", "7.1", "7.0"]
         },
+        "situationalItems": {
+          "type": "array",
+          "description": "Optional list of up to 4 situational replacement item IDs."
+        },
+        "goodMatchups": {
+          "type": "array",
+          "description": "Optional list of up to 4 champion IDs this build is strong against."
+        },
+        "badMatchups": {
+          "type": "array",
+          "description": "Optional list of up to 4 champion IDs this build is weak against."
+        },
         "visibility": {
           "type": "string",
           "description": "Visibility flag enforced by list queries.",

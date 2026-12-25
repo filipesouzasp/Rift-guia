@@ -323,6 +323,8 @@ export interface TranslationDict {
   commValTitleLength: string;
   commValCoreItems: string;
   commValCoreDuplicate: string;
+  commValSituational: string;
+  commValMatchups: string;
   commValBoots: string;
   commValEnchant: string;
   commValKeystone: string;
@@ -331,6 +333,16 @@ export interface TranslationDict {
   commValNotesLength: string;
   commShowMoreBtn: (remaining: number) => string;
   commClearSelection: string;
+  commFormSituationalLabel: string;
+  commFormSituationalHint: string;
+  commFormPrimaryRunesLabel: string;
+  commFormSecondaryRuneLabel: string;
+  commFormGoodMatchupsLabel: string;
+  commFormBadMatchupsLabel: string;
+  commFormMatchupsHint: string;
+  commCardSituational: string;
+  commCardGoodVs: string;
+  commCardBadVs: string;
 }
 
 const PT: TranslationDict = {
@@ -657,14 +669,26 @@ const PT: TranslationDict = {
   commValTitleLength: 'O título deve ter entre 3 e 60 caracteres.',
   commValCoreItems: 'Escolha exatamente 6 itens válidos (incluindo botas, se quiser).',
   commValCoreDuplicate: 'Não repita o mesmo item duas vezes.',
+  commValSituational: 'Escolha até 4 itens situacionais válidos.',
+  commValMatchups: 'Escolha até 4 campeões válidos em cada lista de matchups.',
   commValBoots: 'Selecione uma bota válida.',
   commValEnchant: 'Selecione um encantamento válido.',
   commValKeystone: 'Selecione uma runa chave.',
-  commValRunes: 'Escolha exatamente 4 runas menores.',
+  commValRunes: 'Escolha exatamente 4 runas menores (3 primárias + 1 secundária).',
   commValRunesDuplicate: 'Não repita a mesma runa menor duas vezes.',
   commValNotesLength: 'A dica pode ter no máximo 300 caracteres.',
   commShowMoreBtn: (remaining) => `Mostrar mais (${remaining})`,
   commClearSelection: 'Limpar',
+  commFormSituationalLabel: 'Itens situacionais (opcional, até 4)',
+  commFormSituationalHint: 'Opções para trocar durante a partida (ex.: Corta-Cura, Zhonya, Presa da Serpente).',
+  commFormPrimaryRunesLabel: '3 runas primárias',
+  commFormSecondaryRuneLabel: '1 runa secundária',
+  commFormGoodMatchupsLabel: 'Bom contra (matchups boas)',
+  commFormBadMatchupsLabel: 'Ruim contra (matchups ruins)',
+  commFormMatchupsHint: 'Opcional · até 4 campeões em cada lista.',
+  commCardSituational: 'Situacionais:',
+  commCardGoodVs: 'Bom contra',
+  commCardBadVs: 'Ruim contra',
 };
 
 const EN: TranslationDict = {
@@ -991,14 +1015,26 @@ const EN: TranslationDict = {
   commValTitleLength: 'Title must be between 3 and 60 characters.',
   commValCoreItems: 'Pick exactly 6 valid items (including boots if desired).',
   commValCoreDuplicate: 'Do not select the same item twice.',
+  commValSituational: 'Pick up to 4 valid situational items.',
+  commValMatchups: 'Pick up to 4 valid champions in each matchup list.',
   commValBoots: 'Select valid boots.',
   commValEnchant: 'Select a valid enchantment.',
   commValKeystone: 'Select a keystone rune.',
-  commValRunes: 'Pick exactly 4 minor runes.',
+  commValRunes: 'Pick exactly 4 minor runes (3 primary + 1 secondary).',
   commValRunesDuplicate: 'Do not select the same minor rune twice.',
   commValNotesLength: 'Tip can be at most 300 characters.',
   commShowMoreBtn: (remaining) => `Show more (${remaining})`,
   commClearSelection: 'Clear',
+  commFormSituationalLabel: 'Situational items (optional, up to 4)',
+  commFormSituationalHint: 'Swap options for specific enemies (e.g. Anti-heal, Zhonya, Serpent’s Fang).',
+  commFormPrimaryRunesLabel: '3 primary runes',
+  commFormSecondaryRuneLabel: '1 secondary rune',
+  commFormGoodMatchupsLabel: 'Strong against (good matchups)',
+  commFormBadMatchupsLabel: 'Weak against (bad matchups)',
+  commFormMatchupsHint: 'Optional · up to 4 champions per list.',
+  commCardSituational: 'Situational:',
+  commCardGoodVs: 'Good vs',
+  commCardBadVs: 'Weak vs',
 };
 
 export const TRANSLATIONS: Record<Language, TranslationDict> = {

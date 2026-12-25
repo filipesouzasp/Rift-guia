@@ -56,6 +56,28 @@ service cloud.firestore {
         && isValidItemId(arr[3]);
     }
 
+    function isValidChampId(id) {
+      return id is string && id.size() >= 1 && id.size() <= 64 && id.matches('^[a-z0-9_]+$');
+    }
+
+    function isValidOptionalItemList(arr) {
+      return arr is list
+        && arr.size() <= 4
+        && (arr.size() < 1 || isValidItemId(arr[0]))
+        && (arr.size() < 2 || isValidItemId(arr[1]))
+        && (arr.size() < 3 || isValidItemId(arr[2]))
+        && (arr.size() < 4 || isValidItemId(arr[3]));
+    }
+
+    function isValidOptionalChampList(arr) {
+      return arr is list
+        && arr.size() <= 4
+        && (arr.size() < 1 || isValidChampId(arr[0]))
+        && (arr.size() < 2 || isValidChampId(arr[1]))
+        && (arr.size() < 3 || isValidChampId(arr[2]))
+        && (arr.size() < 4 || isValidChampId(arr[3]));
+    }
+
     function isValidMode(mode) {
       return mode in ['normal', 'aram', 'aaa_aram', 'arena', 'rift_rumble', 'urf'];
     }
@@ -80,14 +102,14 @@ service cloud.firestore {
         && data.keys().hasOnly([
           'authorId', 'authorName', 'championId', 'mode', 'title',
           'coreItems', 'boots', 'enchantment', 'keystone', 'runes',
-          'notes', 'rank', 'patch', 'visibility', 'likesCount', 'createdAt', 'updatedAt'
+          'notes', 'rank', 'patch', 'situationalItems', 'goodMatchups', 'badMatchups',
+          'visibility', 'likesCount', 'createdAt', 'updatedAt'
         ])
         && isValidId(data.authorId)
         && data.authorName is string
         && data.authorName.size() >= 1 && data.authorName.size() <= 40
         && !data.authorName.matches('.*@.*')
-        && data.championId is string && data.championId.size() >= 1 && data.championId.size() <= 64
-        && data.championId.matches('^[a-z0-9_]+$')
+        && isValidChampId(data.championId)
         && data.mode is string && isValidMode(data.mode)
         && data.title is string && data.title.size() >= 3 && data.title.size() <= 60
         && isValidItemTuple(data.coreItems)
@@ -98,6 +120,9 @@ service cloud.firestore {
         && data.notes is string && data.notes.size() <= 300
         && (!('rank' in data) || (data.rank is string && isValidRank(data.rank)))
         && (!('patch' in data) || (data.patch is string && isValidPatch(data.patch)))
+        && (!('situationalItems' in data) || isValidOptionalItemList(data.situationalItems))
+        && (!('goodMatchups' in data) || isValidOptionalChampList(data.goodMatchups))
+        && (!('badMatchups' in data) || isValidOptionalChampList(data.badMatchups))
         && data.visibility == 'public'
         && data.likesCount is int && data.likesCount >= 0 && data.likesCount <= 1000000
         && data.createdAt is timestamp
@@ -149,7 +174,8 @@ service cloud.firestore {
             && incoming().diff(existing()).affectedKeys().hasOnly([
               'authorName', 'championId', 'mode', 'title',
               'coreItems', 'boots', 'enchantment', 'keystone',
-              'runes', 'notes', 'rank', 'patch', 'updatedAt'
+              'runes', 'notes', 'rank', 'patch',
+              'situationalItems', 'goodMatchups', 'badMatchups', 'updatedAt'
             ])
           )
           // Action 2: Atomic Like (+1) paired with creating /likes/{uid}
