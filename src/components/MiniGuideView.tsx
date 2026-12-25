@@ -9,7 +9,7 @@ import {
   ChevronUp,
   X,
 } from 'lucide-react';
-import { ChampionGuide } from '../data/types';
+import { ChampionGuide, ItemInfo, RuneInfo } from '../data/types';
 import { ITEMS, RUNES, SPELLS } from '../data/itemsAndRunes';
 import { CHAMPION_BY_ID, CHAMPION_BY_NAME } from '../data/champions';
 import { useAppSettings } from '../contexts/AppSettingsContext';
@@ -21,6 +21,7 @@ import {
   SpellIcon,
   TierMark,
 } from './IllustratedArt';
+import { ItemRuneDetailModal } from './ItemRuneDetailModal';
 
 interface MiniGuideViewProps {
   champion: ChampionGuide;
@@ -41,9 +42,14 @@ export function MiniGuideView({
   const [searchOpen, setSearchOpen] = useState(false);
   const [query, setQuery] = useState('');
   const [showFloatingTip, setShowFloatingTip] = useState(false);
+  const [inspectedItem, setInspectedItem] = useState<ItemInfo | null>(null);
+  const [inspectedRune, setInspectedRune] = useState<RuneInfo | null>(null);
 
-  const boots = ITEMS[champion.boots];
-  const enchant = ITEMS[champion.enchantment];
+  const sixItems = Array.from(
+    new Set([...champion.coreItems.slice(0, 5), champion.boots])
+  )
+    .map((id) => ITEMS[id])
+    .filter((item): item is ItemInfo => Boolean(item) && item.category !== 'encantamento');
   const keystone = RUNES[champion.runes.keystone];
   const skillOrder = champion.skills
     .filter((s) => s.priority > 0)
@@ -152,7 +158,7 @@ export function MiniGuideView({
           </div>
         )}
 
-        {/* 5 ITENS EM ORDEM */}
+        {/* 6 ITENS EM ORDEM (COM BOTAS) */}
         <section className="rounded-xl bg-[#121B2B] border border-white/[0.08] p-2.5">
           <div className="flex items-center justify-between mb-2">
             <span className="text-[11px] font-semibold text-slate-300">
@@ -160,56 +166,31 @@ export function MiniGuideView({
             </span>
             <span className="text-[10px] font-mono text-[#E6B34B]">Patch 7.3</span>
           </div>
-          <div className="grid grid-cols-5 gap-1.5">
-            {champion.coreItems.map((itemId, idx) => {
-              const item = ITEMS[itemId];
-              if (!item) return null;
-              return (
-                <div
-                  key={item.id}
-                  className="flex flex-col items-center gap-1 text-center"
-                  title={`${item.name} — ${item.whenToBuy}`}
-                >
-                  <div className="relative">
-                    <ItemIcon item={item} size="sm" />
-                    <span className="absolute -top-1 -left-1 w-4 h-4 rounded-full bg-[#0B111C] border border-[#E6B34B]/70 text-[9px] font-mono font-bold text-[#E6B34B] flex items-center justify-center">
-                      {idx + 1}
-                    </span>
-                  </div>
-                  <span className="text-[9px] leading-tight text-slate-300 line-clamp-2 w-full">
-                    {item.name}
+          <div className="grid grid-cols-3 sm:grid-cols-6 gap-1.5">
+            {sixItems.map((item, idx) => (
+              <button
+                key={item.id}
+                type="button"
+                onClick={() => {
+                  setInspectedRune(null);
+                  setInspectedItem(item);
+                }}
+                className="flex flex-col items-center gap-1 text-center p-1 rounded-lg hover:bg-white/[0.05] cursor-pointer"
+                title={`${item.name} — ${item.whenToBuy}`}
+              >
+                <div className="relative">
+                  <ItemIcon item={item} size="sm" />
+                  <span className="absolute -top-1 -left-1 w-4 h-4 rounded-full bg-[#0B111C] border border-[#E6B34B]/70 text-[9px] font-mono font-bold text-[#E6B34B] flex items-center justify-center">
+                    {idx + 1}
                   </span>
                 </div>
-              );
-            })}
+                <span className="text-[9px] leading-tight text-slate-300 line-clamp-2 w-full">
+                  {item.name}
+                </span>
+              </button>
+            ))}
           </div>
         </section>
-
-        {/* BOTA + ENCANTAMENTO */}
-        <div className="grid grid-cols-2 gap-2">
-          {boots && (
-            <div className="rounded-xl bg-[#121B2B] border border-white/[0.08] p-2 flex items-center gap-2 min-w-0">
-              <ItemIcon item={boots} size="sm" />
-              <div className="min-w-0">
-                <div className="text-[10px] text-slate-400">{t.miniBoot}</div>
-                <div className="text-[11px] font-semibold text-white leading-tight line-clamp-2">
-                  {boots.name}
-                </div>
-              </div>
-            </div>
-          )}
-          {enchant && (
-            <div className="rounded-xl bg-[#121B2B] border border-[#E6B34B]/25 p-2 flex items-center gap-2 min-w-0">
-              <ItemIcon item={enchant} size="sm" />
-              <div className="min-w-0">
-                <div className="text-[10px] text-[#E6B34B]">{t.miniEnchant}</div>
-                <div className="text-[11px] font-semibold text-white leading-tight line-clamp-2">
-                  {enchant.name}
-                </div>
-              </div>
-            </div>
-          )}
-        </div>
 
         {/* RUNA CHAVE + FEITIÇOS + ORDEM DE SKILLS */}
         <div className="grid grid-cols-2 gap-2">
@@ -330,6 +311,15 @@ export function MiniGuideView({
           )}
         </div>
       </div>
+
+      <ItemRuneDetailModal
+        item={inspectedItem}
+        rune={inspectedRune}
+        onClose={() => {
+          setInspectedItem(null);
+          setInspectedRune(null);
+        }}
+      />
     </div>
   );
 }

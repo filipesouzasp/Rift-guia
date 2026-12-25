@@ -571,7 +571,7 @@ export const FULL_ROSTER: ChampionGuide[] = [
         "reason": "Proteção contra magos fortes."
       },
       {
-        "itemId": "enc_mercurial",
+        "itemId": "bencao_mikael",
         "reason": "Para limpar atordoamentos perigosos."
       }
     ],
@@ -1439,7 +1439,7 @@ export const FULL_ROSTER: ChampionGuide[] = [
         "reason": "Proteção contra magos fortes."
       },
       {
-        "itemId": "enc_mercurial",
+        "itemId": "bencao_mikael",
         "reason": "Para limpar atordoamentos perigosos."
       }
     ],
@@ -2645,7 +2645,7 @@ export const FULL_ROSTER: ChampionGuide[] = [
         "reason": "Proteção contra magos fortes."
       },
       {
-        "itemId": "enc_mercurial",
+        "itemId": "bencao_mikael",
         "reason": "Para limpar atordoamentos perigosos."
       }
     ],
@@ -3862,7 +3862,7 @@ export const FULL_ROSTER: ChampionGuide[] = [
         "reason": "Proteção contra magos fortes."
       },
       {
-        "itemId": "enc_mercurial",
+        "itemId": "bencao_mikael",
         "reason": "Para limpar atordoamentos perigosos."
       }
     ],
@@ -5765,7 +5765,7 @@ export const FULL_ROSTER: ChampionGuide[] = [
         "reason": "Proteção contra magos fortes."
       },
       {
-        "itemId": "enc_mercurial",
+        "itemId": "bencao_mikael",
         "reason": "Para limpar atordoamentos perigosos."
       }
     ],
@@ -6804,7 +6804,7 @@ export const FULL_ROSTER: ChampionGuide[] = [
         "reason": "Corta-cura quando o inimigo regenera muita vida."
       },
       {
-        "itemId": "enc_estase",
+        "itemId": "ampulheta_zhonya",
         "reason": "Proteção contra assassinos focando você."
       }
     ],
@@ -7327,7 +7327,7 @@ export const FULL_ROSTER: ChampionGuide[] = [
         "reason": "Proteção contra magos fortes."
       },
       {
-        "itemId": "enc_mercurial",
+        "itemId": "bencao_mikael",
         "reason": "Para limpar atordoamentos perigosos."
       }
     ],
@@ -7671,7 +7671,7 @@ export const FULL_ROSTER: ChampionGuide[] = [
         "reason": "Proteção contra magos fortes."
       },
       {
-        "itemId": "enc_mercurial",
+        "itemId": "bencao_mikael",
         "reason": "Para limpar atordoamentos perigosos."
       }
     ],
@@ -8015,7 +8015,7 @@ export const FULL_ROSTER: ChampionGuide[] = [
         "reason": "Proteção contra magos fortes."
       },
       {
-        "itemId": "enc_mercurial",
+        "itemId": "bencao_mikael",
         "reason": "Para limpar atordoamentos perigosos."
       }
     ],
@@ -8187,7 +8187,7 @@ export const FULL_ROSTER: ChampionGuide[] = [
         "reason": "Proteção contra magos fortes."
       },
       {
-        "itemId": "enc_mercurial",
+        "itemId": "bencao_mikael",
         "reason": "Para limpar atordoamentos perigosos."
       }
     ],
@@ -8360,7 +8360,7 @@ export const FULL_ROSTER: ChampionGuide[] = [
         "reason": "Corta-cura quando o inimigo regenera muita vida."
       },
       {
-        "itemId": "enc_estase",
+        "itemId": "ampulheta_zhonya",
         "reason": "Proteção contra assassinos focando você."
       }
     ],
@@ -8877,7 +8877,7 @@ export const FULL_ROSTER: ChampionGuide[] = [
         "reason": "Proteção contra magos fortes."
       },
       {
-        "itemId": "enc_mercurial",
+        "itemId": "bencao_mikael",
         "reason": "Para limpar atordoamentos perigosos."
       }
     ],
@@ -9566,7 +9566,7 @@ export const FULL_ROSTER: ChampionGuide[] = [
         "reason": "Proteção contra magos fortes."
       },
       {
-        "itemId": "enc_mercurial",
+        "itemId": "bencao_mikael",
         "reason": "Para limpar atordoamentos perigosos."
       }
     ],
@@ -9738,7 +9738,7 @@ export const FULL_ROSTER: ChampionGuide[] = [
         "reason": "Proteção contra magos fortes."
       },
       {
-        "itemId": "enc_mercurial",
+        "itemId": "bencao_mikael",
         "reason": "Para limpar atordoamentos perigosos."
       }
     ],
@@ -10775,7 +10775,7 @@ export const FULL_ROSTER: ChampionGuide[] = [
         "reason": "Corta-cura quando o inimigo regenera muita vida."
       },
       {
-        "itemId": "enc_estase",
+        "itemId": "ampulheta_zhonya",
         "reason": "Proteção contra assassinos focando você."
       }
     ],
@@ -11815,7 +11815,7 @@ export const FULL_ROSTER: ChampionGuide[] = [
         "reason": "Corta-cura quando o inimigo regenera muita vida."
       },
       {
-        "itemId": "enc_estase",
+        "itemId": "ampulheta_zhonya",
         "reason": "Proteção contra assassinos focando você."
       }
     ],
@@ -12505,7 +12505,7 @@ export const FULL_ROSTER: ChampionGuide[] = [
         "reason": "Corta-cura quando o inimigo regenera muita vida."
       },
       {
-        "itemId": "enc_estase",
+        "itemId": "ampulheta_zhonya",
         "reason": "Proteção contra assassinos focando você."
       }
     ],
@@ -16485,7 +16485,7 @@ export const FULL_ROSTER: ChampionGuide[] = [
         "reason": "Proteção contra magos fortes."
       },
       {
-        "itemId": "enc_mercurial",
+        "itemId": "bencao_mikael",
         "reason": "Para limpar atordoamentos perigosos."
       }
     ],
@@ -16658,7 +16658,7 @@ export const FULL_ROSTER: ChampionGuide[] = [
         "reason": "Proteção contra magos fortes."
       },
       {
-        "itemId": "enc_mercurial",
+        "itemId": "bencao_mikael",
         "reason": "Para limpar atordoamentos perigosos."
       }
     ],
@@ -16831,7 +16831,7 @@ export const FULL_ROSTER: ChampionGuide[] = [
         "reason": "Corta-cura quando o inimigo regenera muita vida."
       },
       {
-        "itemId": "enc_estase",
+        "itemId": "ampulheta_zhonya",
         "reason": "Proteção contra assassinos focando você."
       }
     ],
@@ -17867,7 +17867,7 @@ export const FULL_ROSTER: ChampionGuide[] = [
         "reason": "Proteção contra magos fortes."
       },
       {
-        "itemId": "enc_mercurial",
+        "itemId": "bencao_mikael",
         "reason": "Para limpar atordoamentos perigosos."
       }
     ],
@@ -18384,7 +18384,7 @@ export const FULL_ROSTER: ChampionGuide[] = [
         "reason": "Corta-cura quando o inimigo regenera muita vida."
       },
       {
-        "itemId": "enc_estase",
+        "itemId": "ampulheta_zhonya",
         "reason": "Proteção contra assassinos focando você."
       }
     ],
@@ -18556,7 +18556,7 @@ export const FULL_ROSTER: ChampionGuide[] = [
         "reason": "Corta-cura quando o inimigo regenera muita vida."
       },
       {
-        "itemId": "enc_estase",
+        "itemId": "ampulheta_zhonya",
         "reason": "Proteção contra assassinos focando você."
       }
     ],
@@ -19593,7 +19593,7 @@ export const FULL_ROSTER: ChampionGuide[] = [
         "reason": "Proteção contra magos fortes."
       },
       {
-        "itemId": "enc_mercurial",
+        "itemId": "bencao_mikael",
         "reason": "Para limpar atordoamentos perigosos."
       }
     ],
@@ -19938,7 +19938,7 @@ export const FULL_ROSTER: ChampionGuide[] = [
         "reason": "Proteção contra magos fortes."
       },
       {
-        "itemId": "enc_mercurial",
+        "itemId": "bencao_mikael",
         "reason": "Para limpar atordoamentos perigosos."
       }
     ],
@@ -20287,7 +20287,7 @@ export const FULL_ROSTER: ChampionGuide[] = [
         "reason": "Proteção contra magos fortes."
       },
       {
-        "itemId": "enc_mercurial",
+        "itemId": "bencao_mikael",
         "reason": "Para limpar atordoamentos perigosos."
       }
     ],
@@ -20460,7 +20460,7 @@ export const FULL_ROSTER: ChampionGuide[] = [
         "reason": "Proteção contra magos fortes."
       },
       {
-        "itemId": "enc_mercurial",
+        "itemId": "bencao_mikael",
         "reason": "Para limpar atordoamentos perigosos."
       }
     ],
@@ -20978,7 +20978,7 @@ export const FULL_ROSTER: ChampionGuide[] = [
         "reason": "Proteção contra magos fortes."
       },
       {
-        "itemId": "enc_mercurial",
+        "itemId": "bencao_mikael",
         "reason": "Para limpar atordoamentos perigosos."
       }
     ],
@@ -22883,7 +22883,7 @@ export const FULL_ROSTER: ChampionGuide[] = [
         "reason": "Proteção contra magos fortes."
       },
       {
-        "itemId": "enc_mercurial",
+        "itemId": "bencao_mikael",
         "reason": "Para limpar atordoamentos perigosos."
       }
     ],
@@ -23581,7 +23581,7 @@ export const FULL_ROSTER: ChampionGuide[] = [
         "reason": "Proteção contra magos fortes."
       },
       {
-        "itemId": "enc_mercurial",
+        "itemId": "bencao_mikael",
         "reason": "Para limpar atordoamentos perigosos."
       }
     ],
@@ -23753,7 +23753,7 @@ export const FULL_ROSTER: ChampionGuide[] = [
         "reason": "Corta-cura quando o inimigo regenera muita vida."
       },
       {
-        "itemId": "enc_estase",
+        "itemId": "ampulheta_zhonya",
         "reason": "Proteção contra assassinos focando você."
       }
     ],
@@ -24098,7 +24098,7 @@ export const FULL_ROSTER: ChampionGuide[] = [
         "reason": "Proteção contra magos fortes."
       },
       {
-        "itemId": "enc_mercurial",
+        "itemId": "bencao_mikael",
         "reason": "Para limpar atordoamentos perigosos."
       }
     ],
@@ -24443,7 +24443,7 @@ export const FULL_ROSTER: ChampionGuide[] = [
         "reason": "Corta-cura quando o inimigo regenera muita vida."
       },
       {
-        "itemId": "enc_estase",
+        "itemId": "ampulheta_zhonya",
         "reason": "Proteção contra assassinos focando você."
       }
     ],

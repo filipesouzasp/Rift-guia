@@ -14,7 +14,7 @@ import {
 } from 'lucide-react';
 import { CHAMPION_BY_ID } from '../data/champions';
 import { ITEMS, RUNES } from '../data/itemsAndRunes';
-import { ChampionGuide } from '../data/types';
+import { ChampionGuide, ItemInfo, RuneInfo } from '../data/types';
 import { useAppSettings } from '../contexts/AppSettingsContext';
 import { useAuth } from '../contexts/AuthContext';
 import {
@@ -35,6 +35,7 @@ import {
 import { ChampionArtwork, ItemIcon, RuneIcon, TierMark } from './IllustratedArt';
 import { CommunityBuildFormModal } from './CommunityBuildFormModal';
 import { RankEmblem, getRankLabel } from './RankBadge';
+import { ItemRuneDetailModal } from './ItemRuneDetailModal';
 
 const MODE_LABELS: Record<CommunityMode, { pt: string; en: string }> = {
   normal: { pt: 'Normal', en: 'Normal' },
@@ -79,6 +80,8 @@ export function CommunityBuildsView({ onSelectChampion }: CommunityBuildsViewPro
   const [confirmDeleteId, setConfirmDeleteId] = useState<string | null>(null);
   const [likingId, setLikingId] = useState<string | null>(null);
   const [deletingId, setDeletingId] = useState<string | null>(null);
+  const [inspectedItem, setInspectedItem] = useState<ItemInfo | null>(null);
+  const [inspectedRune, setInspectedRune] = useState<RuneInfo | null>(null);
 
   const loadBuilds = useCallback(async () => {
     setLoading(true);
@@ -174,9 +177,8 @@ export function CommunityBuildsView({ onSelectChampion }: CommunityBuildsViewPro
                   draft.coreItems[2],
                   draft.coreItems[3],
                   draft.coreItems[4],
+                  draft.coreItems[5],
                 ],
-                boots: draft.boots,
-                enchantment: draft.enchantment,
                 keystone: draft.keystone,
                 runes: [
                   draft.runes[0],
@@ -558,8 +560,6 @@ export function CommunityBuildsView({ onSelectChampion }: CommunityBuildsViewPro
               const coreItems = build.coreItems
                 .map((id) => ITEMS[id])
                 .filter(Boolean);
-              const bootsItem = ITEMS[build.boots];
-              const enchantItem = ITEMS[build.enchantment];
               const keystoneRune = RUNES[build.keystone];
               const minorRunes = build.runes
                 .map((id) => RUNES[id])
@@ -663,35 +663,44 @@ export function CommunityBuildsView({ onSelectChampion }: CommunityBuildsViewPro
                     </button>
                   </div>
 
-                  {/* Items order + boots + enchant */}
-                  <div className="space-y-2.5 pt-3 border-t border-white/[0.06]">
-                    <div className="flex flex-wrap items-center gap-2">
+                  {/* 6 Items in order (including boots) — clickable for description */}
+                  <div className="space-y-3 pt-3 border-t border-white/[0.06]">
+                    <div className="grid grid-cols-3 sm:grid-cols-6 gap-2">
                       {coreItems.map((item, idx) => (
-                        <div key={`${item.id}-${idx}`} title={`${idx + 1}. ${item.name}`}>
-                          <ItemIcon item={item} size="sm" />
-                        </div>
+                        <button
+                          key={`${item.id}-${idx}`}
+                          type="button"
+                          onClick={() => {
+                            setInspectedRune(null);
+                            setInspectedItem(item);
+                          }}
+                          title={`${idx + 1}. ${item.name} — ${item.summary}`}
+                          className="flex flex-col items-center text-center gap-1 p-1.5 rounded-xl bg-[#0E1624] border border-white/[0.06] hover:border-[#E6B34B]/50 transition-colors cursor-pointer"
+                        >
+                          <div className="relative">
+                            <ItemIcon item={item} size="sm" />
+                            <span className="absolute -top-1 -left-1 w-4 h-4 rounded-full bg-[#0B111C] border border-[#E6B34B]/65 text-[9px] font-mono font-bold text-[#E6B34B] flex items-center justify-center">
+                              {idx + 1}
+                            </span>
+                          </div>
+                          <span className="text-[10px] leading-tight text-slate-300 line-clamp-2 w-full">
+                            {item.name}
+                          </span>
+                        </button>
                       ))}
-                      {(bootsItem || enchantItem) && (
-                        <div className="h-6 w-px bg-white/10 mx-0.5" aria-hidden="true" />
-                      )}
-                      {bootsItem && (
-                        <div title={bootsItem.name}>
-                          <ItemIcon item={bootsItem} size="sm" />
-                        </div>
-                      )}
-                      {enchantItem && (
-                        <div title={enchantItem.name}>
-                          <ItemIcon item={enchantItem} size="sm" />
-                        </div>
-                      )}
                     </div>
 
-                    {/* Runes row */}
+                    {/* Runes row — clickable for description */}
                     <div className="flex flex-wrap items-center gap-2">
                       {keystoneRune && (
-                        <div
-                          className="inline-flex items-center gap-1.5 pr-2 py-0.5 rounded-lg bg-[#0E1624] border border-white/[0.08]"
-                          title={keystoneRune.name}
+                        <button
+                          type="button"
+                          onClick={() => {
+                            setInspectedItem(null);
+                            setInspectedRune(keystoneRune);
+                          }}
+                          className="inline-flex items-center gap-1.5 pr-2.5 py-0.5 rounded-lg bg-[#0E1624] border border-white/[0.08] hover:border-[#E6B34B]/50 transition-colors cursor-pointer"
+                          title={`${keystoneRune.name} — ${keystoneRune.summary}`}
                         >
                           <RuneIcon
                             name={keystoneRune.name}
@@ -702,16 +711,25 @@ export function CommunityBuildsView({ onSelectChampion }: CommunityBuildsViewPro
                           <span className="text-[11px] font-medium text-slate-200">
                             {keystoneRune.name}
                           </span>
-                        </div>
+                        </button>
                       )}
                       {minorRunes.map((rune, idx) => (
-                        <div key={`${rune.id}-${idx}`} title={rune.name}>
+                        <button
+                          key={`${rune.id}-${idx}`}
+                          type="button"
+                          onClick={() => {
+                            setInspectedItem(null);
+                            setInspectedRune(rune);
+                          }}
+                          title={`${rune.name} — ${rune.summary}`}
+                          className="rounded-full hover:ring-2 hover:ring-[#E6B34B]/50 transition-all cursor-pointer"
+                        >
                           <RuneIcon
                             name={rune.name}
                             accent={rune.accent}
                             image={rune.image}
                           />
-                        </div>
+                        </button>
                       ))}
                     </div>
                   </div>
@@ -807,6 +825,16 @@ export function CommunityBuildsView({ onSelectChampion }: CommunityBuildsViewPro
           setEditingBuild(null);
         }}
         onSubmit={handleSaveBuild}
+      />
+
+      {/* Modal de descrição de item/runa */}
+      <ItemRuneDetailModal
+        item={inspectedItem}
+        rune={inspectedRune}
+        onClose={() => {
+          setInspectedItem(null);
+          setInspectedRune(null);
+        }}
       />
     </section>
   );

@@ -6,28 +6,29 @@ import { useAppSettings } from '../contexts/AppSettingsContext';
 import { getItemCategoryLabel } from '../i18n/translations';
 import { ItemIcon } from './IllustratedArt';
 
-const CATEGORY_IDS: ('todos' | ItemCategory)[] = [
+const CATEGORY_IDS: ('todos' | Exclude<ItemCategory, 'encantamento'>)[] = [
   'todos',
   'ataque',
   'magico',
   'defesa',
   'suporte',
   'botas',
-  'encantamento',
 ];
 
 export function ItemsCatalogView() {
   const { lang, t } = useAppSettings();
-  const [category, setCategory] = useState<'todos' | ItemCategory>('todos');
+  const [category, setCategory] = useState<'todos' | Exclude<ItemCategory, 'encantamento'>>('todos');
   const [query, setQuery] = useState('');
 
   const itemsList = useMemo(() => {
     return Object.values(ITEMS).filter((item) => {
+      if (item.category === 'encantamento') return false;
       const matchCat = category === 'todos' || item.category === category;
       const q = query.trim().toLowerCase();
       const matchQuery =
         !q ||
         item.name.toLowerCase().includes(q) ||
+        item.stats.toLowerCase().includes(q) ||
         item.summary.toLowerCase().includes(q) ||
         item.whenToBuy.toLowerCase().includes(q);
       return matchCat && matchQuery;

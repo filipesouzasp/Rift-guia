@@ -63,8 +63,11 @@ export function ChampionDetailView({
     window.scrollTo({ top: 0, behavior: 'smooth' });
   }, [champion.id, champion.coreItems]);
 
-  const bootsItem = ITEMS[champion.boots];
-  const enchantItem = ITEMS[champion.enchantment];
+  const sixItems = Array.from(
+    new Set([...champion.coreItems.slice(0, 5), champion.boots])
+  )
+    .map((id) => ITEMS[id])
+    .filter((item): item is ItemInfo => Boolean(item) && item.category !== 'encantamento');
   const keystone = RUNES[champion.runes.keystone];
   const secondaryRune = RUNES[champion.runes.secondary];
 
@@ -229,77 +232,33 @@ export function ChampionDetailView({
               <span className="text-xs font-mono text-slate-400 tabular-nums">Patch 7.3 · Wild Rift</span>
             </div>
 
-            <div className="grid grid-cols-2 sm:grid-cols-5 gap-3 mb-5">
-              {champion.coreItems.map((itemId, index) => {
-                const item = ITEMS[itemId];
-                if (!item) return null;
+            <div className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-6 gap-3 mb-5">
+              {sixItems.map((item, index) => {
                 const isSelected = selectedItem?.id === item.id;
+                const isBoot = item.category === 'botas';
                 return (
                   <button
                     key={item.id}
                     onClick={() => setSelectedItem(item)}
-                    className={`relative flex flex-col items-center text-center gap-2.5 p-3.5 rounded-xl border transition-all cursor-pointer ${
+                    className={`relative flex flex-col items-center text-center gap-2 p-3 rounded-xl border transition-all cursor-pointer ${
                       isSelected
                         ? 'bg-[#182336] border-[#E6B34B]/60'
                         : 'bg-[#0E1624] border-white/[0.06] hover:border-white/20'
                     }`}
                   >
                     <span className="text-[11px] font-mono text-slate-400 tabular-nums">
-                      {t.itemOrder(index + 1)}
+                      {isBoot ? t.modesBootLabel : t.itemOrder(index + 1)}
                     </span>
                     <ItemIcon item={item} size="lg" selected={isSelected} />
-                    <span className="text-sm font-medium text-white leading-tight line-clamp-2">
+                    <span className="text-xs sm:text-sm font-medium text-white leading-tight line-clamp-2">
                       {item.name}
                     </span>
-                    <span className="text-xs font-mono text-[#E6B34B] tabular-nums">
+                    <span className="text-[11px] font-mono text-[#E6B34B] tabular-nums">
                       {item.cost.toLocaleString(locale)} {t.goldSuffix}
                     </span>
                   </button>
                 );
               })}
-            </div>
-
-            {/* Botas e Encantamento */}
-            <div className="grid grid-cols-1 sm:grid-cols-2 gap-3 mb-5">
-              {bootsItem && (
-                <button
-                  onClick={() => setSelectedItem(bootsItem)}
-                  className={`flex items-center gap-4 p-4 rounded-xl border text-left transition-colors cursor-pointer ${
-                    selectedItem?.id === bootsItem.id
-                      ? 'bg-[#182336] border-[#E6B34B]/60'
-                      : 'bg-[#0E1624] border-white/[0.06] hover:border-white/20'
-                  }`}
-                >
-                  <ItemIcon item={bootsItem} size="md" selected={selectedItem?.id === bootsItem.id} />
-                  <div className="min-w-0 flex-1">
-                    <div className="text-xs text-slate-400">{t.recommendedBoots}</div>
-                    <div className="text-sm font-semibold text-white truncate">{bootsItem.name}</div>
-                    <div className="text-xs text-slate-400 truncate">{bootsItem.stats}</div>
-                  </div>
-                </button>
-              )}
-
-              {enchantItem && (
-                <button
-                  onClick={() => setSelectedItem(enchantItem)}
-                  className={`flex items-center gap-4 p-4 rounded-xl border text-left transition-colors cursor-pointer ${
-                    selectedItem?.id === enchantItem.id
-                      ? 'bg-[#182336] border-[#E6B34B]/60'
-                      : 'bg-[#0E1624] border-white/[0.06] hover:border-white/20'
-                  }`}
-                >
-                  <ItemIcon
-                    item={enchantItem}
-                    size="md"
-                    selected={selectedItem?.id === enchantItem.id}
-                  />
-                  <div className="min-w-0 flex-1">
-                    <div className="text-xs text-[#E6B34B]">{t.bootEnchantment}</div>
-                    <div className="text-sm font-semibold text-white truncate">{enchantItem.name}</div>
-                    <div className="text-xs text-slate-400 truncate">{enchantItem.stats}</div>
-                  </div>
-                </button>
-              )}
             </div>
 
             {/* Painel explicativo do item selecionado */}

@@ -308,7 +308,7 @@ const FEATURED_GUIDES: ChampionGuide[] = [
       'Ótimo contra times cheios de tanques físicos',
     ],
     weaknesses: [
-      'Encantamento de Mercúrio pode cancelar a Ultimate se o inimigo comprar',
+      'Bênção de Mikael e Purificar podem limpar o controle se o inimigo usar',
       'Movimentação lenta se errar o puxão (Habilidade 3)',
     ],
     spells: ['flash', 'fantasma'],
@@ -1401,7 +1401,7 @@ const FEATURED_GUIDES: ChampionGuide[] = [
     ],
     situationalItems: [
       { itemId: 'mandibula_malmortius', reason: 'Se houver magos fortes focando você.' },
-      { itemId: 'enc_mercurial', reason: 'Se o time inimigo tiver muitos atordoamentos.' },
+      { itemId: 'bencao_mikael', reason: 'Se o time inimigo tiver muitos atordoamentos.' },
     ],
     runes: {
       keystone: 'ritmo_fatal',
@@ -1521,7 +1521,7 @@ const FEATURED_GUIDES: ChampionGuide[] = [
     ],
     situationalItems: [
       { itemId: 'pressagio_randuin', reason: 'Se o atirador inimigo estiver muito forte.' },
-      { itemId: 'enc_medalhao', reason: 'Para proteger seu time contra dano em área.' },
+      { itemId: 'redencao', reason: 'Para proteger seu time contra dano em área.' },
     ],
     runes: {
       keystone: 'soberano_gelo',
@@ -1759,7 +1759,7 @@ const FEATURED_GUIDES: ChampionGuide[] = [
     ],
     situationalItems: [
       { itemId: 'morellonomicon', reason: 'Para cortar a cura inimiga quando seu time não tiver.' },
-      { itemId: 'enc_estase', reason: 'Se assassinos estiverem focando você diretamente.' },
+      { itemId: 'ampulheta_zhonya', reason: 'Se assassinos estiverem focando você diretamente.' },
     ],
     runes: {
       keystone: 'aery',

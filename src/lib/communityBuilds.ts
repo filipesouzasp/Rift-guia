@@ -2,6 +2,7 @@ import {
   Timestamp,
   collection,
   deleteDoc,
+  deleteField,
   doc,
   getDoc,
   getDocs,
@@ -47,7 +48,7 @@ export const BUILD_CONSTRAINTS = {
   TITLE_MIN: 3,
   TITLE_MAX: 60,
   NOTES_MAX: 300,
-  CORE_ITEMS_COUNT: 5,
+  CORE_ITEMS_COUNT: 6,
   MINOR_RUNES_COUNT: 4,
   CHAMPION_ID_REGEX: /^[a-z0-9_]+$/,
   LIST_LIMIT: 60,
@@ -60,9 +61,7 @@ export interface CommunityBuild {
   championId: string;
   mode: CommunityMode;
   title: string;
-  coreItems: [string, string, string, string, string];
-  boots: string;
-  enchantment: string;
+  coreItems: [string, string, string, string, string, string];
   keystone: string;
   runes: [string, string, string, string];
   notes: string;
@@ -80,8 +79,6 @@ export interface CommunityBuildDraft {
   mode: CommunityMode;
   title: string;
   coreItems: string[];
-  boots: string;
-  enchantment: string;
   keystone: string;
   runes: string[];
   notes: string;
@@ -99,8 +96,6 @@ export type BuildValidationErrorCode =
   | 'title_length'
   | 'coreItems_invalid'
   | 'coreItems_duplicate'
-  | 'boots_invalid'
-  | 'enchantment_invalid'
   | 'keystone_invalid'
   | 'runes_invalid'
   | 'runes_duplicate'
@@ -115,7 +110,7 @@ export function deriveSafeDefaultNickname(displayName: string | null | undefined
 
 export function validateCommunityBuildDraft(
   draft: CommunityBuildDraft
-): { valid: true; sanitized: Omit<CommunityBuildDraft, 'coreItems' | 'runes'> & { coreItems: [string, string, string, string, string]; runes: [string, string, string, string] } } | { valid: false; code: BuildValidationErrorCode } {
+): { valid: true; sanitized: Omit<CommunityBuildDraft, 'coreItems' | 'runes'> & { coreItems: [string, string, string, string, string, string]; runes: [string, string, string, string] } } | { valid: false; code: BuildValidationErrorCode } {
   const authorName = draft.authorName.trim().slice(0, BUILD_CONSTRAINTS.AUTHOR_NAME_MAX);
   const title = draft.title.trim();
   const notes = draft.notes.trim();
@@ -160,23 +155,13 @@ export function validateCommunityBuildDraft(
   }
   const coreValid = draft.coreItems.every((id) => {
     const item = ITEMS[id];
-    return item && item.category !== 'botas' && item.category !== 'encantamento';
+    return item && item.category !== 'encantamento';
   });
   if (!coreValid) {
     return { valid: false, code: 'coreItems_invalid' };
   }
   if (new Set(draft.coreItems).size !== BUILD_CONSTRAINTS.CORE_ITEMS_COUNT) {
     return { valid: false, code: 'coreItems_duplicate' };
-  }
-
-  const bootsItem = ITEMS[draft.boots];
-  if (!bootsItem || bootsItem.category !== 'botas') {
-    return { valid: false, code: 'boots_invalid' };
-  }
-
-  const enchantItem = ITEMS[draft.enchantment];
-  if (!enchantItem || enchantItem.category !== 'encantamento') {
-    return { valid: false, code: 'enchantment_invalid' };
   }
 
   const keystoneRune = RUNES[draft.keystone];
@@ -211,9 +196,8 @@ export function validateCommunityBuildDraft(
         draft.coreItems[2],
         draft.coreItems[3],
         draft.coreItems[4],
+        draft.coreItems[5],
       ],
-      boots: draft.boots,
-      enchantment: draft.enchantment,
       keystone: draft.keystone,
       runes: [draft.runes[0], draft.runes[1], draft.runes[2], draft.runes[3]],
       notes,
@@ -238,15 +222,20 @@ function parseBuildDoc(id: string, data: Record<string, unknown>): CommunityBuil
     !COMMUNITY_MODES.includes(data.mode as CommunityMode) ||
     typeof data.title !== 'string' ||
     !Array.isArray(data.coreItems) ||
-    data.coreItems.length !== 5 ||
-    typeof data.boots !== 'string' ||
-    typeof data.enchantment !== 'string' ||
+    (data.coreItems.length !== 5 && data.coreItems.length !== 6) ||
     typeof data.keystone !== 'string' ||
     !Array.isArray(data.runes) ||
     data.runes.length !== 4 ||
     typeof data.notes !== 'string'
   ) {
     return null;
+  }
+
+  const rawItems = data.coreItems.map((x) => String(x));
+  // Compatibilidade com builds antigas (5 itens + botas separadas -> junta em 6 itens)
+  if (rawItems.length === 5) {
+    const legacyBoots = typeof data.boots === 'string' && data.boots ? data.boots : 'botas_aco';
+    rawItems.push(legacyBoots);
   }
 
   return {
@@ -257,14 +246,13 @@ function parseBuildDoc(id: string, data: Record<string, unknown>): CommunityBuil
     mode: data.mode as CommunityMode,
     title: data.title,
     coreItems: [
-      String(data.coreItems[0]),
-      String(data.coreItems[1]),
-      String(data.coreItems[2]),
-      String(data.coreItems[3]),
-      String(data.coreItems[4]),
+      rawItems[0],
+      rawItems[1],
+      rawItems[2],
+      rawItems[3],
+      rawItems[4],
+      rawItems[5],
     ],
-    boots: data.boots,
-    enchantment: data.enchantment,
     keystone: data.keystone,
     runes: [
       String(data.runes[0]),
@@ -358,8 +346,6 @@ export async function createCommunityBuild(
       mode: s.mode,
       title: s.title,
       coreItems: s.coreItems,
-      boots: s.boots,
-      enchantment: s.enchantment,
       keystone: s.keystone,
       runes: s.runes,
       notes: s.notes,
@@ -383,8 +369,6 @@ export async function createCommunityBuild(
     mode: s.mode,
     title: s.title,
     coreItems: s.coreItems,
-    boots: s.boots,
-    enchantment: s.enchantment,
     keystone: s.keystone,
     runes: s.runes,
     notes: s.notes,
@@ -415,8 +399,8 @@ export async function updateCommunityBuild(
       mode: s.mode,
       title: s.title,
       coreItems: s.coreItems,
-      boots: s.boots,
-      enchantment: s.enchantment,
+      boots: deleteField(),
+      enchantment: deleteField(),
       keystone: s.keystone,
       runes: s.runes,
       notes: s.notes,

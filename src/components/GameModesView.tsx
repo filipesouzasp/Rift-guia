@@ -19,10 +19,11 @@ import {
   getModeBuildForChampion,
 } from '../data/gameModes';
 import { ITEMS, RUNES } from '../data/itemsAndRunes';
-import { ChampionGuide } from '../data/types';
+import { ChampionGuide, ItemInfo, RuneInfo } from '../data/types';
 import { useAppSettings } from '../contexts/AppSettingsContext';
 import { getLaneLabel } from '../i18n/translations';
 import { ChampionArtwork, ItemIcon, RuneIcon, TierMark } from './IllustratedArt';
+import { ItemRuneDetailModal } from './ItemRuneDetailModal';
 
 interface GameModesViewProps {
   onSelectChampion: (champion: ChampionGuide) => void;
@@ -48,6 +49,8 @@ export function GameModesView({ onSelectChampion }: GameModesViewProps) {
   const [selectedModeId, setSelectedModeId] = useState<GameModeId>('aram');
   const [searchQuery, setSearchQuery] = useState('');
   const [showAll, setShowAll] = useState(false);
+  const [inspectedItem, setInspectedItem] = useState<ItemInfo | null>(null);
+  const [inspectedRune, setInspectedRune] = useState<RuneInfo | null>(null);
 
   const mode = GAME_MODES.find((m) => m.id === selectedModeId) || GAME_MODES[0];
 
@@ -248,8 +251,11 @@ export function GameModesView({ onSelectChampion }: GameModesViewProps) {
       ) : (
         <div className="grid grid-cols-1 lg:grid-cols-2 gap-5">
           {displayedEntries.map(({ champ, build: entry }) => {
-            const boots = ITEMS[entry.boots];
-            const enchant = ITEMS[entry.enchantment];
+            const sixItems = Array.from(
+              new Set([...entry.coreItems.slice(0, 5), entry.boots])
+            )
+              .map((id) => ITEMS[id])
+              .filter((item): item is ItemInfo => Boolean(item) && item.category !== 'encantamento');
             const keystone = RUNES[entry.keystone];
 
             return (
@@ -300,84 +306,66 @@ export function GameModesView({ onSelectChampion }: GameModesViewProps) {
                   </button>
                 </div>
 
-                {/* 5 itens em ordem */}
+                {/* 6 itens em ordem (incluindo botas) — clicáveis */}
                 <div>
                   <div className="text-[11px] text-slate-400 mb-2">
                     {t.modesCoreItems}
                   </div>
-                  <div className="grid grid-cols-5 gap-2">
-                    {entry.coreItems.map((itemId, idx) => {
-                      const item = ITEMS[itemId];
-                      if (!item) return null;
-                      return (
-                        <div
-                          key={`${item.id}-${idx}`}
-                          className="flex flex-col items-center text-center gap-1"
-                          title={item.name}
-                        >
-                          <div className="relative">
-                            <ItemIcon item={item} size="sm" />
-                            <span className="absolute -top-1 -left-1 w-4 h-4 rounded-full bg-[#0E1624] border border-[#E6B34B]/60 text-[9px] font-mono font-bold text-[#E6B34B] flex items-center justify-center">
-                              {idx + 1}
-                            </span>
-                          </div>
-                          <span className="text-[10px] leading-tight text-slate-300 line-clamp-2 w-full">
-                            {item.name}
+                  <div className="grid grid-cols-3 sm:grid-cols-6 gap-2">
+                    {sixItems.map((item, idx) => (
+                      <button
+                        key={`${item.id}-${idx}`}
+                        type="button"
+                        onClick={() => {
+                          setInspectedRune(null);
+                          setInspectedItem(item);
+                        }}
+                        className="flex flex-col items-center text-center gap-1 p-1 rounded-lg hover:bg-white/[0.04] transition-colors cursor-pointer"
+                        title={`${item.name} — ${item.summary}`}
+                      >
+                        <div className="relative">
+                          <ItemIcon item={item} size="sm" />
+                          <span className="absolute -top-1 -left-1 w-4 h-4 rounded-full bg-[#0E1624] border border-[#E6B34B]/60 text-[9px] font-mono font-bold text-[#E6B34B] flex items-center justify-center">
+                            {idx + 1}
                           </span>
                         </div>
-                      );
-                    })}
+                        <span className="text-[10px] leading-tight text-slate-300 line-clamp-2 w-full">
+                          {item.name}
+                        </span>
+                      </button>
+                    ))}
                   </div>
                 </div>
 
-                {/* Bota + Encantamento + Runa Chave */}
-                <div className="grid grid-cols-3 gap-2 pt-3 border-t border-white/[0.06]">
-                  {boots && (
-                    <div className="rounded-xl bg-[#0E1624] border border-white/[0.06] p-2 flex items-center gap-2 min-w-0">
-                      <div className="shrink-0">
-                        <ItemIcon item={boots} size="sm" />
+                {/* Runa Chave */}
+                {keystone && (
+                  <button
+                    type="button"
+                    onClick={() => {
+                      setInspectedItem(null);
+                      setInspectedRune(keystone);
+                    }}
+                    className="rounded-xl bg-[#0E1624] border border-white/[0.06] hover:border-[#E6B34B]/45 p-2 flex items-center gap-2.5 min-w-0 text-left transition-colors cursor-pointer"
+                  >
+                    <div className="shrink-0">
+                      <RuneIcon
+                        name={keystone.name}
+                        accent={keystone.accent}
+                        image={keystone.image}
+                        isKeystone
+                      />
+                    </div>
+                    <div className="min-w-0 flex-1">
+                      <div className="text-[10px] text-slate-400">{t.modesKeystoneLabel}</div>
+                      <div className="text-xs font-semibold text-white truncate">
+                        {keystone.name}
                       </div>
-                      <div className="min-w-0">
-                        <div className="text-[10px] text-slate-400">{t.modesBootLabel}</div>
-                        <div className="text-[11px] font-medium text-white truncate" title={boots.name}>
-                          {boots.name}
-                        </div>
+                      <div className="text-[10px] text-slate-400 truncate">
+                        {keystone.summary}
                       </div>
                     </div>
-                  )}
-
-                  {enchant && (
-                    <div className="rounded-xl bg-[#0E1624] border border-white/[0.06] p-2 flex items-center gap-2 min-w-0">
-                      <div className="shrink-0">
-                        <ItemIcon item={enchant} size="sm" />
-                      </div>
-                      <div className="min-w-0">
-                        <div className="text-[10px] text-[#E6B34B]">{t.modesEnchantLabel}</div>
-                        <div className="text-[11px] font-medium text-white truncate" title={enchant.name}>
-                          {enchant.name}
-                        </div>
-                      </div>
-                    </div>
-                  )}
-
-                  {keystone && (
-                    <div className="rounded-xl bg-[#0E1624] border border-white/[0.06] p-2 flex items-center gap-2 min-w-0">
-                      <div className="shrink-0 scale-90 origin-left">
-                        <RuneIcon
-                          name={keystone.name}
-                          accent={keystone.accent}
-                          image={keystone.image}
-                        />
-                      </div>
-                      <div className="min-w-0">
-                        <div className="text-[10px] text-slate-400">{t.modesKeystoneLabel}</div>
-                        <div className="text-[11px] font-medium text-white truncate" title={keystone.name}>
-                          {keystone.name}
-                        </div>
-                      </div>
-                    </div>
-                  )}
-                </div>
+                  </button>
+                )}
 
                 {/* Foco / Por que funciona */}
                 <div className="text-xs text-slate-300 leading-relaxed space-y-1 pt-2 border-t border-white/[0.06]">
@@ -416,6 +404,15 @@ export function GameModesView({ onSelectChampion }: GameModesViewProps) {
           </button>
         </div>
       )}
+
+      <ItemRuneDetailModal
+        item={inspectedItem}
+        rune={inspectedRune}
+        onClose={() => {
+          setInspectedItem(null);
+          setInspectedRune(null);
+        }}
+      />
     </div>
   );
 }

@@ -38,17 +38,17 @@
         },
         "coreItems": {
           "type": "array",
-          "description": "Ordered tuple of 5 core item IDs."
+          "description": "Ordered list of 6 item IDs including boots (legacy documents may contain 5 items with a separate boots field)."
         },
         "boots": {
           "type": "string",
-          "description": "Boot item ID.",
+          "description": "Legacy optional boot item ID kept only for backward compatibility with older builds.",
           "minLength": 1,
           "maxLength": 64
         },
         "enchantment": {
           "type": "string",
-          "description": "Boot enchantment item ID.",
+          "description": "Legacy optional boot enchantment ID kept only for backward compatibility with pre-Patch 7.2 builds.",
           "minLength": 1,
           "maxLength": 64
         },
@@ -117,8 +117,6 @@
         "mode",
         "title",
         "coreItems",
-        "boots",
-        "enchantment",
         "keystone",
         "runes",
         "notes",

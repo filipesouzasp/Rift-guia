@@ -1,5 +1,5 @@
 import { FormEvent, useEffect, useMemo, useState } from 'react';
-import { Check, Search, Sparkles, X } from 'lucide-react';
+import { Check, Info, Search, Sparkles, X } from 'lucide-react';
 import { CHAMPIONS, CHAMPION_BY_ID } from '../data/champions';
 import { ITEMS, RUNES } from '../data/itemsAndRunes';
 import { ItemCategory, ItemInfo, RuneInfo } from '../data/types';
@@ -38,22 +38,17 @@ const MODE_LABELS: Record<CommunityMode, { pt: string; en: string }> = {
   urf: { pt: 'URF', en: 'URF' },
 };
 
-const CORE_CATEGORIES: ('todos' | Exclude<ItemCategory, 'botas' | 'encantamento'>)[] = [
+const BUILD_CATEGORIES: ('todos' | Exclude<ItemCategory, 'encantamento'>)[] = [
   'todos',
   'ataque',
   'magico',
   'defesa',
   'suporte',
+  'botas',
 ];
 
-const CORE_ITEMS_LIST: ItemInfo[] = Object.values(ITEMS).filter(
-  (item) => item.category !== 'botas' && item.category !== 'encantamento'
-);
-const BOOTS_LIST: ItemInfo[] = Object.values(ITEMS).filter(
-  (item) => item.category === 'botas'
-);
-const ENCHANT_LIST: ItemInfo[] = Object.values(ITEMS).filter(
-  (item) => item.category === 'encantamento'
+const ALL_BUILD_ITEMS: ItemInfo[] = Object.values(ITEMS).filter(
+  (item) => item.category !== 'encantamento'
 );
 const KEYSTONE_LIST: RuneInfo[] = Object.values(RUNES).filter(
   (rune) => rune.tree === 'Chave'
@@ -89,13 +84,13 @@ export function CommunityBuildFormModal({
   const [coreItems, setCoreItems] = useState<string[]>([]);
   const [itemSearch, setItemSearch] = useState('');
   const [itemCatFilter, setItemCatFilter] = useState<
-    'todos' | Exclude<ItemCategory, 'botas' | 'encantamento'>
+    'todos' | Exclude<ItemCategory, 'encantamento'>
   >('todos');
-  const [boots, setBoots] = useState('');
-  const [enchantment, setEnchantment] = useState('');
+  const [inspectedItem, setInspectedItem] = useState<ItemInfo | null>(null);
   const [keystone, setKeystone] = useState('');
   const [runes, setRunes] = useState<string[]>([]);
   const [runeSearch, setRuneSearch] = useState('');
+  const [inspectedRune, setInspectedRune] = useState<RuneInfo | null>(null);
   const [notes, setNotes] = useState('');
 
   const [errorText, setErrorText] = useState<string | null>(null);
@@ -108,6 +103,8 @@ export function CommunityBuildFormModal({
     setItemSearch('');
     setRuneSearch('');
     setItemCatFilter('todos');
+    setInspectedItem(null);
+    setInspectedRune(null);
     if (editingBuild) {
       setAuthorName(editingBuild.authorName);
       setChampionId(editingBuild.championId);
@@ -116,8 +113,6 @@ export function CommunityBuildFormModal({
       setPatch(editingBuild.patch || DEFAULT_COMMUNITY_PATCH);
       setTitle(editingBuild.title);
       setCoreItems([...editingBuild.coreItems]);
-      setBoots(editingBuild.boots);
-      setEnchantment(editingBuild.enchantment);
       setKeystone(editingBuild.keystone);
       setRunes([...editingBuild.runes]);
       setNotes(editingBuild.notes);
@@ -129,8 +124,6 @@ export function CommunityBuildFormModal({
       setPatch(DEFAULT_COMMUNITY_PATCH);
       setTitle('');
       setCoreItems([]);
-      setBoots('');
-      setEnchantment('');
       setKeystone('');
       setRunes([]);
       setNotes('');
@@ -151,11 +144,16 @@ export function CommunityBuildFormModal({
     return list.slice(0, q ? 18 : 12);
   }, [champSearch]);
 
-  const filteredCoreItems = useMemo(() => {
+  const filteredBuildItems = useMemo(() => {
     const q = itemSearch.trim().toLowerCase();
-    return CORE_ITEMS_LIST.filter((item) => {
+    return ALL_BUILD_ITEMS.filter((item) => {
       if (itemCatFilter !== 'todos' && item.category !== itemCatFilter) return false;
-      if (q && !item.name.toLowerCase().includes(q) && !item.stats.toLowerCase().includes(q)) {
+      if (
+        q &&
+        !item.name.toLowerCase().includes(q) &&
+        !item.stats.toLowerCase().includes(q) &&
+        !item.summary.toLowerCase().includes(q)
+      ) {
         return false;
       }
       return true;
@@ -168,7 +166,8 @@ export function CommunityBuildFormModal({
     return MINOR_RUNES_LIST.filter(
       (rune) =>
         rune.name.toLowerCase().includes(q) ||
-        rune.tree.toLowerCase().includes(q)
+        rune.tree.toLowerCase().includes(q) ||
+        rune.summary.toLowerCase().includes(q)
     );
   }, [runeSearch]);
 
@@ -185,8 +184,6 @@ export function CommunityBuildFormModal({
       title_length: t.commValTitleLength,
       coreItems_invalid: t.commValCoreItems,
       coreItems_duplicate: t.commValCoreDuplicate,
-      boots_invalid: t.commValBoots,
-      enchantment_invalid: t.commValEnchant,
       keystone_invalid: t.commValKeystone,
       runes_invalid: t.commValRunes,
       runes_duplicate: t.commValRunesDuplicate,
@@ -195,8 +192,10 @@ export function CommunityBuildFormModal({
     return map[code];
   };
 
-  const handleToggleCoreItem = (itemId: string) => {
+  const handleToggleItem = (itemId: string) => {
     setErrorText(null);
+    const info = ITEMS[itemId];
+    if (info) setInspectedItem(info);
     setCoreItems((prev) => {
       if (prev.includes(itemId)) return prev.filter((id) => id !== itemId);
       if (prev.length >= BUILD_CONSTRAINTS.CORE_ITEMS_COUNT) return prev;
@@ -206,6 +205,8 @@ export function CommunityBuildFormModal({
 
   const handleToggleMinorRune = (runeId: string) => {
     setErrorText(null);
+    const info = RUNES[runeId];
+    if (info) setInspectedRune(info);
     setRunes((prev) => {
       if (prev.includes(runeId)) return prev.filter((id) => id !== runeId);
       if (prev.length >= BUILD_CONSTRAINTS.MINOR_RUNES_COUNT) return prev;
@@ -215,9 +216,10 @@ export function CommunityBuildFormModal({
 
   const handleFillFromGuide = () => {
     if (!selectedChamp) return;
-    const validCores = selectedChamp.coreItems
-      .filter((id) => ITEMS[id] && ITEMS[id].category !== 'botas' && ITEMS[id].category !== 'encantamento')
-      .slice(0, 5);
+    const rawSix = [...selectedChamp.coreItems.slice(0, 5), selectedChamp.boots];
+    const uniqueSix = Array.from(
+      new Set(rawSix.filter((id) => ITEMS[id] && ITEMS[id].category !== 'encantamento'))
+    ).slice(0, 6);
     const validRunes = [
       ...selectedChamp.runes.primary,
       selectedChamp.runes.secondary,
@@ -225,11 +227,12 @@ export function CommunityBuildFormModal({
       .filter((id) => RUNES[id] && RUNES[id].tree !== 'Chave')
       .slice(0, 4);
 
-    setCoreItems(validCores);
-    setBoots(selectedChamp.boots);
-    setEnchantment(selectedChamp.enchantment);
+    setCoreItems(uniqueSix);
     setKeystone(selectedChamp.runes.keystone);
     setRunes(validRunes);
+    if (uniqueSix[0] && ITEMS[uniqueSix[0]]) {
+      setInspectedItem(ITEMS[uniqueSix[0]]);
+    }
     setErrorText(null);
   };
 
@@ -241,8 +244,6 @@ export function CommunityBuildFormModal({
       mode,
       title,
       coreItems,
-      boots,
-      enchantment,
       keystone,
       runes,
       notes,
@@ -507,12 +508,12 @@ export function CommunityBuildFormModal({
             />
           </label>
 
-          {/* 5 Core Items */}
+          {/* 6 Items (including boots, no boot enchantments) */}
           <div className="space-y-3">
             <div className="flex flex-wrap items-center justify-between gap-2">
               <div>
                 <span className="text-xs font-semibold text-slate-200 block">
-                  {t.commFormCoreItemsLabel} * ({coreItems.length}/5)
+                  {t.commFormCoreItemsLabel} * ({coreItems.length}/6)
                 </span>
                 <span className="text-[11px] text-slate-400">
                   {t.commFormCoreItemsHint}
@@ -529,9 +530,9 @@ export function CommunityBuildFormModal({
               )}
             </div>
 
-            {/* Selected 5 slots */}
-            <div className="grid grid-cols-5 gap-2">
-              {[0, 1, 2, 3, 4].map((idx) => {
+            {/* Selected 6 slots */}
+            <div className="grid grid-cols-3 sm:grid-cols-6 gap-2">
+              {[0, 1, 2, 3, 4, 5].map((idx) => {
                 const itemId = coreItems[idx];
                 const item = itemId ? ITEMS[itemId] : null;
                 return (
@@ -539,9 +540,9 @@ export function CommunityBuildFormModal({
                     key={idx}
                     type="button"
                     disabled={!item}
-                    onClick={() => item && handleToggleCoreItem(item.id)}
-                    title={item ? item.name : undefined}
-                    className={`relative rounded-xl border p-2 flex flex-col items-center justify-center min-h-[72px] transition-colors ${
+                    onClick={() => item && handleToggleItem(item.id)}
+                    title={item ? `${item.name} — ${item.summary}` : undefined}
+                    className={`relative rounded-xl border p-2 flex flex-col items-center justify-center min-h-[76px] transition-colors ${
                       item
                         ? 'bg-[#0E1624] border-[#E6B34B]/45 hover:border-[#FB7185] cursor-pointer'
                         : 'bg-[#0E1624]/60 border-dashed border-white/15 cursor-default'
@@ -551,7 +552,12 @@ export function CommunityBuildFormModal({
                       {t.commFormItemSlot(idx + 1)}
                     </span>
                     {item ? (
-                      <ItemIcon item={item} size="sm" />
+                      <>
+                        <ItemIcon item={item} size="sm" />
+                        <span className="text-[9px] text-slate-300 truncate max-w-full mt-1">
+                          {item.name}
+                        </span>
+                      </>
                     ) : (
                       <span className="w-9 h-9 rounded-lg bg-white/[0.04]" />
                     )}
@@ -559,6 +565,40 @@ export function CommunityBuildFormModal({
                 );
               })}
             </div>
+
+            {/* Prévia da descrição do item selecionado/inspecionado */}
+            {inspectedItem && (
+              <div className="rounded-xl bg-[#0B111C] border border-[#E6B34B]/30 p-3 flex items-start gap-3">
+                <ItemIcon item={inspectedItem} size="md" selected />
+                <div className="min-w-0 flex-1 space-y-1">
+                  <div className="flex flex-wrap items-center justify-between gap-2">
+                    <span className="text-xs font-bold text-white">
+                      {inspectedItem.name}
+                    </span>
+                    <span className="text-[11px] font-mono text-[#E6B34B]">
+                      {inspectedItem.cost.toLocaleString(lang === 'en' ? 'en-US' : 'pt-BR')} {t.goldSuffix}
+                    </span>
+                  </div>
+                  <div className="text-[11px] text-[#E6B34B]/90">
+                    {inspectedItem.stats}
+                  </div>
+                  <p className="text-[11px] text-slate-200 leading-snug">
+                    {inspectedItem.summary}
+                  </p>
+                  <p className="text-[10px] text-[#34D399] leading-snug">
+                    {t.whenToBuy} <span className="text-slate-300">{inspectedItem.whenToBuy}</span>
+                  </p>
+                </div>
+                <button
+                  type="button"
+                  onClick={() => setInspectedItem(null)}
+                  aria-label={t.closeLabel}
+                  className="p-1 text-slate-400 hover:text-white cursor-pointer shrink-0"
+                >
+                  <X className="w-3.5 h-3.5" />
+                </button>
+              </div>
+            )}
 
             {/* Busca rápida de itens */}
             <div className="relative">
@@ -569,8 +609,8 @@ export function CommunityBuildFormModal({
                 onChange={(e) => setItemSearch(e.target.value)}
                 placeholder={
                   lang === 'en'
-                    ? `Search ${CORE_ITEMS_LIST.length} items (e.g. Ruined King, Collector, Warmog)...`
-                    : `Buscar entre ${CORE_ITEMS_LIST.length} itens (ex.: Rei Destruído, Coletora, Warmog)...`
+                    ? `Search ${ALL_BUILD_ITEMS.length} items & boots (e.g. Zhonya, Boots, Collector)...`
+                    : `Buscar entre ${ALL_BUILD_ITEMS.length} itens e botas (ex.: Zhonya, Botas, Coletora)...`
                 }
                 className="w-full h-10 pl-9 pr-8 rounded-xl bg-[#0E1624] border border-white/10 text-xs text-white placeholder:text-slate-500 focus:border-[#E6B34B] outline-none"
               />
@@ -588,7 +628,7 @@ export function CommunityBuildFormModal({
 
             {/* Category filter */}
             <div className="flex gap-1.5 overflow-x-auto pb-1">
-              {CORE_CATEGORIES.map((cat) => {
+              {BUILD_CATEGORIES.map((cat) => {
                 const active = itemCatFilter === cat;
                 return (
                   <button
@@ -607,105 +647,58 @@ export function CommunityBuildFormModal({
               })}
             </div>
 
-            {/* Item grid */}
-            <div className="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 gap-2 max-h-52 overflow-y-auto pr-1">
-              {filteredCoreItems.map((item) => {
+            {/* Item grid with description preview & info button */}
+            <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 gap-2 max-h-60 overflow-y-auto pr-1">
+              {filteredBuildItems.map((item) => {
                 const pickedIndex = coreItems.indexOf(item.id);
                 const picked = pickedIndex >= 0;
-                const full = coreItems.length >= 5 && !picked;
+                const full = coreItems.length >= 6 && !picked;
                 return (
-                  <button
+                  <div
                     key={item.id}
-                    type="button"
-                    disabled={full}
-                    onClick={() => handleToggleCoreItem(item.id)}
-                    className={`flex items-center gap-2 p-2 rounded-xl border text-left transition-colors ${
+                    className={`flex items-start gap-2 p-2 rounded-xl border transition-colors ${
                       picked
-                        ? 'bg-[#E6B34B]/15 border-[#E6B34B] text-white cursor-pointer'
+                        ? 'bg-[#E6B34B]/15 border-[#E6B34B] text-white'
                         : full
-                        ? 'bg-[#0E1624]/40 border-white/[0.04] text-slate-500 opacity-55 cursor-not-allowed'
-                        : 'bg-[#0E1624] border-white/[0.06] text-slate-200 hover:border-white/25 cursor-pointer'
+                        ? 'bg-[#0E1624]/40 border-white/[0.04] text-slate-500 opacity-60'
+                        : 'bg-[#0E1624] border-white/[0.06] text-slate-200 hover:border-white/25'
                     }`}
                   >
-                    <ItemIcon item={item} size="sm" />
-                    <div className="min-w-0 flex-1">
-                      <div className="text-[11px] font-medium truncate leading-tight">
-                        {item.name}
-                      </div>
-                      {picked && (
-                        <div className="text-[10px] font-mono text-[#E6B34B]">
-                          {t.commFormItemSlot(pickedIndex + 1)}
+                    <button
+                      type="button"
+                      disabled={full}
+                      onClick={() => handleToggleItem(item.id)}
+                      className={`flex items-start gap-2 min-w-0 flex-1 text-left ${
+                        full ? 'cursor-not-allowed' : 'cursor-pointer'
+                      }`}
+                    >
+                      <ItemIcon item={item} size="sm" />
+                      <div className="min-w-0 flex-1">
+                        <div className="text-[11px] font-semibold truncate leading-tight">
+                          {item.name}
                         </div>
-                      )}
-                    </div>
-                  </button>
+                        <div className="text-[10px] text-slate-400 line-clamp-1 leading-tight mt-0.5">
+                          {item.summary}
+                        </div>
+                        <div className="text-[9px] font-mono text-[#E6B34B] mt-0.5">
+                          {picked
+                            ? t.commFormItemSlot(pickedIndex + 1)
+                            : `${item.cost.toLocaleString(lang === 'en' ? 'en-US' : 'pt-BR')} ${t.goldSuffix}`}
+                        </div>
+                      </div>
+                    </button>
+                    <button
+                      type="button"
+                      onClick={() => setInspectedItem(item)}
+                      aria-label={item.name}
+                      title={lang === 'en' ? 'See item description' : 'Ver descrição do item'}
+                      className="p-1 rounded-lg text-slate-400 hover:text-[#E6B34B] hover:bg-white/[0.06] cursor-pointer shrink-0"
+                    >
+                      <Info className="w-3.5 h-3.5" />
+                    </button>
+                  </div>
                 );
               })}
-            </div>
-          </div>
-
-          {/* Boots & Enchantment */}
-          <div className="grid grid-cols-1 sm:grid-cols-2 gap-5">
-            <div className="space-y-2">
-              <span className="text-xs font-semibold text-slate-200 block">
-                {t.commFormBootsLabel} *
-              </span>
-              <div className="grid grid-cols-2 gap-2">
-                {BOOTS_LIST.map((item) => {
-                  const selected = boots === item.id;
-                  return (
-                    <button
-                      key={item.id}
-                      type="button"
-                      onClick={() => {
-                        setBoots(item.id);
-                        setErrorText(null);
-                      }}
-                      className={`flex items-center gap-2 p-2 rounded-xl border text-left cursor-pointer ${
-                        selected
-                          ? 'bg-[#E6B34B]/15 border-[#E6B34B] text-white'
-                          : 'bg-[#0E1624] border-white/[0.06] text-slate-300 hover:border-white/25'
-                      }`}
-                    >
-                      <ItemIcon item={item} size="sm" />
-                      <span className="text-[11px] font-medium leading-tight line-clamp-2">
-                        {item.name}
-                      </span>
-                    </button>
-                  );
-                })}
-              </div>
-            </div>
-
-            <div className="space-y-2">
-              <span className="text-xs font-semibold text-slate-200 block">
-                {t.commFormEnchantLabel} *
-              </span>
-              <div className="grid grid-cols-2 gap-2">
-                {ENCHANT_LIST.map((item) => {
-                  const selected = enchantment === item.id;
-                  return (
-                    <button
-                      key={item.id}
-                      type="button"
-                      onClick={() => {
-                        setEnchantment(item.id);
-                        setErrorText(null);
-                      }}
-                      className={`flex items-center gap-2 p-2 rounded-xl border text-left cursor-pointer ${
-                        selected
-                          ? 'bg-[#E6B34B]/15 border-[#E6B34B] text-white'
-                          : 'bg-[#0E1624] border-white/[0.06] text-slate-300 hover:border-white/25'
-                      }`}
-                    >
-                      <ItemIcon item={item} size="sm" />
-                      <span className="text-[11px] font-medium leading-tight line-clamp-2">
-                        {item.name}
-                      </span>
-                    </button>
-                  );
-                })}
-              </div>
             </div>
           </div>
 
@@ -723,8 +716,10 @@ export function CommunityBuildFormModal({
                     type="button"
                     onClick={() => {
                       setKeystone(rune.id);
+                      setInspectedRune(rune);
                       setErrorText(null);
                     }}
+                    title={rune.summary}
                     className={`flex items-center gap-2 p-2 rounded-xl border text-left cursor-pointer ${
                       selected
                         ? 'bg-[#E6B34B]/15 border-[#E6B34B] text-white'
@@ -745,6 +740,37 @@ export function CommunityBuildFormModal({
               })}
             </div>
           </div>
+
+          {/* Prévia da descrição da runa inspecionada */}
+          {inspectedRune && (
+            <div className="rounded-xl bg-[#0B111C] border border-white/15 p-3 flex items-start gap-3">
+              <RuneIcon
+                name={inspectedRune.name}
+                accent={inspectedRune.accent}
+                image={inspectedRune.image}
+                isKeystone={inspectedRune.tree === 'Chave'}
+              />
+              <div className="min-w-0 flex-1 space-y-0.5">
+                <div className="text-xs font-bold text-white">
+                  {inspectedRune.name}{' '}
+                  <span className="text-[10px] font-normal text-slate-400">
+                    · {getRuneTreeLabel(inspectedRune.tree, lang)}
+                  </span>
+                </div>
+                <p className="text-[11px] text-slate-200 leading-snug">
+                  {inspectedRune.summary}
+                </p>
+              </div>
+              <button
+                type="button"
+                onClick={() => setInspectedRune(null)}
+                aria-label={t.closeLabel}
+                className="p-1 text-slate-400 hover:text-white cursor-pointer shrink-0"
+              >
+                <X className="w-3.5 h-3.5" />
+              </button>
+            </div>
+          )}
 
           {/* 4 Minor Runes */}
           <div className="space-y-2">
@@ -794,39 +820,53 @@ export function CommunityBuildFormModal({
               )}
             </div>
 
-            <div className="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 gap-2 max-h-56 overflow-y-auto pr-1">
+            <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 gap-2 max-h-56 overflow-y-auto pr-1">
               {filteredMinorRunes.map((rune) => {
                 const picked = runes.includes(rune.id);
                 const full = runes.length >= 4 && !picked;
                 return (
-                  <button
+                  <div
                     key={rune.id}
-                    type="button"
-                    disabled={full}
-                    onClick={() => handleToggleMinorRune(rune.id)}
-                    className={`flex items-center gap-2 p-2 rounded-xl border text-left transition-colors ${
+                    className={`flex items-center gap-2 p-2 rounded-xl border transition-colors ${
                       picked
-                        ? 'bg-[#E6B34B]/15 border-[#E6B34B] text-white cursor-pointer'
+                        ? 'bg-[#E6B34B]/15 border-[#E6B34B] text-white'
                         : full
-                        ? 'bg-[#0E1624]/40 border-white/[0.04] text-slate-500 opacity-55 cursor-not-allowed'
-                        : 'bg-[#0E1624] border-white/[0.06] text-slate-300 hover:border-white/25 cursor-pointer'
+                        ? 'bg-[#0E1624]/40 border-white/[0.04] text-slate-500 opacity-60'
+                        : 'bg-[#0E1624] border-white/[0.06] text-slate-300 hover:border-white/25'
                     }`}
                   >
-                    <RuneIcon
-                      name={rune.name}
-                      accent={rune.accent}
-                      image={rune.image}
-                    />
-                    <div className="min-w-0 flex-1">
-                      <div className="text-[11px] font-medium truncate">
-                        {rune.name}
+                    <button
+                      type="button"
+                      disabled={full}
+                      onClick={() => handleToggleMinorRune(rune.id)}
+                      className={`flex items-center gap-2 min-w-0 flex-1 text-left ${
+                        full ? 'cursor-not-allowed' : 'cursor-pointer'
+                      }`}
+                    >
+                      <RuneIcon
+                        name={rune.name}
+                        accent={rune.accent}
+                        image={rune.image}
+                      />
+                      <div className="min-w-0 flex-1">
+                        <div className="text-[11px] font-medium truncate">
+                          {rune.name}
+                        </div>
+                        <div className="text-[10px] text-slate-400 flex items-center gap-1">
+                          {picked && <Check className="w-3 h-3 text-[#E6B34B]" />}
+                          <span>{getRuneTreeLabel(rune.tree, lang)}</span>
+                        </div>
                       </div>
-                      <div className="text-[10px] text-slate-400 flex items-center gap-1">
-                        {picked && <Check className="w-3 h-3 text-[#E6B34B]" />}
-                        <span>{getRuneTreeLabel(rune.tree, lang)}</span>
-                      </div>
-                    </div>
-                  </button>
+                    </button>
+                    <button
+                      type="button"
+                      onClick={() => setInspectedRune(rune)}
+                      aria-label={rune.name}
+                      className="p-1 rounded-lg text-slate-400 hover:text-[#E6B34B] hover:bg-white/[0.06] cursor-pointer shrink-0"
+                    >
+                      <Info className="w-3.5 h-3.5" />
+                    </button>
+                  </div>
                 );
               })}
             </div>
