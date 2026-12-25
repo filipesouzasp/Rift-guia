@@ -1,11 +1,14 @@
 import { useEffect, useMemo, useState } from 'react';
 import {
   BookOpen,
+  Bug,
+  Check,
   Gamepad2,
   Globe,
   Heart,
   Moon,
   Search,
+  Share2,
   ShieldAlert,
   Sun,
   Swords,
@@ -39,6 +42,7 @@ import { InstallAppStrip } from './components/InstallAppBanner';
 import { AffiliateAccessoriesSection } from './components/AffiliateAccessoriesSection';
 import { AdSlot } from './components/AdSlot';
 import { PrivacyPolicyModal, CookieConsent } from './components/PrivacyPolicyModal';
+import { ContactBugModal } from './components/ContactBugModal';
 import { usePWAInstall } from './hooks/usePWAInstall';
 
 type AppPage =
@@ -77,6 +81,8 @@ export default function App() {
   const [onlyFavorites, setOnlyFavorites] = useState(false);
   const [showAllChampions, setShowAllChampions] = useState(false);
   const [privacyOpen, setPrivacyOpen] = useState(false);
+  const [contactOpen, setContactOpen] = useState(false);
+  const [shareCopied, setShareCopied] = useState(false);
   const [cookieConsent, setCookieConsent] = useState<CookieConsent>(() => {
     try {
       const saved = localStorage.getItem(COOKIE_CONSENT_KEY);
@@ -121,6 +127,35 @@ export default function App() {
     setFavorites((prev) =>
       prev.includes(id) ? prev.filter((item) => item !== id) : [...prev, id]
     );
+  };
+
+  const handleShareSite = async () => {
+    const shareUrl = window.location.origin;
+    const shareData = {
+      title: 'RiftGuia — Wild Rift',
+      text:
+        lang === 'en'
+          ? 'Check out RiftGuia: Wild Rift builds, runes, counters, game modes, and community builds!'
+          : 'Confira o RiftGuia: builds, runas, counters, modos de jogo e comunidade de Wild Rift!',
+      url: shareUrl,
+    };
+
+    try {
+      if (navigator.share) {
+        await navigator.share(shareData);
+        return;
+      }
+    } catch (err) {
+      if (err instanceof Error && err.name === 'AbortError') return;
+    }
+
+    try {
+      await navigator.clipboard.writeText(shareUrl);
+      setShareCopied(true);
+      window.setTimeout(() => setShareCopied(false), 2400);
+    } catch {
+      // ignora erro de clipboard restrito
+    }
   };
 
   const openChampion = (champ: ChampionGuide) => {
@@ -269,6 +304,19 @@ export default function App() {
 
           {/* Zona 3: Tema + Idioma + Favoritos */}
           <div className="flex items-center gap-1.5 sm:gap-2 shrink-0">
+            <button
+              onClick={() => void handleShareSite()}
+              aria-label={lang === 'en' ? 'Share site' : 'Compartilhar site'}
+              title={lang === 'en' ? 'Share site' : 'Compartilhar site'}
+              className="inline-flex items-center justify-center w-9 h-9 sm:w-10 sm:h-10 rounded-xl bg-[#121B2B] text-slate-300 border border-white/10 hover:text-white hover:border-[#E6B34B]/50 transition-colors cursor-pointer shrink-0"
+            >
+              {shareCopied ? (
+                <Check className="w-4 h-4 text-[#34D399]" />
+              ) : (
+                <Share2 className="w-4 h-4" />
+              )}
+            </button>
+
             <button
               onClick={toggleTheme}
               aria-label={theme === 'dark' ? t.toggleThemeToLight : t.toggleThemeToDark}
@@ -692,9 +740,39 @@ export default function App() {
         )}
       </main>
 
-      {/* RODAPÉ COM AVISO RIOT GAMES (LEGAL JIBBER JABBER) E POLÍTICA DE PRIVACIDADE */}
+      {/* RODAPÉ COM COMPARTILHAR, REPORTAR BUG/CONTATO, RIOT GAMES E POLÍTICA */}
       <footer className="border-t border-white/[0.06] pt-6 pb-20 md:pb-6">
-        <div className="max-w-6xl mx-auto px-4 sm:px-6 flex flex-col gap-3 text-xs text-slate-400">
+        <div className="max-w-6xl mx-auto px-4 sm:px-6 flex flex-col gap-4 text-xs text-slate-400">
+          {/* Ações rápidas: Compartilhar site & Reportar bug / Contato */}
+          <div className="flex flex-wrap items-center gap-2.5 pb-4 border-b border-white/[0.06]">
+            <button
+              onClick={() => void handleShareSite()}
+              className="inline-flex items-center gap-2 px-4 py-2 rounded-xl bg-[#121B2B] border border-white/10 text-xs font-semibold text-white hover:border-[#E6B34B]/50 transition-colors min-h-[40px] cursor-pointer"
+            >
+              {shareCopied ? (
+                <>
+                  <Check className="w-3.5 h-3.5 text-[#34D399]" />
+                  <span>{lang === 'en' ? 'Link copied!' : 'Link copiado!'}</span>
+                </>
+              ) : (
+                <>
+                  <Share2 className="w-3.5 h-3.5 text-[#E6B34B]" />
+                  <span>{lang === 'en' ? 'Share RiftGuia' : 'Compartilhar site'}</span>
+                </>
+              )}
+            </button>
+
+            <button
+              onClick={() => setContactOpen(true)}
+              className="inline-flex items-center gap-2 px-4 py-2 rounded-xl bg-[#121B2B] border border-white/10 text-xs font-semibold text-white hover:border-[#E6B34B]/50 transition-colors min-h-[40px] cursor-pointer"
+            >
+              <Bug className="w-3.5 h-3.5 text-[#E6B34B]" />
+              <span>
+                {lang === 'en' ? 'Report bug / Contact' : 'Reportar bug / Contato'}
+              </span>
+            </button>
+          </div>
+
           <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-2">
             <span>{t.footerLine}</span>
             <div className="flex flex-wrap items-center gap-3 shrink-0">
@@ -782,6 +860,22 @@ export default function App() {
         cookieConsent={cookieConsent}
         onChangeConsent={updateCookieConsent}
       />
+
+      {/* Modal de Reportar Bug / Contato */}
+      <ContactBugModal
+        open={contactOpen}
+        onClose={() => setContactOpen(false)}
+      />
+
+      {/* Feedback discreto ao copiar link para compartilhar */}
+      {shareCopied && (
+        <div
+          role="status"
+          className="fixed top-16 right-4 z-50 px-3.5 py-2 rounded-xl bg-[#182336] border border-[#34D399]/50 text-xs font-medium text-[#34D399] shadow-lg"
+        >
+          {lang === 'en' ? 'Link copied to clipboard!' : 'Link copiado para compartilhar!'}
+        </div>
+      )}
 
       {/* Aviso sutil de modo offline */}
       {!isOnline && (

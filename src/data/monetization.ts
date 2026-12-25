@@ -66,7 +66,7 @@ export const AFFILIATE_ACCESSORIES: AffiliateProduct[] = [
 ];
 
 export const SITE_CONTACT = {
-  /** Opcional: adicione seu e-mail ou contato para anunciantes e privacidade */
-  email: '',
+  /** E-mail de contato, suporte, bugs e privacidade */
+  email: 'filipe.souza.sp1991@gmail.com',
   lastUpdated: 'Dezembro de 2026',
 };

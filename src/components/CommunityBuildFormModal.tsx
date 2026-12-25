@@ -78,6 +78,7 @@ export function CommunityBuildFormModal({
   const [mode, setMode] = useState<CommunityMode>('normal');
   const [title, setTitle] = useState('');
   const [coreItems, setCoreItems] = useState<string[]>([]);
+  const [itemSearch, setItemSearch] = useState('');
   const [itemCatFilter, setItemCatFilter] = useState<
     'todos' | Exclude<ItemCategory, 'botas' | 'encantamento'>
   >('todos');
@@ -94,6 +95,7 @@ export function CommunityBuildFormModal({
     if (!open) return;
     setErrorText(null);
     setChampSearch('');
+    setItemSearch('');
     setItemCatFilter('todos');
     if (editingBuild) {
       setAuthorName(editingBuild.authorName);
@@ -135,9 +137,15 @@ export function CommunityBuildFormModal({
   }, [champSearch]);
 
   const filteredCoreItems = useMemo(() => {
-    if (itemCatFilter === 'todos') return CORE_ITEMS_LIST;
-    return CORE_ITEMS_LIST.filter((item) => item.category === itemCatFilter);
-  }, [itemCatFilter]);
+    const q = itemSearch.trim().toLowerCase();
+    return CORE_ITEMS_LIST.filter((item) => {
+      if (itemCatFilter !== 'todos' && item.category !== itemCatFilter) return false;
+      if (q && !item.name.toLowerCase().includes(q) && !item.stats.toLowerCase().includes(q)) {
+        return false;
+      }
+      return true;
+    });
+  }, [itemCatFilter, itemSearch]);
 
   if (!open) return null;
 
@@ -453,6 +461,32 @@ export function CommunityBuildFormModal({
                   </button>
                 );
               })}
+            </div>
+
+            {/* Busca rápida de itens */}
+            <div className="relative">
+              <Search className="w-4 h-4 text-slate-400 absolute left-3 top-1/2 -translate-y-1/2 pointer-events-none" />
+              <input
+                type="text"
+                value={itemSearch}
+                onChange={(e) => setItemSearch(e.target.value)}
+                placeholder={
+                  lang === 'en'
+                    ? `Search ${CORE_ITEMS_LIST.length} items (e.g. Ruined King, Collector, Warmog)...`
+                    : `Buscar entre ${CORE_ITEMS_LIST.length} itens (ex.: Rei Destruído, Coletora, Warmog)...`
+                }
+                className="w-full h-10 pl-9 pr-8 rounded-xl bg-[#0E1624] border border-white/10 text-xs text-white placeholder:text-slate-500 focus:border-[#E6B34B] outline-none"
+              />
+              {itemSearch && (
+                <button
+                  type="button"
+                  onClick={() => setItemSearch('')}
+                  aria-label={t.heroClearSearch}
+                  className="absolute right-2 top-1/2 -translate-y-1/2 p-1 text-slate-400 hover:text-white cursor-pointer"
+                >
+                  <X className="w-3.5 h-3.5" />
+                </button>
+              )}
             </div>
 
             {/* Category filter */}
