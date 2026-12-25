@@ -1,5 +1,5 @@
-const CACHE_NAME = 'riftguia-shell-v1';
-const RUNTIME_CACHE = 'riftguia-assets-v1';
+const CACHE_NAME = 'riftguia-shell-v2';
+const RUNTIME_CACHE = 'riftguia-assets-v2';
 
 const APP_SHELL = [
   '/',
@@ -38,6 +38,9 @@ self.addEventListener('fetch', (event) => {
   if (request.method !== 'GET') return;
 
   const url = new URL(request.url);
+
+  // Nunca intercepta rotas de autenticação do Firebase
+  if (url.pathname.startsWith('/__/auth')) return;
 
   // Cache-first para imagens oficiais (campeões, itens, runas, feitiços) e fontes
   const isExternalAsset =

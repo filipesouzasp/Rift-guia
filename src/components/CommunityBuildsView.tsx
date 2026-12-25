@@ -331,9 +331,59 @@ export function CommunityBuildsView({ onSelectChampion }: CommunityBuildsViewPro
       {(authError || actionError) && (
         <div
           role="alert"
-          className="rounded-xl bg-[#FB7185]/12 border border-[#FB7185]/40 px-4 py-3 text-xs font-medium text-[#FB7185]"
+          className="rounded-xl bg-[#FB7185]/12 border border-[#FB7185]/40 px-4 py-3 text-xs font-medium text-[#FB7185] space-y-1"
         >
-          {authError ? t.commAuthError : actionError}
+          {authError ? (() => {
+            const host = typeof window !== 'undefined' ? window.location.hostname : '';
+            if (authError === 'auth/unauthorized-domain') {
+              return (
+                <>
+                  <div>
+                    {lang === 'en'
+                      ? `This domain (${host}) is not authorized for Google Sign-In yet.`
+                      : `O domínio (${host}) ainda não está autorizado para login com Google no Firebase.`}
+                  </div>
+                  <div className="opacity-90 font-normal">
+                    {lang === 'en'
+                      ? 'Add it in Firebase Console → Authentication → Settings → Authorized domains.'
+                      : 'Adicione-o em Firebase Console → Authentication → Settings → Authorized domains.'}
+                  </div>
+                </>
+              );
+            }
+            if (authError === 'auth/popup-blocked') {
+              return (
+                <div>
+                  {lang === 'en'
+                    ? 'The sign-in popup was blocked by your browser. Allow popups for this site and try again.'
+                    : 'A janela de login foi bloqueada pelo navegador. Permita pop-ups para este site e tente novamente.'}
+                </div>
+              );
+            }
+            if (authError === 'auth/operation-not-allowed') {
+              return (
+                <div>
+                  {lang === 'en'
+                    ? 'Google Sign-In is disabled in the Firebase project.'
+                    : 'O login com Google não está ativado no projeto Firebase.'}
+                </div>
+              );
+            }
+            if (authError === 'auth/network-request-failed') {
+              return (
+                <div>
+                  {lang === 'en'
+                    ? 'Connection error while signing in. Check your internet and try again.'
+                    : 'Erro de conexão ao tentar entrar. Verifique sua internet e tente novamente.'}
+                </div>
+              );
+            }
+            return (
+              <div>
+                {t.commAuthError} ({authError})
+              </div>
+            );
+          })() : actionError}
         </div>
       )}
 

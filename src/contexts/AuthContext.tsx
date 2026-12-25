@@ -56,6 +56,7 @@ export function AuthProvider({ children }: { children: ReactNode }) {
         code !== 'auth/popup-closed-by-user' &&
         code !== 'auth/cancelled-popup-request'
       ) {
+        console.error('Firebase Google Sign-In error:', code || error);
         setAuthError(code || 'signin_failed');
       }
     } finally {
