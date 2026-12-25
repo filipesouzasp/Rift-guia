@@ -27,7 +27,7 @@ export const FULL_ROSTER: ChampionGuide[] = [
       "Sinergia forte com escolhas S+ do Patch 7.3"
     ],
     "weaknesses": [
-      "Precisa adaptar botas e itens situacionais conforme o time adversário",
+      "Adapte itens situacionais e posicionamento conforme a composição inimiga",
       "Vulnerável quando fica fora de posição ou sem os feitiços prontos"
     ],
     "spells": [
@@ -37,34 +37,34 @@ export const FULL_ROSTER: ChampionGuide[] = [
     "boots": "botas_aco",
     "enchantment": "enc_gargolitica",
     "coreItems": [
-      "forca_trindade",
+      "eclipse",
       "cutelo_negro",
-      "sinal_sterak",
+      "ceu_dividido",
       "danca_morte",
-      "anjo_guardiao"
+      "sinal_sterak"
     ],
     "situationalItems": [
       {
-        "itemId": "ruptor_divino",
-        "reason": "Melhor opção contra times com 2+ tanques."
+        "itemId": "semelhança_espiritual",
+        "reason": "Amplifica toda a cura da passiva e do Ultimate."
       },
       {
-        "itemId": "forca_natureza",
-        "reason": "Defesa essencial contra dano mágico alto."
+        "itemId": "serracao_serylda",
+        "reason": "Penetração de armadura e lentidão para acertar o Q."
       },
       {
-        "itemId": "armadura_espinhos",
-        "reason": "Contra atiradores rápidos e cura forte."
+        "itemId": "anjo_guardiao",
+        "reason": "Segunda vida crucial nas lutas de objetivo."
       }
     ],
     "runes": {
       "keystone": "conquistador",
       "primary": [
-        "demolir",
-        "ventos_revigorantes",
-        "perseveranca"
+        "triunfo",
+        "lenda_aceleracao",
+        "ate_morte"
       ],
-      "secondary": "triunfo"
+      "secondary": "osso_revestido"
     },
     "skills": [
       {
@@ -175,10 +175,10 @@ export const FULL_ROSTER: ChampionGuide[] = [
         "phase": "Fim de jogo",
         "timeRange": "12+ min",
         "title": "Executar sua função na luta",
-        "tip": "Use Aniquilador de Mundos no momento certo junto da sua equipe e ative o encantamento da bota para sobreviver."
+        "tip": "Use Aniquilador de Mundos no momento certo junto da sua equipe e use seus itens defensivos e posicionamento para sobreviver."
       }
     ],
-    "patchNote": "Build atualizada para o Patch 7.3 (Wild Rift)."
+    "patchNote": "Build e runas revisadas para máxima sinergia no Patch 7.3 (Wild Rift)."
   },
   {
     "id": "ahri",
@@ -186,7 +186,7 @@ export const FULL_ROSTER: ChampionGuide[] = [
     "title": "A Raposa de Nove Caudas",
     "lane": "meio",
     "tier": "S",
-    "roleClass": "Mago de Controle",
+    "roleClass": "Mago · Mobilidade / Burst",
     "damageType": "Mágico",
     "difficulty": "Média",
     "winRate": 52.4,
@@ -198,45 +198,49 @@ export const FULL_ROSTER: ChampionGuide[] = [
     "accentTo": "#60A5FA",
     "summary": "Ahri (A Raposa de Nove Caudas) atua como mago de controle no Wild Rift. Use a build recomendada abaixo para extrair o máximo do campeão no meta do Patch 7.3.",
     "strengths": [
-      "Boa presença como mago de controle nas lutas de objetivo",
+      "Boa presença como mago · mobilidade / burst nas lutas de objetivo",
       "Build otimizada com foco em dano mágico e consistência",
       "Sinergia forte com escolhas S+ do Patch 7.3"
     ],
     "weaknesses": [
-      "Precisa adaptar botas e itens situacionais conforme o time adversário",
+      "Adapte itens situacionais e posicionamento conforme a composição inimiga",
       "Vulnerável quando fica fora de posição ou sem os feitiços prontos"
     ],
     "spells": [
       "flash",
-      "barreira"
+      "incendiar"
     ],
     "boots": "botas_mana",
     "enchantment": "enc_estase",
     "coreItems": [
+      "maleficencia",
       "eco_luden",
       "orbe_infinito",
       "rabadon",
-      "liandry",
-      "veu_banshee"
+      "cajado_vazio"
     ],
     "situationalItems": [
       {
-        "itemId": "morellonomicon",
-        "reason": "Corta-cura essencial contra sustentação."
+        "itemId": "ampulheta_zhonya",
+        "reason": "Segurança contra assassinos e foco."
       },
       {
-        "itemId": "cetro_rylai",
-        "reason": "Adiciona lentidão e vida extra."
+        "itemId": "veu_banshee",
+        "reason": "Bloqueia o primeiro controle de grupo."
+      },
+      {
+        "itemId": "morellonomicon",
+        "reason": "Corta-cura essencial contra sustain."
       }
     ],
     "runes": {
       "keystone": "eletrocutar",
       "primary": [
+        "impacto_repentino",
         "chamuscar",
-        "faixa_mana",
         "transcendencia"
       ],
-      "secondary": "golpe_misericordia"
+      "secondary": "faixa_mana"
     },
     "skills": [
       {
@@ -347,10 +351,10 @@ export const FULL_ROSTER: ChampionGuide[] = [
         "phase": "Fim de jogo",
         "timeRange": "12+ min",
         "title": "Executar sua função na luta",
-        "tip": "Use Ímpeto Espiritual no momento certo junto da sua equipe e ative o encantamento da bota para sobreviver."
+        "tip": "Use Ímpeto Espiritual no momento certo junto da sua equipe e use seus itens defensivos e posicionamento para sobreviver."
       }
     ],
-    "patchNote": "Build atualizada para o Patch 7.3 (Wild Rift)."
+    "patchNote": "Build e runas revisadas para máxima sinergia no Patch 7.3 (Wild Rift)."
   },
   {
     "id": "akali",
@@ -376,7 +380,7 @@ export const FULL_ROSTER: ChampionGuide[] = [
       "Sinergia forte com escolhas S+ do Patch 7.3"
     ],
     "weaknesses": [
-      "Precisa adaptar botas e itens situacionais conforme o time adversário",
+      "Adapte itens situacionais e posicionamento conforme a composição inimiga",
       "Vulnerável quando fica fora de posição ou sem os feitiços prontos"
     ],
     "spells": [
@@ -387,29 +391,33 @@ export const FULL_ROSTER: ChampionGuide[] = [
     "enchantment": "enc_estase",
     "coreItems": [
       "orbe_infinito",
-      "eco_luden",
+      "perdicao_lich",
       "rabadon",
-      "veu_banshee",
-      "liandry"
+      "cajado_vazio",
+      "ampulheta_zhonya"
     ],
     "situationalItems": [
       {
-        "itemId": "morellonomicon",
-        "reason": "Para cortar cura inimiga."
+        "itemId": "criafendas",
+        "reason": "Melhor contra times mais tanques e trocas longas."
       },
       {
-        "itemId": "criafendas",
-        "reason": "Contra times mais resistentes."
+        "itemId": "veu_banshee",
+        "reason": "Proteção contra controle de grupo."
+      },
+      {
+        "itemId": "morellonomicon",
+        "reason": "Corta-cura essencial contra sustain."
       }
     ],
     "runes": {
       "keystone": "eletrocutar",
       "primary": [
         "impacto_repentino",
-        "chamuscar",
+        "globos_oculares",
         "golpe_misericordia"
       ],
-      "secondary": "triunfo"
+      "secondary": "ventos_revigorantes"
     },
     "skills": [
       {
@@ -520,10 +528,10 @@ export const FULL_ROSTER: ChampionGuide[] = [
         "phase": "Fim de jogo",
         "timeRange": "12+ min",
         "title": "Executar sua função na luta",
-        "tip": "Use Execução Perfeita no momento certo junto da sua equipe e ative o encantamento da bota para sobreviver."
+        "tip": "Use Execução Perfeita no momento certo junto da sua equipe e use seus itens defensivos e posicionamento para sobreviver."
       }
     ],
-    "patchNote": "Build atualizada para o Patch 7.3 (Wild Rift)."
+    "patchNote": "Build e runas revisadas para máxima sinergia no Patch 7.3 (Wild Rift)."
   },
   {
     "id": "akshan",
@@ -532,7 +540,7 @@ export const FULL_ROSTER: ChampionGuide[] = [
     "lane": "meio",
     "secondaryLane": "dragao",
     "tier": "A",
-    "roleClass": "Atirador de Crítico",
+    "roleClass": "Atirador · Assassino",
     "damageType": "Físico",
     "difficulty": "Fácil",
     "winRate": 51.2,
@@ -544,45 +552,49 @@ export const FULL_ROSTER: ChampionGuide[] = [
     "accentTo": "#EC4899",
     "summary": "Akshan (O Sentinela Rebelde) atua como atirador de crítico no Wild Rift. Use a build recomendada abaixo para extrair o máximo do campeão no meta do Patch 7.3.",
     "strengths": [
-      "Boa presença como atirador de crítico nas lutas de objetivo",
+      "Boa presença como atirador · assassino nas lutas de objetivo",
       "Build otimizada com foco em dano físico e consistência",
       "Sinergia forte com escolhas S+ do Patch 7.3"
     ],
     "weaknesses": [
-      "Precisa adaptar botas e itens situacionais conforme o time adversário",
+      "Adapte itens situacionais e posicionamento conforme a composição inimiga",
       "Vulnerável quando fica fora de posição ou sem os feitiços prontos"
     ],
     "spells": [
       "flash",
-      "barreira"
+      "incendiar"
     ],
     "boots": "grevas_vorazes",
     "enchantment": "enc_estase",
     "coreItems": [
-      "yun_tal",
+      "mata_craquens",
+      "a_coletora",
       "gume_infinito",
-      "canhao_fumegante",
       "lembrete_mortal",
       "anjo_guardiao"
     ],
     "situationalItems": [
       {
-        "itemId": "mandibula_malmortius",
-        "reason": "Proteção contra magos fortes."
+        "itemId": "espada_rei_destruido",
+        "reason": "Ótimo contra lutadores na rota do Meio."
       },
       {
-        "itemId": "bencao_mikael",
-        "reason": "Para limpar atordoamentos perigosos."
+        "itemId": "canhao_fumegante",
+        "reason": "Alcance extra para pokear com passiva."
+      },
+      {
+        "itemId": "limite_razao",
+        "reason": "RM contra magos de explosão."
       }
     ],
     "runes": {
-      "keystone": "ritmo_fatal",
+      "keystone": "fortalecimento",
       "primary": [
+        "impacto_repentino",
         "brutal",
-        "lenda_espontaneidade",
         "golpe_misericordia"
       ],
-      "secondary": "triunfo"
+      "secondary": "osso_revestido"
     },
     "skills": [
       {
@@ -693,10 +705,10 @@ export const FULL_ROSTER: ChampionGuide[] = [
         "phase": "Fim de jogo",
         "timeRange": "12+ min",
         "title": "Executar sua função na luta",
-        "tip": "Use Punição no momento certo junto da sua equipe e ative o encantamento da bota para sobreviver."
+        "tip": "Use Punição no momento certo junto da sua equipe e use seus itens defensivos e posicionamento para sobreviver."
       }
     ],
-    "patchNote": "Build atualizada para o Patch 7.3 (Wild Rift)."
+    "patchNote": "Build e runas revisadas para máxima sinergia no Patch 7.3 (Wild Rift)."
   },
   {
     "id": "alistar",
@@ -721,40 +733,44 @@ export const FULL_ROSTER: ChampionGuide[] = [
       "Sinergia forte com escolhas S+ do Patch 7.3"
     ],
     "weaknesses": [
-      "Precisa adaptar botas e itens situacionais conforme o time adversário",
+      "Adapte itens situacionais e posicionamento conforme a composição inimiga",
       "Vulnerável quando fica fora de posição ou sem os feitiços prontos"
     ],
     "spells": [
       "flash",
       "incendiar"
     ],
-    "boots": "botas_lucidez",
+    "boots": "botas_aco",
     "enchantment": "enc_gargolitica",
     "coreItems": [
       "convergencia_zeke",
       "promessa_protetor",
-      "couraca_defunto",
       "armadura_espinhos",
-      "forca_natureza"
+      "forca_natureza",
+      "aproximacao_inverno"
     ],
     "situationalItems": [
       {
-        "itemId": "pressagio_randuin",
-        "reason": "Reduz dano de atiradores críticos."
+        "itemId": "couraca_defunto",
+        "reason": "Velocidade para chegar no combo W+Q."
       },
       {
-        "itemId": "coracao_aco",
-        "reason": "Se quiser escalar muita vida máxima."
+        "itemId": "coracao_congelado",
+        "reason": "Reduz velocidade de ataque inimiga."
+      },
+      {
+        "itemId": "redencao",
+        "reason": "Cura em área extra para lutas longas."
       }
     ],
     "runes": {
       "keystone": "soberano_gelo",
       "primary": [
-        "ataque_sequencia",
-        "fonte_vida",
+        "hexflash",
+        "coragem_colosso",
         "perseveranca"
       ],
-      "secondary": "hexflash"
+      "secondary": "fonte_vida"
     },
     "skills": [
       {
@@ -865,10 +881,10 @@ export const FULL_ROSTER: ChampionGuide[] = [
         "phase": "Fim de jogo",
         "timeRange": "12+ min",
         "title": "Executar sua função na luta",
-        "tip": "Use Vontade Indestrutível no momento certo junto da sua equipe e ative o encantamento da bota para sobreviver."
+        "tip": "Use Vontade Indestrutível no momento certo junto da sua equipe e use seus itens defensivos e posicionamento para sobreviver."
       }
     ],
-    "patchNote": "Build atualizada para o Patch 7.3 (Wild Rift)."
+    "patchNote": "Build e runas revisadas para máxima sinergia no Patch 7.3 (Wild Rift)."
   },
   {
     "id": "ambessa",
@@ -877,7 +893,7 @@ export const FULL_ROSTER: ChampionGuide[] = [
     "lane": "barao",
     "secondaryLane": "selva",
     "tier": "S+",
-    "roleClass": "Lutador · Duelo",
+    "roleClass": "Lutador · Mobilidade",
     "damageType": "Físico",
     "difficulty": "Difícil",
     "winRate": 53.3,
@@ -889,49 +905,49 @@ export const FULL_ROSTER: ChampionGuide[] = [
     "accentTo": "#E6B34B",
     "summary": "Ambessa (Matriarca da Guerra) atua como lutador · duelo no Wild Rift. Use a build recomendada abaixo para extrair o máximo do campeão no meta do Patch 7.3.",
     "strengths": [
-      "Boa presença como lutador · duelo nas lutas de objetivo",
+      "Boa presença como lutador · mobilidade nas lutas de objetivo",
       "Build otimizada com foco em dano físico e consistência",
       "Sinergia forte com escolhas S+ do Patch 7.3"
     ],
     "weaknesses": [
-      "Precisa adaptar botas e itens situacionais conforme o time adversário",
+      "Adapte itens situacionais e posicionamento conforme a composição inimiga",
       "Vulnerável quando fica fora de posição ou sem os feitiços prontos"
     ],
     "spells": [
       "flash",
       "incendiar"
     ],
-    "boots": "botas_aco",
+    "boots": "botas_dinamismo",
     "enchantment": "enc_gargolitica",
     "coreItems": [
-      "forca_trindade",
+      "eclipse",
       "cutelo_negro",
-      "sinal_sterak",
       "danca_morte",
+      "sinal_sterak",
       "anjo_guardiao"
     ],
     "situationalItems": [
       {
-        "itemId": "ruptor_divino",
-        "reason": "Melhor opção contra times com 2+ tanques."
+        "itemId": "serracao_serylda",
+        "reason": "Mais penetração de armadura contra tanques."
       },
       {
-        "itemId": "forca_natureza",
-        "reason": "Defesa essencial contra dano mágico alto."
+        "itemId": "mandibula_malmortius",
+        "reason": "Proteção essencial contra explosão mágica."
       },
       {
-        "itemId": "armadura_espinhos",
-        "reason": "Contra atiradores rápidos e cura forte."
+        "itemId": "presa_serpente",
+        "reason": "Reduz escudos de inimigos com escudo forte."
       }
     ],
     "runes": {
       "keystone": "conquistador",
       "primary": [
-        "demolir",
-        "ventos_revigorantes",
-        "perseveranca"
+        "impacto_repentino",
+        "brutal",
+        "ate_morte"
       ],
-      "secondary": "triunfo"
+      "secondary": "osso_revestido"
     },
     "skills": [
       {
@@ -1042,10 +1058,10 @@ export const FULL_ROSTER: ChampionGuide[] = [
         "phase": "Fim de jogo",
         "timeRange": "12+ min",
         "title": "Executar sua função na luta",
-        "tip": "Use Execução Pública no momento certo junto da sua equipe e ative o encantamento da bota para sobreviver."
+        "tip": "Use Execução Pública no momento certo junto da sua equipe e use seus itens defensivos e posicionamento para sobreviver."
       }
     ],
-    "patchNote": "Destaque S+ no meta atual do Patch 7.3."
+    "patchNote": "Build e runas revisadas para máxima sinergia no Patch 7.3 (Wild Rift)."
   },
   {
     "id": "amumu",
@@ -1054,7 +1070,7 @@ export const FULL_ROSTER: ChampionGuide[] = [
     "lane": "selva",
     "secondaryLane": "suporte",
     "tier": "S",
-    "roleClass": "Tanque · Linha de frente",
+    "roleClass": "Tanque · Iniciação",
     "damageType": "Mágico",
     "difficulty": "Fácil",
     "winRate": 52.7,
@@ -1066,12 +1082,12 @@ export const FULL_ROSTER: ChampionGuide[] = [
     "accentTo": "#34D399",
     "summary": "Amumu (A Múmia Triste) atua como tanque · linha de frente no Wild Rift. Use a build recomendada abaixo para extrair o máximo do campeão no meta do Patch 7.3.",
     "strengths": [
-      "Boa presença como tanque · linha de frente nas lutas de objetivo",
+      "Boa presença como tanque · iniciação nas lutas de objetivo",
       "Build otimizada com foco em dano mágico e consistência",
       "Sinergia forte com escolhas S+ do Patch 7.3"
     ],
     "weaknesses": [
-      "Precisa adaptar botas e itens situacionais conforme o time adversário",
+      "Adapte itens situacionais e posicionamento conforme a composição inimiga",
       "Vulnerável quando fica fora de posição ou sem os feitiços prontos"
     ],
     "spells": [
@@ -1084,27 +1100,31 @@ export const FULL_ROSTER: ChampionGuide[] = [
       "egide_fogo",
       "coracao_aco",
       "armadura_espinhos",
-      "forca_natureza",
-      "couraca_defunto"
+      "mascara_abissal",
+      "jak_sho"
     ],
     "situationalItems": [
       {
-        "itemId": "pressagio_randuin",
-        "reason": "Contra times com muito dano crítico."
+        "itemId": "liandry",
+        "reason": "Mais dano se o time precisar de AP."
       },
       {
-        "itemId": "semelhança_espiritual",
-        "reason": "Melhora curas e escudos recebidos."
+        "itemId": "forca_natureza",
+        "reason": "RM contra magos de dano contínuo."
+      },
+      {
+        "itemId": "pressagio_randuin",
+        "reason": "Segura atiradores de crítico."
       }
     ],
     "runes": {
       "keystone": "soberano_gelo",
       "primary": [
-        "ventos_revigorantes",
+        "coragem_colosso",
         "perseveranca",
         "crescimento_excessivo"
       ],
-      "secondary": "demolir"
+      "secondary": "triunfo"
     },
     "skills": [
       {
@@ -1215,10 +1235,10 @@ export const FULL_ROSTER: ChampionGuide[] = [
         "phase": "Fim de jogo",
         "timeRange": "12+ min",
         "title": "Executar sua função na luta",
-        "tip": "Use A Maldição da Múmia Triste no momento certo junto da sua equipe e ative o encantamento da bota para sobreviver."
+        "tip": "Use A Maldição da Múmia Triste no momento certo junto da sua equipe e use seus itens defensivos e posicionamento para sobreviver."
       }
     ],
-    "patchNote": "Build atualizada para o Patch 7.3 (Wild Rift)."
+    "patchNote": "Build e runas revisadas para máxima sinergia no Patch 7.3 (Wild Rift)."
   },
   {
     "id": "annie",
@@ -1227,7 +1247,7 @@ export const FULL_ROSTER: ChampionGuide[] = [
     "lane": "suporte",
     "secondaryLane": "meio",
     "tier": "S",
-    "roleClass": "Mago · Suporte",
+    "roleClass": "Mago · Explosão",
     "damageType": "Mágico",
     "difficulty": "Média",
     "winRate": 51.6,
@@ -1239,12 +1259,12 @@ export const FULL_ROSTER: ChampionGuide[] = [
     "accentTo": "#60A5FA",
     "summary": "Annie (A Criança Sombria) atua como mago · suporte no Wild Rift. Use a build recomendada abaixo para extrair o máximo do campeão no meta do Patch 7.3.",
     "strengths": [
-      "Boa presença como mago · suporte nas lutas de objetivo",
+      "Boa presença como mago · explosão nas lutas de objetivo",
       "Build otimizada com foco em dano mágico e consistência",
       "Sinergia forte com escolhas S+ do Patch 7.3"
     ],
     "weaknesses": [
-      "Precisa adaptar botas e itens situacionais conforme o time adversário",
+      "Adapte itens situacionais e posicionamento conforme a composição inimiga",
       "Vulnerável quando fica fora de posição ou sem os feitiços prontos"
     ],
     "spells": [
@@ -1254,30 +1274,34 @@ export const FULL_ROSTER: ChampionGuide[] = [
     "boots": "botas_mana",
     "enchantment": "enc_estase",
     "coreItems": [
-      "eco_luden",
+      "maleficencia",
       "orbe_infinito",
       "rabadon",
-      "liandry",
-      "veu_banshee"
+      "cinturao_hextec",
+      "cajado_vazio"
     ],
     "situationalItems": [
       {
-        "itemId": "morellonomicon",
-        "reason": "Corta-cura essencial contra sustentação."
+        "itemId": "eco_luden",
+        "reason": "Pressão de onda e poke adicional."
       },
       {
-        "itemId": "cetro_rylai",
-        "reason": "Adiciona lentidão e vida extra."
+        "itemId": "ampulheta_zhonya",
+        "reason": "Sobrevive após entrar com Flash+R."
+      },
+      {
+        "itemId": "morellonomicon",
+        "reason": "Corta-cura com o Tibbers."
       }
     ],
     "runes": {
-      "keystone": "aery",
+      "keystone": "eletrocutar",
       "primary": [
-        "chamuscar",
-        "faixa_mana",
-        "transcendencia"
+        "globos_oculares",
+        "arcanista_axioma",
+        "golpe_misericordia"
       ],
-      "secondary": "golpe_misericordia"
+      "secondary": "faixa_mana"
     },
     "skills": [
       {
@@ -1388,10 +1412,10 @@ export const FULL_ROSTER: ChampionGuide[] = [
         "phase": "Fim de jogo",
         "timeRange": "12+ min",
         "title": "Executar sua função na luta",
-        "tip": "Use Invocar: Tibbers no momento certo junto da sua equipe e ative o encantamento da bota para sobreviver."
+        "tip": "Use Invocar: Tibbers no momento certo junto da sua equipe e use seus itens defensivos e posicionamento para sobreviver."
       }
     ],
-    "patchNote": "Build atualizada para o Patch 7.3 (Wild Rift)."
+    "patchNote": "Build e runas revisadas para máxima sinergia no Patch 7.3 (Wild Rift)."
   },
   {
     "id": "ashe",
@@ -1400,7 +1424,7 @@ export const FULL_ROSTER: ChampionGuide[] = [
     "lane": "dragao",
     "secondaryLane": "suporte",
     "tier": "A",
-    "roleClass": "Atirador de Crítico",
+    "roleClass": "Atirador · Utilidade",
     "damageType": "Físico",
     "difficulty": "Fácil",
     "winRate": 50.2,
@@ -1412,35 +1436,39 @@ export const FULL_ROSTER: ChampionGuide[] = [
     "accentTo": "#EC4899",
     "summary": "Ashe (A Arqueira do Gelo) atua como atirador de crítico no Wild Rift. Use a build recomendada abaixo para extrair o máximo do campeão no meta do Patch 7.3.",
     "strengths": [
-      "Boa presença como atirador de crítico nas lutas de objetivo",
+      "Boa presença como atirador · utilidade nas lutas de objetivo",
       "Build otimizada com foco em dano físico e consistência",
       "Sinergia forte com escolhas S+ do Patch 7.3"
     ],
     "weaknesses": [
-      "Precisa adaptar botas e itens situacionais conforme o time adversário",
+      "Adapte itens situacionais e posicionamento conforme a composição inimiga",
       "Vulnerável quando fica fora de posição ou sem os feitiços prontos"
     ],
     "spells": [
       "flash",
-      "barreira"
+      "curar"
     ],
     "boots": "grevas_vorazes",
     "enchantment": "enc_estase",
     "coreItems": [
-      "yun_tal",
+      "sedenta_sangue",
+      "furacao_runaan",
       "gume_infinito",
-      "canhao_fumegante",
       "lembrete_mortal",
       "anjo_guardiao"
     ],
     "situationalItems": [
       {
-        "itemId": "mandibula_malmortius",
-        "reason": "Proteção contra magos fortes."
+        "itemId": "mata_craquens",
+        "reason": "Mais dano em alvo único."
       },
       {
-        "itemId": "bencao_mikael",
-        "reason": "Para limpar atordoamentos perigosos."
+        "itemId": "espada_rei_destruido",
+        "reason": "Lento + % de vida contra tanques."
+      },
+      {
+        "itemId": "limite_razao",
+        "reason": "Defesa contra magos."
       }
     ],
     "runes": {
@@ -1450,7 +1478,7 @@ export const FULL_ROSTER: ChampionGuide[] = [
         "lenda_espontaneidade",
         "golpe_misericordia"
       ],
-      "secondary": "triunfo"
+      "secondary": "osso_revestido"
     },
     "skills": [
       {
@@ -1561,10 +1589,10 @@ export const FULL_ROSTER: ChampionGuide[] = [
         "phase": "Fim de jogo",
         "timeRange": "12+ min",
         "title": "Executar sua função na luta",
-        "tip": "Use Flecha de Cristal Encantada no momento certo junto da sua equipe e ative o encantamento da bota para sobreviver."
+        "tip": "Use Flecha de Cristal Encantada no momento certo junto da sua equipe e use seus itens defensivos e posicionamento para sobreviver."
       }
     ],
-    "patchNote": "Build atualizada para o Patch 7.3 (Wild Rift)."
+    "patchNote": "Build e runas revisadas para máxima sinergia no Patch 7.3 (Wild Rift)."
   },
   {
     "id": "aurelion_sol",
@@ -1572,7 +1600,7 @@ export const FULL_ROSTER: ChampionGuide[] = [
     "title": "O Forjador de Estrelas",
     "lane": "meio",
     "tier": "A",
-    "roleClass": "Mago de Controle",
+    "roleClass": "Mago · Escalonamento",
     "damageType": "Mágico",
     "difficulty": "Média",
     "winRate": 50.1,
@@ -1584,43 +1612,47 @@ export const FULL_ROSTER: ChampionGuide[] = [
     "accentTo": "#60A5FA",
     "summary": "Aurelion Sol (O Forjador de Estrelas) atua como mago de controle no Wild Rift. Use a build recomendada abaixo para extrair o máximo do campeão no meta do Patch 7.3.",
     "strengths": [
-      "Boa presença como mago de controle nas lutas de objetivo",
+      "Boa presença como mago · escalonamento nas lutas de objetivo",
       "Build otimizada com foco em dano mágico e consistência",
       "Sinergia forte com escolhas S+ do Patch 7.3"
     ],
     "weaknesses": [
-      "Precisa adaptar botas e itens situacionais conforme o time adversário",
+      "Adapte itens situacionais e posicionamento conforme a composição inimiga",
       "Vulnerável quando fica fora de posição ou sem os feitiços prontos"
     ],
     "spells": [
       "flash",
       "barreira"
     ],
-    "boots": "botas_mana",
+    "boots": "botas_lucidez",
     "enchantment": "enc_estase",
     "coreItems": [
-      "eco_luden",
-      "orbe_infinito",
-      "rabadon",
+      "bastao_eras",
+      "cajado_arcanjo",
       "liandry",
-      "veu_banshee"
+      "cetro_rylai",
+      "rabadon"
     ],
     "situationalItems": [
       {
-        "itemId": "morellonomicon",
-        "reason": "Corta-cura essencial contra sustentação."
+        "itemId": "cajado_vazio",
+        "reason": "Penetração contra tanques de RM."
       },
       {
-        "itemId": "cetro_rylai",
-        "reason": "Adiciona lentidão e vida extra."
+        "itemId": "ampulheta_zhonya",
+        "reason": "Protege enquanto acumula poeira estelar."
+      },
+      {
+        "itemId": "morellonomicon",
+        "reason": "Corta-cura em área no E e Q."
       }
     ],
     "runes": {
-      "keystone": "eletrocutar",
+      "keystone": "cometa_arcano",
       "primary": [
-        "chamuscar",
         "faixa_mana",
-        "transcendencia"
+        "transcendencia",
+        "tempestade_crescente"
       ],
       "secondary": "golpe_misericordia"
     },
@@ -1733,10 +1765,10 @@ export const FULL_ROSTER: ChampionGuide[] = [
         "phase": "Fim de jogo",
         "timeRange": "12+ min",
         "title": "Executar sua função na luta",
-        "tip": "Use Estrela Cadente/Os Céus Caem no momento certo junto da sua equipe e ative o encantamento da bota para sobreviver."
+        "tip": "Use Estrela Cadente/Os Céus Caem no momento certo junto da sua equipe e use seus itens defensivos e posicionamento para sobreviver."
       }
     ],
-    "patchNote": "Build atualizada para o Patch 7.3 (Wild Rift)."
+    "patchNote": "Build e runas revisadas para máxima sinergia no Patch 7.3 (Wild Rift)."
   },
   {
     "id": "aurora",
@@ -1745,7 +1777,7 @@ export const FULL_ROSTER: ChampionGuide[] = [
     "lane": "meio",
     "secondaryLane": "barao",
     "tier": "S",
-    "roleClass": "Assassino Mágico",
+    "roleClass": "Mago de Batalha · Mobilidade",
     "damageType": "Mágico",
     "difficulty": "Média",
     "winRate": 52.7,
@@ -1757,12 +1789,12 @@ export const FULL_ROSTER: ChampionGuide[] = [
     "accentTo": "#818CF8",
     "summary": "Aurora (A Bruxa Entre Mundos) atua como assassino mágico no Wild Rift. Use a build recomendada abaixo para extrair o máximo do campeão no meta do Patch 7.3.",
     "strengths": [
-      "Boa presença como assassino mágico nas lutas de objetivo",
+      "Boa presença como mago de batalha · mobilidade nas lutas de objetivo",
       "Build otimizada com foco em dano mágico e consistência",
       "Sinergia forte com escolhas S+ do Patch 7.3"
     ],
     "weaknesses": [
-      "Precisa adaptar botas e itens situacionais conforme o time adversário",
+      "Adapte itens situacionais e posicionamento conforme a composição inimiga",
       "Vulnerável quando fica fora de posição ou sem os feitiços prontos"
     ],
     "spells": [
@@ -1772,30 +1804,34 @@ export const FULL_ROSTER: ChampionGuide[] = [
     "boots": "botas_mana",
     "enchantment": "enc_estase",
     "coreItems": [
+      "bastao_eras",
+      "criafendas",
       "orbe_infinito",
-      "eco_luden",
       "rabadon",
-      "veu_banshee",
-      "liandry"
+      "cajado_vazio"
     ],
     "situationalItems": [
       {
-        "itemId": "morellonomicon",
-        "reason": "Para cortar cura inimiga."
+        "itemId": "impulso_cosmico",
+        "reason": "Mais mobilidade para caitar na luta."
       },
       {
-        "itemId": "criafendas",
-        "reason": "Contra times mais resistentes."
+        "itemId": "ampulheta_zhonya",
+        "reason": "Permite outplay dentro da arena do R."
+      },
+      {
+        "itemId": "morellonomicon",
+        "reason": "Corta-cura em área."
       }
     ],
     "runes": {
       "keystone": "eletrocutar",
       "primary": [
         "impacto_repentino",
-        "chamuscar",
+        "globos_oculares",
         "golpe_misericordia"
       ],
-      "secondary": "triunfo"
+      "secondary": "osso_revestido"
     },
     "skills": [
       {
@@ -1906,10 +1942,10 @@ export const FULL_ROSTER: ChampionGuide[] = [
         "phase": "Fim de jogo",
         "timeRange": "12+ min",
         "title": "Executar sua função na luta",
-        "tip": "Use Entre Mundos no momento certo junto da sua equipe e ative o encantamento da bota para sobreviver."
+        "tip": "Use Entre Mundos no momento certo junto da sua equipe e use seus itens defensivos e posicionamento para sobreviver."
       }
     ],
-    "patchNote": "Build atualizada para o Patch 7.3 (Wild Rift)."
+    "patchNote": "Build e runas revisadas para máxima sinergia no Patch 7.3 (Wild Rift)."
   },
   {
     "id": "bardo",
@@ -1917,7 +1953,7 @@ export const FULL_ROSTER: ChampionGuide[] = [
     "title": "O Protetor Andarilho",
     "lane": "suporte",
     "tier": "A",
-    "roleClass": "Mago · Suporte",
+    "roleClass": "Suporte · Roaming / Utilidade",
     "damageType": "Mágico",
     "difficulty": "Difícil",
     "winRate": 50.7,
@@ -1929,45 +1965,49 @@ export const FULL_ROSTER: ChampionGuide[] = [
     "accentTo": "#60A5FA",
     "summary": "Bardo (O Protetor Andarilho) atua como mago · suporte no Wild Rift. Use a build recomendada abaixo para extrair o máximo do campeão no meta do Patch 7.3.",
     "strengths": [
-      "Boa presença como mago · suporte nas lutas de objetivo",
+      "Boa presença como suporte · roaming / utilidade nas lutas de objetivo",
       "Build otimizada com foco em dano mágico e consistência",
       "Sinergia forte com escolhas S+ do Patch 7.3"
     ],
     "weaknesses": [
-      "Precisa adaptar botas e itens situacionais conforme o time adversário",
+      "Adapte itens situacionais e posicionamento conforme a composição inimiga",
       "Vulnerável quando fica fora de posição ou sem os feitiços prontos"
     ],
     "spells": [
       "flash",
-      "incendiar"
+      "exaustao"
     ],
-    "boots": "botas_mana",
+    "boots": "botas_rapidez",
     "enchantment": "enc_estase",
     "coreItems": [
-      "eco_luden",
-      "orbe_infinito",
-      "rabadon",
-      "liandry",
-      "veu_banshee"
+      "couraca_defunto",
+      "mandato_imperial",
+      "canhao_fumegante",
+      "redencao",
+      "forca_natureza"
     ],
     "situationalItems": [
       {
-        "itemId": "morellonomicon",
-        "reason": "Corta-cura essencial contra sustentação."
+        "itemId": "promessa_protetor",
+        "reason": "Ótimo para proteger o atirador de assassinos."
       },
       {
-        "itemId": "cetro_rylai",
-        "reason": "Adiciona lentidão e vida extra."
+        "itemId": "bencao_mikael",
+        "reason": "Remove controle de grupo pesado."
+      },
+      {
+        "itemId": "coracao_congelado",
+        "reason": "Segura atiradores de velocidade de ataque."
       }
     ],
     "runes": {
-      "keystone": "aery",
+      "keystone": "agilidade_pes",
       "primary": [
-        "chamuscar",
-        "faixa_mana",
-        "transcendencia"
+        "celeridade",
+        "fonte_vida",
+        "cacador_incansavel"
       ],
-      "secondary": "golpe_misericordia"
+      "secondary": "hexflash"
     },
     "skills": [
       {
@@ -2078,10 +2118,10 @@ export const FULL_ROSTER: ChampionGuide[] = [
         "phase": "Fim de jogo",
         "timeRange": "12+ min",
         "title": "Executar sua função na luta",
-        "tip": "Use Têmpera do Destino no momento certo junto da sua equipe e ative o encantamento da bota para sobreviver."
+        "tip": "Use Têmpera do Destino no momento certo junto da sua equipe e use seus itens defensivos e posicionamento para sobreviver."
       }
     ],
-    "patchNote": "Build atualizada para o Patch 7.3 (Wild Rift)."
+    "patchNote": "Build e runas revisadas para máxima sinergia no Patch 7.3 (Wild Rift)."
   },
   {
     "id": "blitzcrank",
@@ -2089,7 +2129,7 @@ export const FULL_ROSTER: ChampionGuide[] = [
     "title": "O Grande Golem a Vapor",
     "lane": "suporte",
     "tier": "A",
-    "roleClass": "Tanque · Iniciação",
+    "roleClass": "Tanque · Puxão",
     "damageType": "Mágico",
     "difficulty": "Fácil",
     "winRate": 51.1,
@@ -2101,45 +2141,49 @@ export const FULL_ROSTER: ChampionGuide[] = [
     "accentTo": "#60A5FA",
     "summary": "Blitzcrank (O Grande Golem a Vapor) atua como tanque · iniciação no Wild Rift. Use a build recomendada abaixo para extrair o máximo do campeão no meta do Patch 7.3.",
     "strengths": [
-      "Boa presença como tanque · iniciação nas lutas de objetivo",
+      "Boa presença como tanque · puxão nas lutas de objetivo",
       "Build otimizada com foco em dano mágico e consistência",
       "Sinergia forte com escolhas S+ do Patch 7.3"
     ],
     "weaknesses": [
-      "Precisa adaptar botas e itens situacionais conforme o time adversário",
+      "Adapte itens situacionais e posicionamento conforme a composição inimiga",
       "Vulnerável quando fica fora de posição ou sem os feitiços prontos"
     ],
     "spells": [
       "flash",
       "incendiar"
     ],
-    "boots": "botas_lucidez",
+    "boots": "botas_rapidez",
     "enchantment": "enc_gargolitica",
     "coreItems": [
       "convergencia_zeke",
+      "aproximacao_inverno",
       "promessa_protetor",
-      "couraca_defunto",
-      "armadura_espinhos",
+      "coracao_congelado",
       "forca_natureza"
     ],
     "situationalItems": [
       {
-        "itemId": "pressagio_randuin",
-        "reason": "Reduz dano de atiradores críticos."
+        "itemId": "couraca_defunto",
+        "reason": "Mais velocidade para acertar o gancho (Q)."
       },
       {
-        "itemId": "coracao_aco",
-        "reason": "Se quiser escalar muita vida máxima."
+        "itemId": "armadura_espinhos",
+        "reason": "Corta-cura necessário contra ADCs."
+      },
+      {
+        "itemId": "redencao",
+        "reason": "Utilidade extra após a iniciação."
       }
     ],
     "runes": {
       "keystone": "soberano_gelo",
       "primary": [
-        "ataque_sequencia",
-        "fonte_vida",
-        "perseveranca"
+        "hexflash",
+        "coragem_colosso",
+        "fonte_vida"
       ],
-      "secondary": "hexflash"
+      "secondary": "faixa_mana"
     },
     "skills": [
       {
@@ -2250,10 +2294,10 @@ export const FULL_ROSTER: ChampionGuide[] = [
         "phase": "Fim de jogo",
         "timeRange": "12+ min",
         "title": "Executar sua função na luta",
-        "tip": "Use Campo Estático no momento certo junto da sua equipe e ative o encantamento da bota para sobreviver."
+        "tip": "Use Campo Estático no momento certo junto da sua equipe e use seus itens defensivos e posicionamento para sobreviver."
       }
     ],
-    "patchNote": "Build atualizada para o Patch 7.3 (Wild Rift)."
+    "patchNote": "Build e runas revisadas para máxima sinergia no Patch 7.3 (Wild Rift)."
   },
   {
     "id": "brand",
@@ -2262,7 +2306,7 @@ export const FULL_ROSTER: ChampionGuide[] = [
     "lane": "meio",
     "secondaryLane": "suporte",
     "tier": "B",
-    "roleClass": "Mago de Controle",
+    "roleClass": "Mago · Dano Contínuo",
     "damageType": "Mágico",
     "difficulty": "Fácil",
     "winRate": 49.4,
@@ -2274,39 +2318,43 @@ export const FULL_ROSTER: ChampionGuide[] = [
     "accentTo": "#60A5FA",
     "summary": "Brand (A Vingança Flamejante) atua como mago de controle no Wild Rift. Use a build recomendada abaixo para extrair o máximo do campeão no meta do Patch 7.3.",
     "strengths": [
-      "Boa presença como mago de controle nas lutas de objetivo",
+      "Boa presença como mago · dano contínuo nas lutas de objetivo",
       "Build otimizada com foco em dano mágico e consistência",
       "Sinergia forte com escolhas S+ do Patch 7.3"
     ],
     "weaknesses": [
-      "Precisa adaptar botas e itens situacionais conforme o time adversário",
+      "Adapte itens situacionais e posicionamento conforme a composição inimiga",
       "Vulnerável quando fica fora de posição ou sem os feitiços prontos"
     ],
     "spells": [
       "flash",
-      "barreira"
+      "incendiar"
     ],
     "boots": "botas_mana",
     "enchantment": "enc_estase",
     "coreItems": [
-      "eco_luden",
+      "liandry",
+      "cetro_rylai",
       "orbe_infinito",
       "rabadon",
-      "liandry",
-      "veu_banshee"
+      "cajado_vazio"
     ],
     "situationalItems": [
       {
         "itemId": "morellonomicon",
-        "reason": "Corta-cura essencial contra sustentação."
+        "reason": "Corta-cura quase permanente com a passiva."
       },
       {
-        "itemId": "cetro_rylai",
-        "reason": "Adiciona lentidão e vida extra."
+        "itemId": "tocha_chama_negra",
+        "reason": "Aumenta ainda mais o dano por segundo."
+      },
+      {
+        "itemId": "ampulheta_zhonya",
+        "reason": "Sobrevive após soltar todo o combo."
       }
     ],
     "runes": {
-      "keystone": "eletrocutar",
+      "keystone": "cometa_arcano",
       "primary": [
         "chamuscar",
         "faixa_mana",
@@ -2423,10 +2471,10 @@ export const FULL_ROSTER: ChampionGuide[] = [
         "phase": "Fim de jogo",
         "timeRange": "12+ min",
         "title": "Executar sua função na luta",
-        "tip": "Use Piroclasma no momento certo junto da sua equipe e ative o encantamento da bota para sobreviver."
+        "tip": "Use Piroclasma no momento certo junto da sua equipe e use seus itens defensivos e posicionamento para sobreviver."
       }
     ],
-    "patchNote": "Build atualizada para o Patch 7.3 (Wild Rift)."
+    "patchNote": "Build e runas revisadas para máxima sinergia no Patch 7.3 (Wild Rift)."
   },
   {
     "id": "braum",
@@ -2434,7 +2482,7 @@ export const FULL_ROSTER: ChampionGuide[] = [
     "title": "O Coração de Freljord",
     "lane": "suporte",
     "tier": "S+",
-    "roleClass": "Tanque · Iniciação",
+    "roleClass": "Tanque · Proteção",
     "damageType": "Mágico",
     "difficulty": "Fácil",
     "winRate": 54.2,
@@ -2446,45 +2494,49 @@ export const FULL_ROSTER: ChampionGuide[] = [
     "accentTo": "#60A5FA",
     "summary": "Braum (O Coração de Freljord) atua como tanque · iniciação no Wild Rift. Use a build recomendada abaixo para extrair o máximo do campeão no meta do Patch 7.3.",
     "strengths": [
-      "Boa presença como tanque · iniciação nas lutas de objetivo",
+      "Boa presença como tanque · proteção nas lutas de objetivo",
       "Build otimizada com foco em dano mágico e consistência",
       "Sinergia forte com escolhas S+ do Patch 7.3"
     ],
     "weaknesses": [
-      "Precisa adaptar botas e itens situacionais conforme o time adversário",
+      "Adapte itens situacionais e posicionamento conforme a composição inimiga",
       "Vulnerável quando fica fora de posição ou sem os feitiços prontos"
     ],
     "spells": [
       "flash",
-      "incendiar"
+      "exaustao"
     ],
-    "boots": "botas_lucidez",
+    "boots": "botas_aco",
     "enchantment": "enc_gargolitica",
     "coreItems": [
-      "convergencia_zeke",
       "promessa_protetor",
-      "couraca_defunto",
+      "convergencia_zeke",
+      "coracao_aco",
       "armadura_espinhos",
       "forca_natureza"
     ],
     "situationalItems": [
       {
-        "itemId": "pressagio_randuin",
-        "reason": "Reduz dano de atiradores críticos."
+        "itemId": "redencao",
+        "reason": "Cura extra para segurar lutas próximas."
       },
       {
-        "itemId": "coracao_aco",
-        "reason": "Se quiser escalar muita vida máxima."
+        "itemId": "pressagio_randuin",
+        "reason": "Reduz dano crítico no seu atirador."
+      },
+      {
+        "itemId": "coracao_congelado",
+        "reason": "Contra times com muito ataque básico."
       }
     ],
     "runes": {
-      "keystone": "soberano_gelo",
+      "keystone": "guardiao",
       "primary": [
-        "ataque_sequencia",
         "fonte_vida",
+        "coragem_colosso",
         "perseveranca"
       ],
-      "secondary": "hexflash"
+      "secondary": "osso_revestido"
     },
     "skills": [
       {
@@ -2595,10 +2647,10 @@ export const FULL_ROSTER: ChampionGuide[] = [
         "phase": "Fim de jogo",
         "timeRange": "12+ min",
         "title": "Executar sua função na luta",
-        "tip": "Use Fissura Glacial no momento certo junto da sua equipe e ative o encantamento da bota para sobreviver."
+        "tip": "Use Fissura Glacial no momento certo junto da sua equipe e use seus itens defensivos e posicionamento para sobreviver."
       }
     ],
-    "patchNote": "Destaque S+ no meta atual do Patch 7.3."
+    "patchNote": "Build e runas revisadas para máxima sinergia no Patch 7.3 (Wild Rift)."
   },
   {
     "id": "caitlyn",
@@ -2606,7 +2658,7 @@ export const FULL_ROSTER: ChampionGuide[] = [
     "title": "A Xerife de Piltover",
     "lane": "dragao",
     "tier": "S",
-    "roleClass": "Atirador de Crítico",
+    "roleClass": "Atirador · Longo Alcance",
     "damageType": "Físico",
     "difficulty": "Média",
     "winRate": 52.2,
@@ -2618,35 +2670,39 @@ export const FULL_ROSTER: ChampionGuide[] = [
     "accentTo": "#EC4899",
     "summary": "Caitlyn (A Xerife de Piltover) atua como atirador de crítico no Wild Rift. Use a build recomendada abaixo para extrair o máximo do campeão no meta do Patch 7.3.",
     "strengths": [
-      "Boa presença como atirador de crítico nas lutas de objetivo",
+      "Boa presença como atirador · longo alcance nas lutas de objetivo",
       "Build otimizada com foco em dano físico e consistência",
       "Sinergia forte com escolhas S+ do Patch 7.3"
     ],
     "weaknesses": [
-      "Precisa adaptar botas e itens situacionais conforme o time adversário",
+      "Adapte itens situacionais e posicionamento conforme a composição inimiga",
       "Vulnerável quando fica fora de posição ou sem os feitiços prontos"
     ],
     "spells": [
       "flash",
-      "barreira"
+      "curar"
     ],
     "boots": "grevas_vorazes",
     "enchantment": "enc_estase",
     "coreItems": [
-      "yun_tal",
+      "sedenta_sangue",
+      "lamina_tempestade",
       "gume_infinito",
       "canhao_fumegante",
-      "lembrete_mortal",
-      "anjo_guardiao"
+      "lembrete_mortal"
     ],
     "situationalItems": [
       {
-        "itemId": "mandibula_malmortius",
-        "reason": "Proteção contra magos fortes."
+        "itemId": "a_coletora",
+        "reason": "Para finalizar com o Ultimate e headshot."
       },
       {
-        "itemId": "bencao_mikael",
-        "reason": "Para limpar atordoamentos perigosos."
+        "itemId": "anjo_guardiao",
+        "reason": "Segurança contra assassinos."
+      },
+      {
+        "itemId": "arco_escudo_imortal",
+        "reason": "Escudo salva-vidas contra explosão."
       }
     ],
     "runes": {
@@ -2656,7 +2712,7 @@ export const FULL_ROSTER: ChampionGuide[] = [
         "lenda_espontaneidade",
         "golpe_misericordia"
       ],
-      "secondary": "triunfo"
+      "secondary": "osso_revestido"
     },
     "skills": [
       {
@@ -2767,10 +2823,10 @@ export const FULL_ROSTER: ChampionGuide[] = [
         "phase": "Fim de jogo",
         "timeRange": "12+ min",
         "title": "Executar sua função na luta",
-        "tip": "Use Ás na Manga no momento certo junto da sua equipe e ative o encantamento da bota para sobreviver."
+        "tip": "Use Ás na Manga no momento certo junto da sua equipe e use seus itens defensivos e posicionamento para sobreviver."
       }
     ],
-    "patchNote": "Build atualizada para o Patch 7.3 (Wild Rift)."
+    "patchNote": "Build e runas revisadas para máxima sinergia no Patch 7.3 (Wild Rift)."
   },
   {
     "id": "camille",
@@ -2779,7 +2835,7 @@ export const FULL_ROSTER: ChampionGuide[] = [
     "lane": "barao",
     "secondaryLane": "selva",
     "tier": "S",
-    "roleClass": "Lutador · Duelo",
+    "roleClass": "Lutador · Split-push",
     "damageType": "Físico",
     "difficulty": "Fácil",
     "winRate": 53,
@@ -2791,12 +2847,12 @@ export const FULL_ROSTER: ChampionGuide[] = [
     "accentTo": "#E6B34B",
     "summary": "Camille (A Sombra de Aço) atua como lutador · duelo no Wild Rift. Use a build recomendada abaixo para extrair o máximo do campeão no meta do Patch 7.3.",
     "strengths": [
-      "Boa presença como lutador · duelo nas lutas de objetivo",
+      "Boa presença como lutador · split-push nas lutas de objetivo",
       "Build otimizada com foco em dano físico e consistência",
       "Sinergia forte com escolhas S+ do Patch 7.3"
     ],
     "weaknesses": [
-      "Precisa adaptar botas e itens situacionais conforme o time adversário",
+      "Adapte itens situacionais e posicionamento conforme a composição inimiga",
       "Vulnerável quando fica fora de posição ou sem os feitiços prontos"
     ],
     "spells": [
@@ -2807,7 +2863,7 @@ export const FULL_ROSTER: ChampionGuide[] = [
     "enchantment": "enc_gargolitica",
     "coreItems": [
       "forca_trindade",
-      "cutelo_negro",
+      "ceu_dividido",
       "sinal_sterak",
       "danca_morte",
       "anjo_guardiao"
@@ -2815,25 +2871,25 @@ export const FULL_ROSTER: ChampionGuide[] = [
     "situationalItems": [
       {
         "itemId": "ruptor_divino",
-        "reason": "Melhor opção contra times com 2+ tanques."
+        "reason": "Troque a Trindade contra 2+ tanques de muita vida."
+      },
+      {
+        "itemId": "quebracascos",
+        "reason": "Excelente para pressionar torres na rota lateral."
       },
       {
         "itemId": "forca_natureza",
-        "reason": "Defesa essencial contra dano mágico alto."
-      },
-      {
-        "itemId": "armadura_espinhos",
-        "reason": "Contra atiradores rápidos e cura forte."
+        "reason": "Resistência mágica e velocidade contra magos."
       }
     ],
     "runes": {
       "keystone": "conquistador",
       "primary": [
-        "demolir",
-        "ventos_revigorantes",
-        "perseveranca"
+        "triunfo",
+        "lenda_espontaneidade",
+        "ate_morte"
       ],
-      "secondary": "triunfo"
+      "secondary": "osso_revestido"
     },
     "skills": [
       {
@@ -2944,10 +3000,10 @@ export const FULL_ROSTER: ChampionGuide[] = [
         "phase": "Fim de jogo",
         "timeRange": "12+ min",
         "title": "Executar sua função na luta",
-        "tip": "Use Ultimato Hextec no momento certo junto da sua equipe e ative o encantamento da bota para sobreviver."
+        "tip": "Use Ultimato Hextec no momento certo junto da sua equipe e use seus itens defensivos e posicionamento para sobreviver."
       }
     ],
-    "patchNote": "Build atualizada para o Patch 7.3 (Wild Rift)."
+    "patchNote": "Build e runas revisadas para máxima sinergia no Patch 7.3 (Wild Rift)."
   },
   {
     "id": "cho_gath",
@@ -2956,7 +3012,7 @@ export const FULL_ROSTER: ChampionGuide[] = [
     "lane": "barao",
     "secondaryLane": "selva",
     "tier": "S",
-    "roleClass": "Tanque · Linha de frente",
+    "roleClass": "Tanque · Escalonamento",
     "damageType": "Mágico",
     "difficulty": "Média",
     "winRate": 51.7,
@@ -2968,12 +3024,12 @@ export const FULL_ROSTER: ChampionGuide[] = [
     "accentTo": "#34D399",
     "summary": "Cho'Gath (O Terror do Vazio) atua como tanque · linha de frente no Wild Rift. Use a build recomendada abaixo para extrair o máximo do campeão no meta do Patch 7.3.",
     "strengths": [
-      "Boa presença como tanque · linha de frente nas lutas de objetivo",
+      "Boa presença como tanque · escalonamento nas lutas de objetivo",
       "Build otimizada com foco em dano mágico e consistência",
       "Sinergia forte com escolhas S+ do Patch 7.3"
     ],
     "weaknesses": [
-      "Precisa adaptar botas e itens situacionais conforme o time adversário",
+      "Adapte itens situacionais e posicionamento conforme a composição inimiga",
       "Vulnerável quando fica fora de posição ou sem os feitiços prontos"
     ],
     "spells": [
@@ -2983,30 +3039,34 @@ export const FULL_ROSTER: ChampionGuide[] = [
     "boots": "botas_aco",
     "enchantment": "enc_gargolitica",
     "coreItems": [
-      "egide_fogo",
       "coracao_aco",
+      "egide_fogo",
+      "armadura_warmog",
       "armadura_espinhos",
-      "forca_natureza",
-      "couraca_defunto"
+      "forca_natureza"
     ],
     "situationalItems": [
       {
-        "itemId": "pressagio_randuin",
-        "reason": "Contra times com muito dano crítico."
+        "itemId": "jak_sho",
+        "reason": "Resistências gigantes somadas às pilhas do R."
       },
       {
-        "itemId": "semelhança_espiritual",
-        "reason": "Melhora curas e escudos recebidos."
+        "itemId": "mascara_abissal",
+        "reason": "Aumenta dano mágico seu e dos aliados."
+      },
+      {
+        "itemId": "pressagio_randuin",
+        "reason": "Segura atiradores críticos."
       }
     ],
     "runes": {
-      "keystone": "soberano_gelo",
+      "keystone": "aperto_mortos",
       "primary": [
+        "demolir",
         "ventos_revigorantes",
-        "perseveranca",
         "crescimento_excessivo"
       ],
-      "secondary": "demolir"
+      "secondary": "transcendencia"
     },
     "skills": [
       {
@@ -3117,10 +3177,10 @@ export const FULL_ROSTER: ChampionGuide[] = [
         "phase": "Fim de jogo",
         "timeRange": "12+ min",
         "title": "Executar sua função na luta",
-        "tip": "Use Banquete no momento certo junto da sua equipe e ative o encantamento da bota para sobreviver."
+        "tip": "Use Banquete no momento certo junto da sua equipe e use seus itens defensivos e posicionamento para sobreviver."
       }
     ],
-    "patchNote": "Build atualizada para o Patch 7.3 (Wild Rift)."
+    "patchNote": "Build e runas revisadas para máxima sinergia no Patch 7.3 (Wild Rift)."
   },
   {
     "id": "corki",
@@ -3129,8 +3189,8 @@ export const FULL_ROSTER: ChampionGuide[] = [
     "lane": "dragao",
     "secondaryLane": "meio",
     "tier": "B",
-    "roleClass": "Atirador de Habilidade",
-    "damageType": "Físico",
+    "roleClass": "Atirador · Híbrido",
+    "damageType": "Misto",
     "difficulty": "Média",
     "winRate": 49.1,
     "pickRate": 3.2,
@@ -3141,12 +3201,12 @@ export const FULL_ROSTER: ChampionGuide[] = [
     "accentTo": "#E6B34B",
     "summary": "Corki (O Bombardeiro Ousado) atua como atirador de habilidade no Wild Rift. Use a build recomendada abaixo para extrair o máximo do campeão no meta do Patch 7.3.",
     "strengths": [
-      "Boa presença como atirador de habilidade nas lutas de objetivo",
-      "Build otimizada com foco em dano físico e consistência",
+      "Boa presença como atirador · híbrido nas lutas de objetivo",
+      "Build otimizada com foco em dano misto e consistência",
       "Sinergia forte com escolhas S+ do Patch 7.3"
     ],
     "weaknesses": [
-      "Precisa adaptar botas e itens situacionais conforme o time adversário",
+      "Adapte itens situacionais e posicionamento conforme a composição inimiga",
       "Vulnerável quando fica fora de posição ou sem os feitiços prontos"
     ],
     "spells": [
@@ -3156,30 +3216,34 @@ export const FULL_ROSTER: ChampionGuide[] = [
     "boots": "botas_lucidez",
     "enchantment": "enc_estase",
     "coreItems": [
-      "colhedor_essencia",
-      "muramana",
       "forca_trindade",
-      "serracao_serylda",
-      "anjo_guardiao"
+      "muramana",
+      "gume_infinito",
+      "lembrete_mortal",
+      "sedenta_sangue"
     ],
     "situationalItems": [
       {
-        "itemId": "lembrete_mortal",
-        "reason": "Contra curas e tanques com armadura."
+        "itemId": "canhao_fumegante",
+        "reason": "Alcance seguro para pokear com Trindade."
       },
       {
         "itemId": "mandibula_malmortius",
-        "reason": "Contra dano mágico explosivo."
+        "reason": "Proteção contra burst mágico."
+      },
+      {
+        "itemId": "anjo_guardiao",
+        "reason": "Último item seguro."
       }
     ],
     "runes": {
       "keystone": "primeiro_ataque",
       "primary": [
-        "brutal",
-        "lenda_espontaneidade",
-        "golpe_misericordia"
+        "faixa_mana",
+        "transcendencia",
+        "tempestade_crescente"
       ],
-      "secondary": "faixa_mana"
+      "secondary": "golpe_misericordia"
     },
     "skills": [
       {
@@ -3290,10 +3354,10 @@ export const FULL_ROSTER: ChampionGuide[] = [
         "phase": "Fim de jogo",
         "timeRange": "12+ min",
         "title": "Executar sua função na luta",
-        "tip": "Use Barragem de Mísseis no momento certo junto da sua equipe e ative o encantamento da bota para sobreviver."
+        "tip": "Use Barragem de Mísseis no momento certo junto da sua equipe e use seus itens defensivos e posicionamento para sobreviver."
       }
     ],
-    "patchNote": "Build atualizada para o Patch 7.3 (Wild Rift)."
+    "patchNote": "Build e runas revisadas para máxima sinergia no Patch 7.3 (Wild Rift)."
   },
   {
     "id": "darius",
@@ -3301,7 +3365,7 @@ export const FULL_ROSTER: ChampionGuide[] = [
     "title": "A Mão de Noxus",
     "lane": "barao",
     "tier": "S",
-    "roleClass": "Lutador · Duelo",
+    "roleClass": "Colosso · Domínio de Rota",
     "damageType": "Físico",
     "difficulty": "Fácil",
     "winRate": 51.7,
@@ -3313,49 +3377,49 @@ export const FULL_ROSTER: ChampionGuide[] = [
     "accentTo": "#E6B34B",
     "summary": "Darius (A Mão de Noxus) atua como lutador · duelo no Wild Rift. Use a build recomendada abaixo para extrair o máximo do campeão no meta do Patch 7.3.",
     "strengths": [
-      "Boa presença como lutador · duelo nas lutas de objetivo",
+      "Boa presença como colosso · domínio de rota nas lutas de objetivo",
       "Build otimizada com foco em dano físico e consistência",
       "Sinergia forte com escolhas S+ do Patch 7.3"
     ],
     "weaknesses": [
-      "Precisa adaptar botas e itens situacionais conforme o time adversário",
+      "Adapte itens situacionais e posicionamento conforme a composição inimiga",
       "Vulnerável quando fica fora de posição ou sem os feitiços prontos"
     ],
     "spells": [
       "flash",
-      "incendiar"
+      "fantasma"
     ],
     "boots": "botas_aco",
     "enchantment": "enc_gargolitica",
     "coreItems": [
       "forca_trindade",
-      "cutelo_negro",
       "sinal_sterak",
-      "danca_morte",
-      "anjo_guardiao"
+      "couraca_defunto",
+      "forca_natureza",
+      "jak_sho"
     ],
     "situationalItems": [
       {
-        "itemId": "ruptor_divino",
-        "reason": "Melhor opção contra times com 2+ tanques."
+        "itemId": "cutelo_negro",
+        "reason": "Quebra armadura rápido se o inimigo tiver tanques."
       },
       {
-        "itemId": "forca_natureza",
-        "reason": "Defesa essencial contra dano mágico alto."
+        "itemId": "ceu_dividido",
+        "reason": "Cura e crítico garantido no início das trocas."
       },
       {
-        "itemId": "armadura_espinhos",
-        "reason": "Contra atiradores rápidos e cura forte."
+        "itemId": "anjo_guardiao",
+        "reason": "Segura pressão nas lutas finais."
       }
     ],
     "runes": {
       "keystone": "conquistador",
       "primary": [
-        "demolir",
-        "ventos_revigorantes",
-        "perseveranca"
+        "triunfo",
+        "lenda_espontaneidade",
+        "ate_morte"
       ],
-      "secondary": "triunfo"
+      "secondary": "manto_nimbus"
     },
     "skills": [
       {
@@ -3466,10 +3530,10 @@ export const FULL_ROSTER: ChampionGuide[] = [
         "phase": "Fim de jogo",
         "timeRange": "12+ min",
         "title": "Executar sua função na luta",
-        "tip": "Use Guilhotina de Noxus no momento certo junto da sua equipe e ative o encantamento da bota para sobreviver."
+        "tip": "Use Guilhotina de Noxus no momento certo junto da sua equipe e use seus itens defensivos e posicionamento para sobreviver."
       }
     ],
-    "patchNote": "Build atualizada para o Patch 7.3 (Wild Rift)."
+    "patchNote": "Build e runas revisadas para máxima sinergia no Patch 7.3 (Wild Rift)."
   },
   {
     "id": "diana",
@@ -3478,7 +3542,7 @@ export const FULL_ROSTER: ChampionGuide[] = [
     "lane": "meio",
     "secondaryLane": "selva",
     "tier": "A",
-    "roleClass": "Lutador Mágico",
+    "roleClass": "Lutador · Assassino AP",
     "damageType": "Mágico",
     "difficulty": "Fácil",
     "winRate": 49.8,
@@ -3490,35 +3554,39 @@ export const FULL_ROSTER: ChampionGuide[] = [
     "accentTo": "#14B8A6",
     "summary": "Diana (O Escárnio da Lua) atua como lutador mágico no Wild Rift. Use a build recomendada abaixo para extrair o máximo do campeão no meta do Patch 7.3.",
     "strengths": [
-      "Boa presença como lutador mágico nas lutas de objetivo",
+      "Boa presença como lutador · assassino ap nas lutas de objetivo",
       "Build otimizada com foco em dano mágico e consistência",
       "Sinergia forte com escolhas S+ do Patch 7.3"
     ],
     "weaknesses": [
-      "Precisa adaptar botas e itens situacionais conforme o time adversário",
+      "Adapte itens situacionais e posicionamento conforme a composição inimiga",
       "Vulnerável quando fica fora de posição ou sem os feitiços prontos"
     ],
     "spells": [
       "flash",
-      "incendiar"
+      "golpear"
     ],
     "boots": "botas_mana",
     "enchantment": "enc_estase",
     "coreItems": [
-      "criafendas",
       "dente_nashor",
       "orbe_infinito",
       "rabadon",
-      "cetro_rylai"
+      "cajado_vazio",
+      "ampulheta_zhonya"
     ],
     "situationalItems": [
       {
-        "itemId": "morellonomicon",
-        "reason": "Se o inimigo curar muito."
+        "itemId": "criafendas",
+        "reason": "Troque por mais sustain em lutas prolongadas."
       },
       {
         "itemId": "veu_banshee",
-        "reason": "Mais segurança contra explosões."
+        "reason": "Evita ser parada ao entrar com o Ultimate."
+      },
+      {
+        "itemId": "morellonomicon",
+        "reason": "Corta-cura contra composições de cura."
       }
     ],
     "runes": {
@@ -3639,10 +3707,10 @@ export const FULL_ROSTER: ChampionGuide[] = [
         "phase": "Fim de jogo",
         "timeRange": "12+ min",
         "title": "Executar sua função na luta",
-        "tip": "Use Colapso Minguante no momento certo junto da sua equipe e ative o encantamento da bota para sobreviver."
+        "tip": "Use Colapso Minguante no momento certo junto da sua equipe e use seus itens defensivos e posicionamento para sobreviver."
       }
     ],
-    "patchNote": "Build atualizada para o Patch 7.3 (Wild Rift)."
+    "patchNote": "Build e runas revisadas para máxima sinergia no Patch 7.3 (Wild Rift)."
   },
   {
     "id": "dr_mundo",
@@ -3651,8 +3719,8 @@ export const FULL_ROSTER: ChampionGuide[] = [
     "lane": "barao",
     "secondaryLane": "selva",
     "tier": "A",
-    "roleClass": "Tanque · Linha de frente",
-    "damageType": "Mágico",
+    "roleClass": "Tanque · Regeneração",
+    "damageType": "Misto",
     "difficulty": "Média",
     "winRate": 51,
     "pickRate": 7,
@@ -3663,45 +3731,49 @@ export const FULL_ROSTER: ChampionGuide[] = [
     "accentTo": "#34D399",
     "summary": "Dr. Mundo (O Louco de Zaun) atua como tanque · linha de frente no Wild Rift. Use a build recomendada abaixo para extrair o máximo do campeão no meta do Patch 7.3.",
     "strengths": [
-      "Boa presença como tanque · linha de frente nas lutas de objetivo",
-      "Build otimizada com foco em dano mágico e consistência",
+      "Boa presença como tanque · regeneração nas lutas de objetivo",
+      "Build otimizada com foco em dano misto e consistência",
       "Sinergia forte com escolhas S+ do Patch 7.3"
     ],
     "weaknesses": [
-      "Precisa adaptar botas e itens situacionais conforme o time adversário",
+      "Adapte itens situacionais e posicionamento conforme a composição inimiga",
       "Vulnerável quando fica fora de posição ou sem os feitiços prontos"
     ],
     "spells": [
       "flash",
-      "incendiar"
+      "fantasma"
     ],
     "boots": "botas_aco",
     "enchantment": "enc_gargolitica",
     "coreItems": [
-      "egide_fogo",
       "coracao_aco",
-      "armadura_espinhos",
-      "forca_natureza",
-      "couraca_defunto"
+      "egide_fogo",
+      "armadura_warmog",
+      "semelhança_espiritual",
+      "armadura_espinhos"
     ],
     "situationalItems": [
       {
-        "itemId": "pressagio_randuin",
-        "reason": "Contra times com muito dano crítico."
+        "itemId": "jak_sho",
+        "reason": "Fica quase impossível de derrubar no fim do jogo."
       },
       {
-        "itemId": "semelhança_espiritual",
-        "reason": "Melhora curas e escudos recebidos."
+        "itemId": "forca_natureza",
+        "reason": "Velocidade e RM contra magos de poke."
+      },
+      {
+        "itemId": "pressagio_randuin",
+        "reason": "Reduz dano de atiradores críticos."
       }
     ],
     "runes": {
-      "keystone": "soberano_gelo",
+      "keystone": "aperto_mortos",
       "primary": [
+        "demolir",
         "ventos_revigorantes",
-        "perseveranca",
         "crescimento_excessivo"
       ],
-      "secondary": "demolir"
+      "secondary": "revitalizar"
     },
     "skills": [
       {
@@ -3812,10 +3884,10 @@ export const FULL_ROSTER: ChampionGuide[] = [
         "phase": "Fim de jogo",
         "timeRange": "12+ min",
         "title": "Executar sua função na luta",
-        "tip": "Use Dosagem Máxima no momento certo junto da sua equipe e ative o encantamento da bota para sobreviver."
+        "tip": "Use Dosagem Máxima no momento certo junto da sua equipe e use seus itens defensivos e posicionamento para sobreviver."
       }
     ],
-    "patchNote": "Build atualizada para o Patch 7.3 (Wild Rift)."
+    "patchNote": "Build e runas revisadas para máxima sinergia no Patch 7.3 (Wild Rift)."
   },
   {
     "id": "draven",
@@ -3823,7 +3895,7 @@ export const FULL_ROSTER: ChampionGuide[] = [
     "title": "O Carrasco de Noxus",
     "lane": "dragao",
     "tier": "A",
-    "roleClass": "Atirador de Crítico",
+    "roleClass": "Atirador · Snowball",
     "damageType": "Físico",
     "difficulty": "Difícil",
     "winRate": 50.2,
@@ -3835,45 +3907,49 @@ export const FULL_ROSTER: ChampionGuide[] = [
     "accentTo": "#EC4899",
     "summary": "Draven (O Carrasco de Noxus) atua como atirador de crítico no Wild Rift. Use a build recomendada abaixo para extrair o máximo do campeão no meta do Patch 7.3.",
     "strengths": [
-      "Boa presença como atirador de crítico nas lutas de objetivo",
+      "Boa presença como atirador · snowball nas lutas de objetivo",
       "Build otimizada com foco em dano físico e consistência",
       "Sinergia forte com escolhas S+ do Patch 7.3"
     ],
     "weaknesses": [
-      "Precisa adaptar botas e itens situacionais conforme o time adversário",
+      "Adapte itens situacionais e posicionamento conforme a composição inimiga",
       "Vulnerável quando fica fora de posição ou sem os feitiços prontos"
     ],
     "spells": [
       "flash",
-      "barreira"
+      "curar"
     ],
     "boots": "grevas_vorazes",
     "enchantment": "enc_estase",
     "coreItems": [
-      "yun_tal",
+      "sedenta_sangue",
+      "a_coletora",
       "gume_infinito",
-      "canhao_fumegante",
       "lembrete_mortal",
       "anjo_guardiao"
     ],
     "situationalItems": [
       {
-        "itemId": "mandibula_malmortius",
-        "reason": "Proteção contra magos fortes."
+        "itemId": "arco_escudo_imortal",
+        "reason": "Segura mergulho de assassinos."
       },
       {
-        "itemId": "bencao_mikael",
-        "reason": "Para limpar atordoamentos perigosos."
+        "itemId": "canhao_fumegante",
+        "reason": "Alcance extra para machado fortalecido."
+      },
+      {
+        "itemId": "lembranca_dominik",
+        "reason": "Contra tanques pesados sem muita cura."
       }
     ],
     "runes": {
-      "keystone": "ritmo_fatal",
+      "keystone": "fortalecimento",
       "primary": [
         "brutal",
-        "lenda_espontaneidade",
+        "lenda_linhagem",
         "golpe_misericordia"
       ],
-      "secondary": "triunfo"
+      "secondary": "osso_revestido"
     },
     "skills": [
       {
@@ -3984,10 +4060,10 @@ export const FULL_ROSTER: ChampionGuide[] = [
         "phase": "Fim de jogo",
         "timeRange": "12+ min",
         "title": "Executar sua função na luta",
-        "tip": "Use Reta da Morte no momento certo junto da sua equipe e ative o encantamento da bota para sobreviver."
+        "tip": "Use Reta da Morte no momento certo junto da sua equipe e use seus itens defensivos e posicionamento para sobreviver."
       }
     ],
-    "patchNote": "Build atualizada para o Patch 7.3 (Wild Rift)."
+    "patchNote": "Build e runas revisadas para máxima sinergia no Patch 7.3 (Wild Rift)."
   },
   {
     "id": "ekko",
@@ -3996,7 +4072,7 @@ export const FULL_ROSTER: ChampionGuide[] = [
     "lane": "meio",
     "secondaryLane": "selva",
     "tier": "A",
-    "roleClass": "Lutador Mágico",
+    "roleClass": "Assassino Mágico",
     "damageType": "Mágico",
     "difficulty": "Difícil",
     "winRate": 50.6,
@@ -4008,45 +4084,49 @@ export const FULL_ROSTER: ChampionGuide[] = [
     "accentTo": "#14B8A6",
     "summary": "Ekko (O Rapaz que Estilhaçou o Tempo) atua como lutador mágico no Wild Rift. Use a build recomendada abaixo para extrair o máximo do campeão no meta do Patch 7.3.",
     "strengths": [
-      "Boa presença como lutador mágico nas lutas de objetivo",
+      "Boa presença como assassino mágico nas lutas de objetivo",
       "Build otimizada com foco em dano mágico e consistência",
       "Sinergia forte com escolhas S+ do Patch 7.3"
     ],
     "weaknesses": [
-      "Precisa adaptar botas e itens situacionais conforme o time adversário",
+      "Adapte itens situacionais e posicionamento conforme a composição inimiga",
       "Vulnerável quando fica fora de posição ou sem os feitiços prontos"
     ],
     "spells": [
       "flash",
-      "incendiar"
+      "golpear"
     ],
     "boots": "botas_mana",
     "enchantment": "enc_estase",
     "coreItems": [
-      "criafendas",
+      "perdicao_lich",
       "dente_nashor",
       "orbe_infinito",
       "rabadon",
-      "cetro_rylai"
+      "cajado_vazio"
     ],
     "situationalItems": [
       {
-        "itemId": "morellonomicon",
-        "reason": "Se o inimigo curar muito."
+        "itemId": "cinturao_hextec",
+        "reason": "Gap-closer extra para estourar a passiva."
       },
       {
-        "itemId": "veu_banshee",
-        "reason": "Mais segurança contra explosões."
+        "itemId": "ampulheta_zhonya",
+        "reason": "Combina perfeitamente com o R para outplay."
+      },
+      {
+        "itemId": "morellonomicon",
+        "reason": "Corta-cura contra curandeiros."
       }
     ],
     "runes": {
-      "keystone": "conquistador",
+      "keystone": "eletrocutar",
       "primary": [
         "impacto_repentino",
-        "brutal",
+        "globos_oculares",
         "golpe_misericordia"
       ],
-      "secondary": "triunfo"
+      "secondary": "transcendencia"
     },
     "skills": [
       {
@@ -4157,10 +4237,10 @@ export const FULL_ROSTER: ChampionGuide[] = [
         "phase": "Fim de jogo",
         "timeRange": "12+ min",
         "title": "Executar sua função na luta",
-        "tip": "Use Cronoquebra no momento certo junto da sua equipe e ative o encantamento da bota para sobreviver."
+        "tip": "Use Cronoquebra no momento certo junto da sua equipe e use seus itens defensivos e posicionamento para sobreviver."
       }
     ],
-    "patchNote": "Build atualizada para o Patch 7.3 (Wild Rift)."
+    "patchNote": "Build e runas revisadas para máxima sinergia no Patch 7.3 (Wild Rift)."
   },
   {
     "id": "evelynn",
@@ -4168,7 +4248,7 @@ export const FULL_ROSTER: ChampionGuide[] = [
     "title": "O Abraço da Agonia",
     "lane": "selva",
     "tier": "S",
-    "roleClass": "Lutador Mágico",
+    "roleClass": "Assassino Mágico · Selva",
     "damageType": "Mágico",
     "difficulty": "Difícil",
     "winRate": 52.4,
@@ -4180,12 +4260,12 @@ export const FULL_ROSTER: ChampionGuide[] = [
     "accentTo": "#14B8A6",
     "summary": "Evelynn (O Abraço da Agonia) atua como lutador mágico no Wild Rift. Use a build recomendada abaixo para extrair o máximo do campeão no meta do Patch 7.3.",
     "strengths": [
-      "Boa presença como lutador mágico nas lutas de objetivo",
+      "Boa presença como assassino mágico · selva nas lutas de objetivo",
       "Build otimizada com foco em dano mágico e consistência",
       "Sinergia forte com escolhas S+ do Patch 7.3"
     ],
     "weaknesses": [
-      "Precisa adaptar botas e itens situacionais conforme o time adversário",
+      "Adapte itens situacionais e posicionamento conforme a composição inimiga",
       "Vulnerável quando fica fora de posição ou sem os feitiços prontos"
     ],
     "spells": [
@@ -4195,30 +4275,34 @@ export const FULL_ROSTER: ChampionGuide[] = [
     "boots": "botas_mana",
     "enchantment": "enc_estase",
     "coreItems": [
-      "criafendas",
-      "dente_nashor",
+      "perdicao_lich",
       "orbe_infinito",
       "rabadon",
-      "cetro_rylai"
+      "cajado_vazio",
+      "tormenta_tempestade"
     ],
     "situationalItems": [
       {
-        "itemId": "morellonomicon",
-        "reason": "Se o inimigo curar muito."
+        "itemId": "ampulheta_zhonya",
+        "reason": "Sobrevive enquanto espera o retorno do W."
       },
       {
         "itemId": "veu_banshee",
-        "reason": "Mais segurança contra explosões."
+        "reason": "Bloqueia o primeiro CC ao sair da invisibilidade."
+      },
+      {
+        "itemId": "morellonomicon",
+        "reason": "Corta-cura situacional."
       }
     ],
     "runes": {
-      "keystone": "conquistador",
+      "keystone": "eletrocutar",
       "primary": [
         "impacto_repentino",
-        "brutal",
+        "globos_oculares",
         "golpe_misericordia"
       ],
-      "secondary": "triunfo"
+      "secondary": "cacador_incansavel"
     },
     "skills": [
       {
@@ -4329,10 +4413,10 @@ export const FULL_ROSTER: ChampionGuide[] = [
         "phase": "Fim de jogo",
         "timeRange": "12+ min",
         "title": "Executar sua função na luta",
-        "tip": "Use Última Carícia no momento certo junto da sua equipe e ative o encantamento da bota para sobreviver."
+        "tip": "Use Última Carícia no momento certo junto da sua equipe e use seus itens defensivos e posicionamento para sobreviver."
       }
     ],
-    "patchNote": "Build atualizada para o Patch 7.3 (Wild Rift)."
+    "patchNote": "Build e runas revisadas para máxima sinergia no Patch 7.3 (Wild Rift)."
   },
   {
     "id": "ezreal",
@@ -4340,7 +4424,7 @@ export const FULL_ROSTER: ChampionGuide[] = [
     "title": "O Explorador Pródigo",
     "lane": "dragao",
     "tier": "S+",
-    "roleClass": "Atirador de Habilidade",
+    "roleClass": "Atirador · Poke",
     "damageType": "Físico",
     "difficulty": "Média",
     "winRate": 53.1,
@@ -4352,45 +4436,49 @@ export const FULL_ROSTER: ChampionGuide[] = [
     "accentTo": "#E6B34B",
     "summary": "Ezreal (O Explorador Pródigo) atua como atirador de habilidade no Wild Rift. Use a build recomendada abaixo para extrair o máximo do campeão no meta do Patch 7.3.",
     "strengths": [
-      "Boa presença como atirador de habilidade nas lutas de objetivo",
+      "Boa presença como atirador · poke nas lutas de objetivo",
       "Build otimizada com foco em dano físico e consistência",
       "Sinergia forte com escolhas S+ do Patch 7.3"
     ],
     "weaknesses": [
-      "Precisa adaptar botas e itens situacionais conforme o time adversário",
+      "Adapte itens situacionais e posicionamento conforme a composição inimiga",
       "Vulnerável quando fica fora de posição ou sem os feitiços prontos"
     ],
     "spells": [
       "flash",
-      "barreira"
+      "curar"
     ],
     "boots": "botas_lucidez",
     "enchantment": "enc_estase",
     "coreItems": [
-      "colhedor_essencia",
-      "muramana",
       "forca_trindade",
+      "muramana",
       "serracao_serylda",
+      "espada_rei_destruido",
       "anjo_guardiao"
     ],
     "situationalItems": [
       {
-        "itemId": "lembrete_mortal",
-        "reason": "Contra curas e tanques com armadura."
+        "itemId": "manopla_glacinata",
+        "reason": "Excelente contra times só de dano físico."
       },
       {
         "itemId": "mandibula_malmortius",
-        "reason": "Contra dano mágico explosivo."
+        "reason": "Protege contra magos de explosão."
+      },
+      {
+        "itemId": "lembrete_mortal",
+        "reason": "Corta-cura necessário contra healers."
       }
     ],
     "runes": {
       "keystone": "primeiro_ataque",
       "primary": [
-        "brutal",
-        "lenda_espontaneidade",
+        "faixa_mana",
+        "transcendencia",
         "golpe_misericordia"
       ],
-      "secondary": "faixa_mana"
+      "secondary": "lenda_linhagem"
     },
     "skills": [
       {
@@ -4501,10 +4589,10 @@ export const FULL_ROSTER: ChampionGuide[] = [
         "phase": "Fim de jogo",
         "timeRange": "12+ min",
         "title": "Executar sua função na luta",
-        "tip": "Use Barragem Incendiária no momento certo junto da sua equipe e ative o encantamento da bota para sobreviver."
+        "tip": "Use Barragem Incendiária no momento certo junto da sua equipe e use seus itens defensivos e posicionamento para sobreviver."
       }
     ],
-    "patchNote": "Destaque S+ no meta atual do Patch 7.3."
+    "patchNote": "Build e runas revisadas para máxima sinergia no Patch 7.3 (Wild Rift)."
   },
   {
     "id": "fiddlesticks",
@@ -4512,7 +4600,7 @@ export const FULL_ROSTER: ChampionGuide[] = [
     "title": "O Terror Ancestral",
     "lane": "selva",
     "tier": "A",
-    "roleClass": "Lutador Mágico",
+    "roleClass": "Mago · Emboscada",
     "damageType": "Mágico",
     "difficulty": "Difícil",
     "winRate": 50.4,
@@ -4524,12 +4612,12 @@ export const FULL_ROSTER: ChampionGuide[] = [
     "accentTo": "#14B8A6",
     "summary": "Fiddlesticks (O Terror Ancestral) atua como lutador mágico no Wild Rift. Use a build recomendada abaixo para extrair o máximo do campeão no meta do Patch 7.3.",
     "strengths": [
-      "Boa presença como lutador mágico nas lutas de objetivo",
+      "Boa presença como mago · emboscada nas lutas de objetivo",
       "Build otimizada com foco em dano mágico e consistência",
       "Sinergia forte com escolhas S+ do Patch 7.3"
     ],
     "weaknesses": [
-      "Precisa adaptar botas e itens situacionais conforme o time adversário",
+      "Adapte itens situacionais e posicionamento conforme a composição inimiga",
       "Vulnerável quando fica fora de posição ou sem os feitiços prontos"
     ],
     "spells": [
@@ -4539,30 +4627,34 @@ export const FULL_ROSTER: ChampionGuide[] = [
     "boots": "botas_mana",
     "enchantment": "enc_estase",
     "coreItems": [
-      "criafendas",
-      "dente_nashor",
-      "orbe_infinito",
+      "maleficencia",
+      "tocha_chama_negra",
       "rabadon",
-      "cetro_rylai"
+      "ampulheta_zhonya",
+      "cajado_vazio"
     ],
     "situationalItems": [
       {
-        "itemId": "morellonomicon",
-        "reason": "Se o inimigo curar muito."
+        "itemId": "orbe_infinito",
+        "reason": "Finaliza alvos com pouca vida durante o R."
       },
       {
-        "itemId": "veu_banshee",
-        "reason": "Mais segurança contra explosões."
+        "itemId": "morellonomicon",
+        "reason": "Aplica corta-cura em área facilmente."
+      },
+      {
+        "itemId": "liandry",
+        "reason": "Derrete tanques com o Ultimate."
       }
     ],
     "runes": {
-      "keystone": "conquistador",
+      "keystone": "eletrocutar",
       "primary": [
-        "impacto_repentino",
-        "brutal",
-        "golpe_misericordia"
+        "golpe_baixo",
+        "globos_oculares",
+        "arcanista_axioma"
       ],
-      "secondary": "triunfo"
+      "secondary": "transcendencia"
     },
     "skills": [
       {
@@ -4673,10 +4765,10 @@ export const FULL_ROSTER: ChampionGuide[] = [
         "phase": "Fim de jogo",
         "timeRange": "12+ min",
         "title": "Executar sua função na luta",
-        "tip": "Use Tempestade de Corvos no momento certo junto da sua equipe e ative o encantamento da bota para sobreviver."
+        "tip": "Use Tempestade de Corvos no momento certo junto da sua equipe e use seus itens defensivos e posicionamento para sobreviver."
       }
     ],
-    "patchNote": "Build atualizada para o Patch 7.3 (Wild Rift)."
+    "patchNote": "Build e runas revisadas para máxima sinergia no Patch 7.3 (Wild Rift)."
   },
   {
     "id": "fiora",
@@ -4684,7 +4776,7 @@ export const FULL_ROSTER: ChampionGuide[] = [
     "title": "A Grande Duelista",
     "lane": "barao",
     "tier": "S",
-    "roleClass": "Lutador · Duelo",
+    "roleClass": "Duelista · Split-push",
     "damageType": "Físico",
     "difficulty": "Fácil",
     "winRate": 52.1,
@@ -4696,49 +4788,49 @@ export const FULL_ROSTER: ChampionGuide[] = [
     "accentTo": "#E6B34B",
     "summary": "Fiora (A Grande Duelista) atua como lutador · duelo no Wild Rift. Use a build recomendada abaixo para extrair o máximo do campeão no meta do Patch 7.3.",
     "strengths": [
-      "Boa presença como lutador · duelo nas lutas de objetivo",
+      "Boa presença como duelista · split-push nas lutas de objetivo",
       "Build otimizada com foco em dano físico e consistência",
       "Sinergia forte com escolhas S+ do Patch 7.3"
     ],
     "weaknesses": [
-      "Precisa adaptar botas e itens situacionais conforme o time adversário",
+      "Adapte itens situacionais e posicionamento conforme a composição inimiga",
       "Vulnerável quando fica fora de posição ou sem os feitiços prontos"
     ],
     "spells": [
       "flash",
       "incendiar"
     ],
-    "boots": "botas_aco",
+    "boots": "grevas_vorazes",
     "enchantment": "enc_gargolitica",
     "coreItems": [
       "forca_trindade",
-      "cutelo_negro",
-      "sinal_sterak",
+      "ceu_dividido",
+      "hidra_raivosa",
       "danca_morte",
-      "anjo_guardiao"
+      "sinal_sterak"
     ],
     "situationalItems": [
       {
+        "itemId": "quebracascos",
+        "reason": "Derruba torres muito rápido no 1v1 lateral."
+      },
+      {
         "itemId": "ruptor_divino",
-        "reason": "Melhor opção contra times com 2+ tanques."
+        "reason": "Cura e dano % de vida contra tanques pesados."
       },
       {
-        "itemId": "forca_natureza",
-        "reason": "Defesa essencial contra dano mágico alto."
-      },
-      {
-        "itemId": "armadura_espinhos",
-        "reason": "Contra atiradores rápidos e cura forte."
+        "itemId": "anjo_guardiao",
+        "reason": "Seguro para fechar lutas decisivas."
       }
     ],
     "runes": {
       "keystone": "conquistador",
       "primary": [
-        "demolir",
-        "ventos_revigorantes",
-        "perseveranca"
+        "triunfo",
+        "lenda_espontaneidade",
+        "ate_morte"
       ],
-      "secondary": "triunfo"
+      "secondary": "demolir"
     },
     "skills": [
       {
@@ -4849,10 +4941,10 @@ export const FULL_ROSTER: ChampionGuide[] = [
         "phase": "Fim de jogo",
         "timeRange": "12+ min",
         "title": "Executar sua função na luta",
-        "tip": "Use Desafio Grandioso no momento certo junto da sua equipe e ative o encantamento da bota para sobreviver."
+        "tip": "Use Desafio Grandioso no momento certo junto da sua equipe e use seus itens defensivos e posicionamento para sobreviver."
       }
     ],
-    "patchNote": "Build atualizada para o Patch 7.3 (Wild Rift)."
+    "patchNote": "Build e runas revisadas para máxima sinergia no Patch 7.3 (Wild Rift)."
   },
   {
     "id": "fizz",
@@ -4877,7 +4969,7 @@ export const FULL_ROSTER: ChampionGuide[] = [
       "Sinergia forte com escolhas S+ do Patch 7.3"
     ],
     "weaknesses": [
-      "Precisa adaptar botas e itens situacionais conforme o time adversário",
+      "Adapte itens situacionais e posicionamento conforme a composição inimiga",
       "Vulnerável quando fica fora de posição ou sem os feitiços prontos"
     ],
     "spells": [
@@ -4887,30 +4979,34 @@ export const FULL_ROSTER: ChampionGuide[] = [
     "boots": "botas_mana",
     "enchantment": "enc_estase",
     "coreItems": [
+      "perdicao_lich",
       "orbe_infinito",
-      "eco_luden",
       "rabadon",
-      "veu_banshee",
-      "liandry"
+      "ampulheta_zhonya",
+      "cajado_vazio"
     ],
     "situationalItems": [
       {
-        "itemId": "morellonomicon",
-        "reason": "Para cortar cura inimiga."
+        "itemId": "eco_luden",
+        "reason": "Alternativa boa para poke e pressão de onda."
       },
       {
-        "itemId": "criafendas",
-        "reason": "Contra times mais resistentes."
+        "itemId": "veu_banshee",
+        "reason": "Proteção extra contra CC apontado."
+      },
+      {
+        "itemId": "morellonomicon",
+        "reason": "Corta-cura em lutas fechadas."
       }
     ],
     "runes": {
       "keystone": "eletrocutar",
       "primary": [
         "impacto_repentino",
-        "chamuscar",
+        "globos_oculares",
         "golpe_misericordia"
       ],
-      "secondary": "triunfo"
+      "secondary": "transcendencia"
     },
     "skills": [
       {
@@ -5021,10 +5117,10 @@ export const FULL_ROSTER: ChampionGuide[] = [
         "phase": "Fim de jogo",
         "timeRange": "12+ min",
         "title": "Executar sua função na luta",
-        "tip": "Use Lançar Isca no momento certo junto da sua equipe e ative o encantamento da bota para sobreviver."
+        "tip": "Use Lançar Isca no momento certo junto da sua equipe e use seus itens defensivos e posicionamento para sobreviver."
       }
     ],
-    "patchNote": "Build atualizada para o Patch 7.3 (Wild Rift)."
+    "patchNote": "Build e runas revisadas para máxima sinergia no Patch 7.3 (Wild Rift)."
   },
   {
     "id": "galio",
@@ -5033,7 +5129,7 @@ export const FULL_ROSTER: ChampionGuide[] = [
     "lane": "meio",
     "secondaryLane": "suporte",
     "tier": "A",
-    "roleClass": "Mago de Controle",
+    "roleClass": "Tanque Mágico · Anti-AP",
     "damageType": "Mágico",
     "difficulty": "Média",
     "winRate": 50,
@@ -5045,45 +5141,49 @@ export const FULL_ROSTER: ChampionGuide[] = [
     "accentTo": "#60A5FA",
     "summary": "Galio (O Colosso) atua como mago de controle no Wild Rift. Use a build recomendada abaixo para extrair o máximo do campeão no meta do Patch 7.3.",
     "strengths": [
-      "Boa presença como mago de controle nas lutas de objetivo",
+      "Boa presença como tanque mágico · anti-ap nas lutas de objetivo",
       "Build otimizada com foco em dano mágico e consistência",
       "Sinergia forte com escolhas S+ do Patch 7.3"
     ],
     "weaknesses": [
-      "Precisa adaptar botas e itens situacionais conforme o time adversário",
+      "Adapte itens situacionais e posicionamento conforme a composição inimiga",
       "Vulnerável quando fica fora de posição ou sem os feitiços prontos"
     ],
     "spells": [
       "flash",
-      "barreira"
+      "incendiar"
     ],
-    "boots": "botas_mana",
+    "boots": "passos_mercurio",
     "enchantment": "enc_estase",
     "coreItems": [
-      "eco_luden",
+      "bastao_eras",
       "orbe_infinito",
       "rabadon",
-      "liandry",
+      "ampulheta_zhonya",
       "veu_banshee"
     ],
     "situationalItems": [
       {
-        "itemId": "morellonomicon",
-        "reason": "Corta-cura essencial contra sustentação."
+        "itemId": "impulso_cosmico",
+        "reason": "Mais aceleração para rodar combos e o R."
       },
       {
-        "itemId": "cetro_rylai",
-        "reason": "Adiciona lentidão e vida extra."
+        "itemId": "armadura_espinhos",
+        "reason": "Versão tanque contra muito dano físico."
+      },
+      {
+        "itemId": "morellonomicon",
+        "reason": "Corta-cura em área com Q e W."
       }
     ],
     "runes": {
-      "keystone": "eletrocutar",
+      "keystone": "soberano_gelo",
       "primary": [
-        "chamuscar",
-        "faixa_mana",
-        "transcendencia"
+        "golpe_baixo",
+        "coragem_colosso",
+        "crescimento_excessivo"
       ],
-      "secondary": "golpe_misericordia"
+      "secondary": "manto_nimbus"
     },
     "skills": [
       {
@@ -5194,10 +5294,10 @@ export const FULL_ROSTER: ChampionGuide[] = [
         "phase": "Fim de jogo",
         "timeRange": "12+ min",
         "title": "Executar sua função na luta",
-        "tip": "Use Entrada Heroica no momento certo junto da sua equipe e ative o encantamento da bota para sobreviver."
+        "tip": "Use Entrada Heroica no momento certo junto da sua equipe e use seus itens defensivos e posicionamento para sobreviver."
       }
     ],
-    "patchNote": "Build atualizada para o Patch 7.3 (Wild Rift)."
+    "patchNote": "Build e runas revisadas para máxima sinergia no Patch 7.3 (Wild Rift)."
   },
   {
     "id": "garen",
@@ -5205,7 +5305,7 @@ export const FULL_ROSTER: ChampionGuide[] = [
     "title": "O Poder de Demacia",
     "lane": "barao",
     "tier": "A",
-    "roleClass": "Lutador · Duelo",
+    "roleClass": "Colosso · Tanque",
     "damageType": "Físico",
     "difficulty": "Média",
     "winRate": 49.8,
@@ -5217,12 +5317,12 @@ export const FULL_ROSTER: ChampionGuide[] = [
     "accentTo": "#E6B34B",
     "summary": "Garen (O Poder de Demacia) atua como lutador · duelo no Wild Rift. Use a build recomendada abaixo para extrair o máximo do campeão no meta do Patch 7.3.",
     "strengths": [
-      "Boa presença como lutador · duelo nas lutas de objetivo",
+      "Boa presença como colosso · tanque nas lutas de objetivo",
       "Build otimizada com foco em dano físico e consistência",
       "Sinergia forte com escolhas S+ do Patch 7.3"
     ],
     "weaknesses": [
-      "Precisa adaptar botas e itens situacionais conforme o time adversário",
+      "Adapte itens situacionais e posicionamento conforme a composição inimiga",
       "Vulnerável quando fica fora de posição ou sem os feitiços prontos"
     ],
     "spells": [
@@ -5232,24 +5332,24 @@ export const FULL_ROSTER: ChampionGuide[] = [
     "boots": "botas_aco",
     "enchantment": "enc_gargolitica",
     "coreItems": [
-      "forca_trindade",
       "cutelo_negro",
+      "couraca_defunto",
       "sinal_sterak",
-      "danca_morte",
-      "anjo_guardiao"
+      "forca_natureza",
+      "jak_sho"
     ],
     "situationalItems": [
       {
-        "itemId": "ruptor_divino",
-        "reason": "Melhor opção contra times com 2+ tanques."
-      },
-      {
-        "itemId": "forca_natureza",
-        "reason": "Defesa essencial contra dano mágico alto."
+        "itemId": "coracao_aco",
+        "reason": "Vida gigante para durar mais nas lutas longas."
       },
       {
         "itemId": "armadura_espinhos",
-        "reason": "Contra atiradores rápidos e cura forte."
+        "reason": "Corta-cura contra times com muita regeneração."
+      },
+      {
+        "itemId": "anjo_guardiao",
+        "reason": "Garante impacto final ao entrar na linha de frente."
       }
     ],
     "runes": {
@@ -5257,7 +5357,7 @@ export const FULL_ROSTER: ChampionGuide[] = [
       "primary": [
         "demolir",
         "ventos_revigorantes",
-        "perseveranca"
+        "crescimento_excessivo"
       ],
       "secondary": "triunfo"
     },
@@ -5370,10 +5470,10 @@ export const FULL_ROSTER: ChampionGuide[] = [
         "phase": "Fim de jogo",
         "timeRange": "12+ min",
         "title": "Executar sua função na luta",
-        "tip": "Use Justiça Demaciana no momento certo junto da sua equipe e ative o encantamento da bota para sobreviver."
+        "tip": "Use Justiça Demaciana no momento certo junto da sua equipe e use seus itens defensivos e posicionamento para sobreviver."
       }
     ],
-    "patchNote": "Build atualizada para o Patch 7.3 (Wild Rift)."
+    "patchNote": "Build e runas revisadas para máxima sinergia no Patch 7.3 (Wild Rift)."
   },
   {
     "id": "gnar",
@@ -5381,8 +5481,8 @@ export const FULL_ROSTER: ChampionGuide[] = [
     "title": "O Yordle Pré-Histórico",
     "lane": "barao",
     "tier": "A",
-    "roleClass": "Tanque · Linha de frente",
-    "damageType": "Mágico",
+    "roleClass": "Lutador · Transformação",
+    "damageType": "Físico",
     "difficulty": "Difícil",
     "winRate": 51,
     "pickRate": 7.1,
@@ -5393,12 +5493,12 @@ export const FULL_ROSTER: ChampionGuide[] = [
     "accentTo": "#34D399",
     "summary": "Gnar (O Yordle Pré-Histórico) atua como tanque · linha de frente no Wild Rift. Use a build recomendada abaixo para extrair o máximo do campeão no meta do Patch 7.3.",
     "strengths": [
-      "Boa presença como tanque · linha de frente nas lutas de objetivo",
-      "Build otimizada com foco em dano mágico e consistência",
+      "Boa presença como lutador · transformação nas lutas de objetivo",
+      "Build otimizada com foco em dano físico e consistência",
       "Sinergia forte com escolhas S+ do Patch 7.3"
     ],
     "weaknesses": [
-      "Precisa adaptar botas e itens situacionais conforme o time adversário",
+      "Adapte itens situacionais e posicionamento conforme a composição inimiga",
       "Vulnerável quando fica fora de posição ou sem os feitiços prontos"
     ],
     "spells": [
@@ -5408,30 +5508,34 @@ export const FULL_ROSTER: ChampionGuide[] = [
     "boots": "botas_aco",
     "enchantment": "enc_gargolitica",
     "coreItems": [
-      "egide_fogo",
-      "coracao_aco",
-      "armadura_espinhos",
+      "forca_trindade",
+      "cutelo_negro",
+      "sinal_sterak",
       "forca_natureza",
-      "couraca_defunto"
+      "anjo_guardiao"
     ],
     "situationalItems": [
       {
-        "itemId": "pressagio_randuin",
-        "reason": "Contra times com muito dano crítico."
+        "itemId": "ruptor_divino",
+        "reason": "Ótimo contra tanques na forma Mini e Mega."
       },
       {
-        "itemId": "semelhança_espiritual",
-        "reason": "Melhora curas e escudos recebidos."
+        "itemId": "limite_razao",
+        "reason": "Velocidade de ataque e RM contra magos."
+      },
+      {
+        "itemId": "pressagio_randuin",
+        "reason": "Segura críticos na forma Mega Gnar."
       }
     ],
     "runes": {
-      "keystone": "soberano_gelo",
+      "keystone": "agilidade_pes",
       "primary": [
-        "ventos_revigorantes",
-        "perseveranca",
-        "crescimento_excessivo"
+        "brutal",
+        "lenda_espontaneidade",
+        "ate_morte"
       ],
-      "secondary": "demolir"
+      "secondary": "osso_revestido"
     },
     "skills": [
       {
@@ -5542,10 +5646,10 @@ export const FULL_ROSTER: ChampionGuide[] = [
         "phase": "Fim de jogo",
         "timeRange": "12+ min",
         "title": "Executar sua função na luta",
-        "tip": "Use GNAR! no momento certo junto da sua equipe e ative o encantamento da bota para sobreviver."
+        "tip": "Use GNAR! no momento certo junto da sua equipe e use seus itens defensivos e posicionamento para sobreviver."
       }
     ],
-    "patchNote": "Build atualizada para o Patch 7.3 (Wild Rift)."
+    "patchNote": "Build e runas revisadas para máxima sinergia no Patch 7.3 (Wild Rift)."
   },
   {
     "id": "gragas",
@@ -5554,7 +5658,7 @@ export const FULL_ROSTER: ChampionGuide[] = [
     "lane": "barao",
     "secondaryLane": "selva",
     "tier": "A",
-    "roleClass": "Lutador Mágico",
+    "roleClass": "Lutador · Mago AP",
     "damageType": "Mágico",
     "difficulty": "Média",
     "winRate": 50.5,
@@ -5566,45 +5670,49 @@ export const FULL_ROSTER: ChampionGuide[] = [
     "accentTo": "#14B8A6",
     "summary": "Gragas (O Badernista) atua como lutador mágico no Wild Rift. Use a build recomendada abaixo para extrair o máximo do campeão no meta do Patch 7.3.",
     "strengths": [
-      "Boa presença como lutador mágico nas lutas de objetivo",
+      "Boa presença como lutador · mago ap nas lutas de objetivo",
       "Build otimizada com foco em dano mágico e consistência",
       "Sinergia forte com escolhas S+ do Patch 7.3"
     ],
     "weaknesses": [
-      "Precisa adaptar botas e itens situacionais conforme o time adversário",
+      "Adapte itens situacionais e posicionamento conforme a composição inimiga",
       "Vulnerável quando fica fora de posição ou sem os feitiços prontos"
     ],
     "spells": [
       "flash",
-      "incendiar"
+      "golpear"
     ],
     "boots": "botas_mana",
     "enchantment": "enc_estase",
     "coreItems": [
-      "criafendas",
-      "dente_nashor",
+      "perdicao_lich",
+      "eco_luden",
       "orbe_infinito",
       "rabadon",
-      "cetro_rylai"
+      "cajado_vazio"
     ],
     "situationalItems": [
       {
-        "itemId": "morellonomicon",
-        "reason": "Se o inimigo curar muito."
+        "itemId": "ampulheta_zhonya",
+        "reason": "Permite iniciar com E+Flash e ficar seguro."
       },
       {
-        "itemId": "veu_banshee",
-        "reason": "Mais segurança contra explosões."
+        "itemId": "bastao_eras",
+        "reason": "Opção mais tanque para jogar na frente."
+      },
+      {
+        "itemId": "impulso_cosmico",
+        "reason": "Reduz recarga para usar mais combos."
       }
     ],
     "runes": {
-      "keystone": "conquistador",
+      "keystone": "eletrocutar",
       "primary": [
         "impacto_repentino",
-        "brutal",
+        "globos_oculares",
         "golpe_misericordia"
       ],
-      "secondary": "triunfo"
+      "secondary": "impeto_gradual"
     },
     "skills": [
       {
@@ -5715,10 +5823,10 @@ export const FULL_ROSTER: ChampionGuide[] = [
         "phase": "Fim de jogo",
         "timeRange": "12+ min",
         "title": "Executar sua função na luta",
-        "tip": "Use Barril Explosivo no momento certo junto da sua equipe e ative o encantamento da bota para sobreviver."
+        "tip": "Use Barril Explosivo no momento certo junto da sua equipe e use seus itens defensivos e posicionamento para sobreviver."
       }
     ],
-    "patchNote": "Build atualizada para o Patch 7.3 (Wild Rift)."
+    "patchNote": "Build e runas revisadas para máxima sinergia no Patch 7.3 (Wild Rift)."
   },
   {
     "id": "graves",
@@ -5726,7 +5834,7 @@ export const FULL_ROSTER: ChampionGuide[] = [
     "title": "O Foragido",
     "lane": "selva",
     "tier": "A",
-    "roleClass": "Atirador de Crítico",
+    "roleClass": "Atirador · Selva",
     "damageType": "Físico",
     "difficulty": "Fácil",
     "winRate": 49.9,
@@ -5738,39 +5846,43 @@ export const FULL_ROSTER: ChampionGuide[] = [
     "accentTo": "#EC4899",
     "summary": "Graves (O Foragido) atua como atirador de crítico no Wild Rift. Use a build recomendada abaixo para extrair o máximo do campeão no meta do Patch 7.3.",
     "strengths": [
-      "Boa presença como atirador de crítico nas lutas de objetivo",
+      "Boa presença como atirador · selva nas lutas de objetivo",
       "Build otimizada com foco em dano físico e consistência",
       "Sinergia forte com escolhas S+ do Patch 7.3"
     ],
     "weaknesses": [
-      "Precisa adaptar botas e itens situacionais conforme o time adversário",
+      "Adapte itens situacionais e posicionamento conforme a composição inimiga",
       "Vulnerável quando fica fora de posição ou sem os feitiços prontos"
     ],
     "spells": [
       "flash",
       "golpear"
     ],
-    "boots": "grevas_vorazes",
+    "boots": "botas_aco",
     "enchantment": "enc_estase",
     "coreItems": [
-      "yun_tal",
+      "a_coletora",
       "gume_infinito",
-      "canhao_fumegante",
+      "sedenta_sangue",
       "lembrete_mortal",
       "anjo_guardiao"
     ],
     "situationalItems": [
       {
-        "itemId": "mandibula_malmortius",
-        "reason": "Proteção contra magos fortes."
+        "itemId": "cutelo_negro",
+        "reason": "Ótimo contra lutadores e tanques pesados."
       },
       {
-        "itemId": "bencao_mikael",
-        "reason": "Para limpar atordoamentos perigosos."
+        "itemId": "mandibula_malmortius",
+        "reason": "Segura explosão mágica."
+      },
+      {
+        "itemId": "eclipse",
+        "reason": "Escudo e dano % de vida em duelos."
       }
     ],
     "runes": {
-      "keystone": "ritmo_fatal",
+      "keystone": "agilidade_pes",
       "primary": [
         "brutal",
         "lenda_espontaneidade",
@@ -5887,10 +5999,10 @@ export const FULL_ROSTER: ChampionGuide[] = [
         "phase": "Fim de jogo",
         "timeRange": "12+ min",
         "title": "Executar sua função na luta",
-        "tip": "Use Efeito Colateral no momento certo junto da sua equipe e ative o encantamento da bota para sobreviver."
+        "tip": "Use Efeito Colateral no momento certo junto da sua equipe e use seus itens defensivos e posicionamento para sobreviver."
       }
     ],
-    "patchNote": "Build atualizada para o Patch 7.3 (Wild Rift)."
+    "patchNote": "Build e runas revisadas para máxima sinergia no Patch 7.3 (Wild Rift)."
   },
   {
     "id": "gwen",
@@ -5899,7 +6011,7 @@ export const FULL_ROSTER: ChampionGuide[] = [
     "lane": "barao",
     "secondaryLane": "selva",
     "tier": "S",
-    "roleClass": "Lutador Mágico",
+    "roleClass": "Duelista Mágico",
     "damageType": "Mágico",
     "difficulty": "Média",
     "winRate": 52.3,
@@ -5911,12 +6023,12 @@ export const FULL_ROSTER: ChampionGuide[] = [
     "accentTo": "#14B8A6",
     "summary": "Gwen (A Costureira Encantada) atua como lutador mágico no Wild Rift. Use a build recomendada abaixo para extrair o máximo do campeão no meta do Patch 7.3.",
     "strengths": [
-      "Boa presença como lutador mágico nas lutas de objetivo",
+      "Boa presença como duelista mágico nas lutas de objetivo",
       "Build otimizada com foco em dano mágico e consistência",
       "Sinergia forte com escolhas S+ do Patch 7.3"
     ],
     "weaknesses": [
-      "Precisa adaptar botas e itens situacionais conforme o time adversário",
+      "Adapte itens situacionais e posicionamento conforme a composição inimiga",
       "Vulnerável quando fica fora de posição ou sem os feitiços prontos"
     ],
     "spells": [
@@ -5926,30 +6038,34 @@ export const FULL_ROSTER: ChampionGuide[] = [
     "boots": "botas_mana",
     "enchantment": "enc_estase",
     "coreItems": [
-      "criafendas",
       "dente_nashor",
+      "criafendas",
       "orbe_infinito",
       "rabadon",
-      "cetro_rylai"
+      "cajado_vazio"
     ],
     "situationalItems": [
       {
-        "itemId": "morellonomicon",
-        "reason": "Se o inimigo curar muito."
+        "itemId": "ampulheta_zhonya",
+        "reason": "Permite resetar cooldowns dentro da névoa (W)."
       },
       {
-        "itemId": "veu_banshee",
-        "reason": "Mais segurança contra explosões."
+        "itemId": "morellonomicon",
+        "reason": "Corta-cura contra outros duelistas."
+      },
+      {
+        "itemId": "impulso_cosmico",
+        "reason": "Mobilidade extra para acompanhar alvos."
       }
     ],
     "runes": {
       "keystone": "conquistador",
       "primary": [
-        "impacto_repentino",
-        "brutal",
-        "golpe_misericordia"
+        "triunfo",
+        "lenda_espontaneidade",
+        "ate_morte"
       ],
-      "secondary": "triunfo"
+      "secondary": "osso_revestido"
     },
     "skills": [
       {
@@ -6060,10 +6176,10 @@ export const FULL_ROSTER: ChampionGuide[] = [
         "phase": "Fim de jogo",
         "timeRange": "12+ min",
         "title": "Executar sua função na luta",
-        "tip": "Use Ponto-Cruz no momento certo junto da sua equipe e ative o encantamento da bota para sobreviver."
+        "tip": "Use Ponto-Cruz no momento certo junto da sua equipe e use seus itens defensivos e posicionamento para sobreviver."
       }
     ],
-    "patchNote": "Build atualizada para o Patch 7.3 (Wild Rift)."
+    "patchNote": "Build e runas revisadas para máxima sinergia no Patch 7.3 (Wild Rift)."
   },
   {
     "id": "hecarim",
@@ -6071,8 +6187,8 @@ export const FULL_ROSTER: ChampionGuide[] = [
     "title": "A Sombra da Guerra",
     "lane": "selva",
     "tier": "S",
-    "roleClass": "Tanque · Linha de frente",
-    "damageType": "Mágico",
+    "roleClass": "Lutador · Velocidade",
+    "damageType": "Físico",
     "difficulty": "Média",
     "winRate": 52.9,
     "pickRate": 12.9,
@@ -6083,45 +6199,49 @@ export const FULL_ROSTER: ChampionGuide[] = [
     "accentTo": "#34D399",
     "summary": "Hecarim (A Sombra da Guerra) atua como tanque · linha de frente no Wild Rift. Use a build recomendada abaixo para extrair o máximo do campeão no meta do Patch 7.3.",
     "strengths": [
-      "Boa presença como tanque · linha de frente nas lutas de objetivo",
-      "Build otimizada com foco em dano mágico e consistência",
+      "Boa presença como lutador · velocidade nas lutas de objetivo",
+      "Build otimizada com foco em dano físico e consistência",
       "Sinergia forte com escolhas S+ do Patch 7.3"
     ],
     "weaknesses": [
-      "Precisa adaptar botas e itens situacionais conforme o time adversário",
+      "Adapte itens situacionais e posicionamento conforme a composição inimiga",
       "Vulnerável quando fica fora de posição ou sem os feitiços prontos"
     ],
     "spells": [
-      "flash",
+      "fantasma",
       "golpear"
     ],
-    "boots": "botas_aco",
+    "boots": "botas_lucidez",
     "enchantment": "enc_gargolitica",
     "coreItems": [
-      "egide_fogo",
-      "coracao_aco",
-      "armadura_espinhos",
-      "forca_natureza",
-      "couraca_defunto"
+      "forca_trindade",
+      "muramana",
+      "sinal_sterak",
+      "danca_morte",
+      "semelhança_espiritual"
     ],
     "situationalItems": [
       {
-        "itemId": "pressagio_randuin",
-        "reason": "Contra times com muito dano crítico."
+        "itemId": "cutelo_negro",
+        "reason": "Mais vida e quebra-armadura para o time."
       },
       {
-        "itemId": "semelhança_espiritual",
-        "reason": "Melhora curas e escudos recebidos."
+        "itemId": "couraca_defunto",
+        "reason": "Velocidade extra que converte em AD pela passiva."
+      },
+      {
+        "itemId": "forca_natureza",
+        "reason": "Ótimo contra magos rápidos."
       }
     ],
     "runes": {
-      "keystone": "soberano_gelo",
+      "keystone": "impeto_gradual",
       "primary": [
-        "ventos_revigorantes",
-        "perseveranca",
-        "crescimento_excessivo"
+        "manto_nimbus",
+        "celeridade",
+        "triunfo"
       ],
-      "secondary": "demolir"
+      "secondary": "lenda_aceleracao"
     },
     "skills": [
       {
@@ -6232,10 +6352,10 @@ export const FULL_ROSTER: ChampionGuide[] = [
         "phase": "Fim de jogo",
         "timeRange": "12+ min",
         "title": "Executar sua função na luta",
-        "tip": "Use Massacre das Sombras no momento certo junto da sua equipe e ative o encantamento da bota para sobreviver."
+        "tip": "Use Massacre das Sombras no momento certo junto da sua equipe e use seus itens defensivos e posicionamento para sobreviver."
       }
     ],
-    "patchNote": "Build atualizada para o Patch 7.3 (Wild Rift)."
+    "patchNote": "Build e runas revisadas para máxima sinergia no Patch 7.3 (Wild Rift)."
   },
   {
     "id": "heimerdinger",
@@ -6244,7 +6364,7 @@ export const FULL_ROSTER: ChampionGuide[] = [
     "lane": "meio",
     "secondaryLane": "barao",
     "tier": "B",
-    "roleClass": "Mago de Controle",
+    "roleClass": "Mago · Controle de Zona",
     "damageType": "Mágico",
     "difficulty": "Difícil",
     "winRate": 49.3,
@@ -6256,45 +6376,49 @@ export const FULL_ROSTER: ChampionGuide[] = [
     "accentTo": "#60A5FA",
     "summary": "Heimerdinger (O Inventor Idolatrado) atua como mago de controle no Wild Rift. Use a build recomendada abaixo para extrair o máximo do campeão no meta do Patch 7.3.",
     "strengths": [
-      "Boa presença como mago de controle nas lutas de objetivo",
+      "Boa presença como mago · controle de zona nas lutas de objetivo",
       "Build otimizada com foco em dano mágico e consistência",
       "Sinergia forte com escolhas S+ do Patch 7.3"
     ],
     "weaknesses": [
-      "Precisa adaptar botas e itens situacionais conforme o time adversário",
+      "Adapte itens situacionais e posicionamento conforme a composição inimiga",
       "Vulnerável quando fica fora de posição ou sem os feitiços prontos"
     ],
     "spells": [
       "flash",
       "barreira"
     ],
-    "boots": "botas_mana",
+    "boots": "botas_lucidez",
     "enchantment": "enc_estase",
     "coreItems": [
-      "eco_luden",
-      "orbe_infinito",
-      "rabadon",
       "liandry",
-      "veu_banshee"
+      "eco_luden",
+      "rabadon",
+      "ampulheta_zhonya",
+      "cajado_vazio"
     ],
     "situationalItems": [
       {
-        "itemId": "morellonomicon",
-        "reason": "Corta-cura essencial contra sustentação."
+        "itemId": "cetro_rylai",
+        "reason": "Deixa as torres aplicarem lentidão constante."
       },
       {
-        "itemId": "cetro_rylai",
-        "reason": "Adiciona lentidão e vida extra."
+        "itemId": "morellonomicon",
+        "reason": "Corta-cura fácil pelas torres."
+      },
+      {
+        "itemId": "tocha_chama_negra",
+        "reason": "Excelente em lutas de objetivo."
       }
     ],
     "runes": {
-      "keystone": "eletrocutar",
+      "keystone": "cometa_arcano",
       "primary": [
-        "chamuscar",
         "faixa_mana",
-        "transcendencia"
+        "transcendencia",
+        "chamuscar"
       ],
-      "secondary": "golpe_misericordia"
+      "secondary": "tempestade_crescente"
     },
     "skills": [
       {
@@ -6405,10 +6529,10 @@ export const FULL_ROSTER: ChampionGuide[] = [
         "phase": "Fim de jogo",
         "timeRange": "12+ min",
         "title": "Executar sua função na luta",
-        "tip": "Use MELHORIA!!! no momento certo junto da sua equipe e ative o encantamento da bota para sobreviver."
+        "tip": "Use MELHORIA!!! no momento certo junto da sua equipe e use seus itens defensivos e posicionamento para sobreviver."
       }
     ],
-    "patchNote": "Build atualizada para o Patch 7.3 (Wild Rift)."
+    "patchNote": "Build e runas revisadas para máxima sinergia no Patch 7.3 (Wild Rift)."
   },
   {
     "id": "hwei",
@@ -6417,7 +6541,7 @@ export const FULL_ROSTER: ChampionGuide[] = [
     "lane": "meio",
     "secondaryLane": "suporte",
     "tier": "S+",
-    "roleClass": "Mago de Controle",
+    "roleClass": "Mago · Artilharia / Controle",
     "damageType": "Mágico",
     "difficulty": "Difícil",
     "winRate": 53,
@@ -6429,45 +6553,49 @@ export const FULL_ROSTER: ChampionGuide[] = [
     "accentTo": "#60A5FA",
     "summary": "Hwei (O Visionário) atua como mago de controle no Wild Rift. Use a build recomendada abaixo para extrair o máximo do campeão no meta do Patch 7.3.",
     "strengths": [
-      "Boa presença como mago de controle nas lutas de objetivo",
+      "Boa presença como mago · artilharia / controle nas lutas de objetivo",
       "Build otimizada com foco em dano mágico e consistência",
       "Sinergia forte com escolhas S+ do Patch 7.3"
     ],
     "weaknesses": [
-      "Precisa adaptar botas e itens situacionais conforme o time adversário",
+      "Adapte itens situacionais e posicionamento conforme a composição inimiga",
       "Vulnerável quando fica fora de posição ou sem os feitiços prontos"
     ],
     "spells": [
       "flash",
       "barreira"
     ],
-    "boots": "botas_mana",
+    "boots": "botas_lucidez",
     "enchantment": "enc_estase",
     "coreItems": [
       "eco_luden",
-      "orbe_infinito",
+      "cajado_arcanjo",
+      "foco_horizonte",
       "rabadon",
-      "liandry",
-      "veu_banshee"
+      "cajado_vazio"
     ],
     "situationalItems": [
       {
-        "itemId": "morellonomicon",
-        "reason": "Corta-cura essencial contra sustentação."
+        "itemId": "liandry",
+        "reason": "Ótimo contra tanques agrupados."
       },
       {
-        "itemId": "cetro_rylai",
-        "reason": "Adiciona lentidão e vida extra."
+        "itemId": "ampulheta_zhonya",
+        "reason": "Segurança contra assassinos."
+      },
+      {
+        "itemId": "morellonomicon",
+        "reason": "Aplica corta-cura em área com QE/R."
       }
     ],
     "runes": {
-      "keystone": "eletrocutar",
+      "keystone": "aery",
       "primary": [
-        "chamuscar",
         "faixa_mana",
-        "transcendencia"
+        "transcendencia",
+        "tempestade_crescente"
       ],
-      "secondary": "golpe_misericordia"
+      "secondary": "chamuscar"
     },
     "skills": [
       {
@@ -6578,10 +6706,10 @@ export const FULL_ROSTER: ChampionGuide[] = [
         "phase": "Fim de jogo",
         "timeRange": "12+ min",
         "title": "Executar sua função na luta",
-        "tip": "Use Desespero Vertiginoso no momento certo junto da sua equipe e ative o encantamento da bota para sobreviver."
+        "tip": "Use Desespero Vertiginoso no momento certo junto da sua equipe e use seus itens defensivos e posicionamento para sobreviver."
       }
     ],
-    "patchNote": "Destaque S+ no meta atual do Patch 7.3."
+    "patchNote": "Build e runas revisadas para máxima sinergia no Patch 7.3 (Wild Rift)."
   },
   {
     "id": "irelia",
@@ -6589,7 +6717,7 @@ export const FULL_ROSTER: ChampionGuide[] = [
     "title": "A Dançarina das Lâminas",
     "lane": "meio",
     "tier": "A",
-    "roleClass": "Lutador · Duelo",
+    "roleClass": "Duelista · Mobilidade",
     "damageType": "Físico",
     "difficulty": "Média",
     "winRate": 50.7,
@@ -6601,49 +6729,49 @@ export const FULL_ROSTER: ChampionGuide[] = [
     "accentTo": "#E6B34B",
     "summary": "Irelia (A Dançarina das Lâminas) atua como lutador · duelo no Wild Rift. Use a build recomendada abaixo para extrair o máximo do campeão no meta do Patch 7.3.",
     "strengths": [
-      "Boa presença como lutador · duelo nas lutas de objetivo",
+      "Boa presença como duelista · mobilidade nas lutas de objetivo",
       "Build otimizada com foco em dano físico e consistência",
       "Sinergia forte com escolhas S+ do Patch 7.3"
     ],
     "weaknesses": [
-      "Precisa adaptar botas e itens situacionais conforme o time adversário",
+      "Adapte itens situacionais e posicionamento conforme a composição inimiga",
       "Vulnerável quando fica fora de posição ou sem os feitiços prontos"
     ],
     "spells": [
       "flash",
       "incendiar"
     ],
-    "boots": "botas_aco",
+    "boots": "grevas_vorazes",
     "enchantment": "enc_gargolitica",
     "coreItems": [
+      "espada_rei_destruido",
       "forca_trindade",
-      "cutelo_negro",
-      "sinal_sterak",
+      "limite_razao",
       "danca_morte",
-      "anjo_guardiao"
+      "sinal_sterak"
     ],
     "situationalItems": [
       {
-        "itemId": "ruptor_divino",
-        "reason": "Melhor opção contra times com 2+ tanques."
+        "itemId": "jak_sho",
+        "reason": "Resistências altas para sobreviver no meio da luta."
       },
       {
-        "itemId": "forca_natureza",
-        "reason": "Defesa essencial contra dano mágico alto."
+        "itemId": "anjo_guardiao",
+        "reason": "Excelente último item ofensivo-defensivo."
       },
       {
-        "itemId": "armadura_espinhos",
-        "reason": "Contra atiradores rápidos e cura forte."
+        "itemId": "lembrete_mortal",
+        "reason": "Corta-cura contra duelistas com sustain."
       }
     ],
     "runes": {
       "keystone": "conquistador",
       "primary": [
-        "demolir",
-        "ventos_revigorantes",
-        "perseveranca"
+        "triunfo",
+        "lenda_espontaneidade",
+        "ate_morte"
       ],
-      "secondary": "triunfo"
+      "secondary": "osso_revestido"
     },
     "skills": [
       {
@@ -6754,10 +6882,10 @@ export const FULL_ROSTER: ChampionGuide[] = [
         "phase": "Fim de jogo",
         "timeRange": "12+ min",
         "title": "Executar sua função na luta",
-        "tip": "Use Lâmina da Vanguarda no momento certo junto da sua equipe e ative o encantamento da bota para sobreviver."
+        "tip": "Use Lâmina da Vanguarda no momento certo junto da sua equipe e use seus itens defensivos e posicionamento para sobreviver."
       }
     ],
-    "patchNote": "Build atualizada para o Patch 7.3 (Wild Rift)."
+    "patchNote": "Build e runas revisadas para máxima sinergia no Patch 7.3 (Wild Rift)."
   },
   {
     "id": "janna",
@@ -6765,7 +6893,7 @@ export const FULL_ROSTER: ChampionGuide[] = [
     "title": "A Fúria da Tormenta",
     "lane": "suporte",
     "tier": "A",
-    "roleClass": "Encantador · Proteção",
+    "roleClass": "Suporte · Desengaje / Escudo",
     "damageType": "Mágico",
     "difficulty": "Média",
     "winRate": 51.2,
@@ -6777,12 +6905,12 @@ export const FULL_ROSTER: ChampionGuide[] = [
     "accentTo": "#C084FC",
     "summary": "Janna (A Fúria da Tormenta) atua como encantador · proteção no Wild Rift. Use a build recomendada abaixo para extrair o máximo do campeão no meta do Patch 7.3.",
     "strengths": [
-      "Boa presença como encantador · proteção nas lutas de objetivo",
+      "Boa presença como suporte · desengaje / escudo nas lutas de objetivo",
       "Build otimizada com foco em dano mágico e consistência",
       "Sinergia forte com escolhas S+ do Patch 7.3"
     ],
     "weaknesses": [
-      "Precisa adaptar botas e itens situacionais conforme o time adversário",
+      "Adapte itens situacionais e posicionamento conforme a composição inimiga",
       "Vulnerável quando fica fora de posição ou sem os feitiços prontos"
     ],
     "spells": [
@@ -6795,27 +6923,31 @@ export const FULL_ROSTER: ChampionGuide[] = [
       "eco_harmonico",
       "turibulo_ardente",
       "cajado_agua_fluida",
-      "promessa_protetor",
-      "veu_banshee"
+      "redencao",
+      "nucleo_aurora"
     ],
     "situationalItems": [
       {
-        "itemId": "morellonomicon",
-        "reason": "Corta-cura quando o inimigo regenera muita vida."
+        "itemId": "bencao_mikael",
+        "reason": "Essencial contra atordoamentos e prisões."
       },
       {
-        "itemId": "ampulheta_zhonya",
-        "reason": "Proteção contra assassinos focando você."
+        "itemId": "hino_belico_shurelya",
+        "reason": "Mais mobilidade para fugir ou perseguir."
+      },
+      {
+        "itemId": "mandato_imperial",
+        "reason": "Amplifica o dano do tornado e W."
       }
     ],
     "runes": {
       "keystone": "aery",
       "primary": [
-        "chamuscar",
-        "fonte_vida",
-        "transcendencia"
+        "faixa_mana",
+        "transcendencia",
+        "revitalizar"
       ],
-      "secondary": "faixa_mana"
+      "secondary": "fonte_vida"
     },
     "skills": [
       {
@@ -6926,10 +7058,10 @@ export const FULL_ROSTER: ChampionGuide[] = [
         "phase": "Fim de jogo",
         "timeRange": "12+ min",
         "title": "Executar sua função na luta",
-        "tip": "Use Monção no momento certo junto da sua equipe e ative o encantamento da bota para sobreviver."
+        "tip": "Use Monção no momento certo junto da sua equipe e use seus itens defensivos e posicionamento para sobreviver."
       }
     ],
-    "patchNote": "Build atualizada para o Patch 7.3 (Wild Rift)."
+    "patchNote": "Build e runas revisadas para máxima sinergia no Patch 7.3 (Wild Rift)."
   },
   {
     "id": "jarvan_iv",
@@ -6938,8 +7070,8 @@ export const FULL_ROSTER: ChampionGuide[] = [
     "lane": "selva",
     "secondaryLane": "barao",
     "tier": "A",
-    "roleClass": "Tanque · Linha de frente",
-    "damageType": "Mágico",
+    "roleClass": "Lutador · Iniciação",
+    "damageType": "Físico",
     "difficulty": "Média",
     "winRate": 50.6,
     "pickRate": 5.8,
@@ -6950,12 +7082,12 @@ export const FULL_ROSTER: ChampionGuide[] = [
     "accentTo": "#34D399",
     "summary": "Jarvan IV (O Exemplo de Demacia) atua como tanque · linha de frente no Wild Rift. Use a build recomendada abaixo para extrair o máximo do campeão no meta do Patch 7.3.",
     "strengths": [
-      "Boa presença como tanque · linha de frente nas lutas de objetivo",
-      "Build otimizada com foco em dano mágico e consistência",
+      "Boa presença como lutador · iniciação nas lutas de objetivo",
+      "Build otimizada com foco em dano físico e consistência",
       "Sinergia forte com escolhas S+ do Patch 7.3"
     ],
     "weaknesses": [
-      "Precisa adaptar botas e itens situacionais conforme o time adversário",
+      "Adapte itens situacionais e posicionamento conforme a composição inimiga",
       "Vulnerável quando fica fora de posição ou sem os feitiços prontos"
     ],
     "spells": [
@@ -6965,30 +7097,34 @@ export const FULL_ROSTER: ChampionGuide[] = [
     "boots": "botas_aco",
     "enchantment": "enc_gargolitica",
     "coreItems": [
-      "egide_fogo",
-      "coracao_aco",
-      "armadura_espinhos",
-      "forca_natureza",
-      "couraca_defunto"
+      "cutelo_negro",
+      "ceu_dividido",
+      "danca_morte",
+      "sinal_sterak",
+      "anjo_guardiao"
     ],
     "situationalItems": [
       {
-        "itemId": "pressagio_randuin",
-        "reason": "Contra times com muito dano crítico."
+        "itemId": "eclipse",
+        "reason": "Mais explosão para abater alvos frágeis."
       },
       {
-        "itemId": "semelhança_espiritual",
-        "reason": "Melhora curas e escudos recebidos."
+        "itemId": "forca_natureza",
+        "reason": "Sobrevivência contra dano mágico."
+      },
+      {
+        "itemId": "armadura_espinhos",
+        "reason": "Corta-cura na linha de frente."
       }
     ],
     "runes": {
-      "keystone": "soberano_gelo",
+      "keystone": "conquistador",
       "primary": [
-        "ventos_revigorantes",
-        "perseveranca",
-        "crescimento_excessivo"
+        "impacto_repentino",
+        "triunfo",
+        "golpe_misericordia"
       ],
-      "secondary": "demolir"
+      "secondary": "lenda_aceleracao"
     },
     "skills": [
       {
@@ -7099,10 +7235,10 @@ export const FULL_ROSTER: ChampionGuide[] = [
         "phase": "Fim de jogo",
         "timeRange": "12+ min",
         "title": "Executar sua função na luta",
-        "tip": "Use Cataclisma no momento certo junto da sua equipe e ative o encantamento da bota para sobreviver."
+        "tip": "Use Cataclisma no momento certo junto da sua equipe e use seus itens defensivos e posicionamento para sobreviver."
       }
     ],
-    "patchNote": "Build atualizada para o Patch 7.3 (Wild Rift)."
+    "patchNote": "Build e runas revisadas para máxima sinergia no Patch 7.3 (Wild Rift)."
   },
   {
     "id": "jax",
@@ -7111,8 +7247,8 @@ export const FULL_ROSTER: ChampionGuide[] = [
     "lane": "barao",
     "secondaryLane": "selva",
     "tier": "A",
-    "roleClass": "Lutador · Duelo",
-    "damageType": "Físico",
+    "roleClass": "Duelista · Hiper-escala",
+    "damageType": "Misto",
     "difficulty": "Média",
     "winRate": 49.9,
     "pickRate": 3.9,
@@ -7123,12 +7259,12 @@ export const FULL_ROSTER: ChampionGuide[] = [
     "accentTo": "#E6B34B",
     "summary": "Jax (O Grão-Mestre das Armas) atua como lutador · duelo no Wild Rift. Use a build recomendada abaixo para extrair o máximo do campeão no meta do Patch 7.3.",
     "strengths": [
-      "Boa presença como lutador · duelo nas lutas de objetivo",
-      "Build otimizada com foco em dano físico e consistência",
+      "Boa presença como duelista · hiper-escala nas lutas de objetivo",
+      "Build otimizada com foco em dano misto e consistência",
       "Sinergia forte com escolhas S+ do Patch 7.3"
     ],
     "weaknesses": [
-      "Precisa adaptar botas e itens situacionais conforme o time adversário",
+      "Adapte itens situacionais e posicionamento conforme a composição inimiga",
       "Vulnerável quando fica fora de posição ou sem os feitiços prontos"
     ],
     "spells": [
@@ -7139,33 +7275,33 @@ export const FULL_ROSTER: ChampionGuide[] = [
     "enchantment": "enc_gargolitica",
     "coreItems": [
       "forca_trindade",
-      "cutelo_negro",
+      "ceu_dividido",
+      "dente_nashor",
       "sinal_sterak",
-      "danca_morte",
-      "anjo_guardiao"
+      "jak_sho"
     ],
     "situationalItems": [
       {
-        "itemId": "ruptor_divino",
-        "reason": "Melhor opção contra times com 2+ tanques."
+        "itemId": "espada_rei_destruido",
+        "reason": "Melt de tanques e slow para grudar no alvo."
       },
       {
-        "itemId": "forca_natureza",
-        "reason": "Defesa essencial contra dano mágico alto."
+        "itemId": "limite_razao",
+        "reason": "Ideal contra times de dano mágico."
       },
       {
-        "itemId": "armadura_espinhos",
-        "reason": "Contra atiradores rápidos e cura forte."
+        "itemId": "danca_morte",
+        "reason": "Durabilidade extra contra explosão física."
       }
     ],
     "runes": {
-      "keystone": "conquistador",
+      "keystone": "ritmo_fatal",
       "primary": [
-        "demolir",
-        "ventos_revigorantes",
-        "perseveranca"
+        "triunfo",
+        "lenda_espontaneidade",
+        "ate_morte"
       ],
-      "secondary": "triunfo"
+      "secondary": "osso_revestido"
     },
     "skills": [
       {
@@ -7276,10 +7412,10 @@ export const FULL_ROSTER: ChampionGuide[] = [
         "phase": "Fim de jogo",
         "timeRange": "12+ min",
         "title": "Executar sua função na luta",
-        "tip": "Use Grão-Mestre de Armas no momento certo junto da sua equipe e ative o encantamento da bota para sobreviver."
+        "tip": "Use Grão-Mestre de Armas no momento certo junto da sua equipe e use seus itens defensivos e posicionamento para sobreviver."
       }
     ],
-    "patchNote": "Build atualizada para o Patch 7.3 (Wild Rift)."
+    "patchNote": "Build e runas revisadas para máxima sinergia no Patch 7.3 (Wild Rift)."
   },
   {
     "id": "jayce",
@@ -7288,7 +7424,7 @@ export const FULL_ROSTER: ChampionGuide[] = [
     "lane": "barao",
     "secondaryLane": "meio",
     "tier": "A",
-    "roleClass": "Atirador de Crítico",
+    "roleClass": "Lutador · Poke",
     "damageType": "Físico",
     "difficulty": "Média",
     "winRate": 50,
@@ -7300,45 +7436,49 @@ export const FULL_ROSTER: ChampionGuide[] = [
     "accentTo": "#EC4899",
     "summary": "Jayce (O Defensor do Amanhã) atua como atirador de crítico no Wild Rift. Use a build recomendada abaixo para extrair o máximo do campeão no meta do Patch 7.3.",
     "strengths": [
-      "Boa presença como atirador de crítico nas lutas de objetivo",
+      "Boa presença como lutador · poke nas lutas de objetivo",
       "Build otimizada com foco em dano físico e consistência",
       "Sinergia forte com escolhas S+ do Patch 7.3"
     ],
     "weaknesses": [
-      "Precisa adaptar botas e itens situacionais conforme o time adversário",
+      "Adapte itens situacionais e posicionamento conforme a composição inimiga",
       "Vulnerável quando fica fora de posição ou sem os feitiços prontos"
     ],
     "spells": [
       "flash",
-      "barreira"
+      "incendiar"
     ],
-    "boots": "grevas_vorazes",
+    "boots": "botas_lucidez",
     "enchantment": "enc_estase",
     "coreItems": [
-      "yun_tal",
-      "gume_infinito",
-      "canhao_fumegante",
-      "lembrete_mortal",
+      "muramana",
+      "lamina_youmuu",
+      "eclipse",
+      "serracao_serylda",
       "anjo_guardiao"
     ],
     "situationalItems": [
       {
-        "itemId": "mandibula_malmortius",
-        "reason": "Proteção contra magos fortes."
+        "itemId": "limiar_noite",
+        "reason": "Escudo de feitiço para entrar com o martelo seguro."
       },
       {
-        "itemId": "bencao_mikael",
-        "reason": "Para limpar atordoamentos perigosos."
+        "itemId": "presa_serpente",
+        "reason": "Anula escudos com o poke EQ."
+      },
+      {
+        "itemId": "mandibula_malmortius",
+        "reason": "Proteção contra burst mágico."
       }
     ],
     "runes": {
-      "keystone": "ritmo_fatal",
+      "keystone": "impeto_gradual",
       "primary": [
+        "impacto_repentino",
         "brutal",
-        "lenda_espontaneidade",
         "golpe_misericordia"
       ],
-      "secondary": "triunfo"
+      "secondary": "faixa_mana"
     },
     "skills": [
       {
@@ -7449,10 +7589,10 @@ export const FULL_ROSTER: ChampionGuide[] = [
         "phase": "Fim de jogo",
         "timeRange": "12+ min",
         "title": "Executar sua função na luta",
-        "tip": "Use Canhão de Mercúrio / Martelo de Mercúrio no momento certo junto da sua equipe e ative o encantamento da bota para sobreviver."
+        "tip": "Use Canhão de Mercúrio / Martelo de Mercúrio no momento certo junto da sua equipe e use seus itens defensivos e posicionamento para sobreviver."
       }
     ],
-    "patchNote": "Build atualizada para o Patch 7.3 (Wild Rift)."
+    "patchNote": "Build e runas revisadas para máxima sinergia no Patch 7.3 (Wild Rift)."
   },
   {
     "id": "jhin",
@@ -7460,7 +7600,7 @@ export const FULL_ROSTER: ChampionGuide[] = [
     "title": "O Virtuoso",
     "lane": "dragao",
     "tier": "A",
-    "roleClass": "Atirador de Habilidade",
+    "roleClass": "Atirador · Explosão",
     "damageType": "Físico",
     "difficulty": "Média",
     "winRate": 50.8,
@@ -7472,42 +7612,46 @@ export const FULL_ROSTER: ChampionGuide[] = [
     "accentTo": "#E6B34B",
     "summary": "Jhin (O Virtuoso) atua como atirador de habilidade no Wild Rift. Use a build recomendada abaixo para extrair o máximo do campeão no meta do Patch 7.3.",
     "strengths": [
-      "Boa presença como atirador de habilidade nas lutas de objetivo",
+      "Boa presença como atirador · explosão nas lutas de objetivo",
       "Build otimizada com foco em dano físico e consistência",
       "Sinergia forte com escolhas S+ do Patch 7.3"
     ],
     "weaknesses": [
-      "Precisa adaptar botas e itens situacionais conforme o time adversário",
+      "Adapte itens situacionais e posicionamento conforme a composição inimiga",
       "Vulnerável quando fica fora de posição ou sem os feitiços prontos"
     ],
     "spells": [
       "flash",
-      "barreira"
+      "curar"
     ],
     "boots": "botas_lucidez",
     "enchantment": "enc_estase",
     "coreItems": [
-      "colhedor_essencia",
-      "muramana",
-      "forca_trindade",
-      "serracao_serylda",
+      "a_coletora",
+      "gume_infinito",
+      "canhao_fumegante",
+      "lembrete_mortal",
       "anjo_guardiao"
     ],
     "situationalItems": [
       {
-        "itemId": "lembrete_mortal",
-        "reason": "Contra curas e tanques com armadura."
+        "itemId": "lembranca_dominik",
+        "reason": "Mais dano contra tanques de armadura alta."
       },
       {
-        "itemId": "mandibula_malmortius",
-        "reason": "Contra dano mágico explosivo."
+        "itemId": "lamina_youmuu",
+        "reason": "Mobilidade para acompanhar lutas e ultar."
+      },
+      {
+        "itemId": "arco_escudo_imortal",
+        "reason": "Proteção extra contra dive."
       }
     ],
     "runes": {
-      "keystone": "primeiro_ataque",
+      "keystone": "agilidade_pes",
       "primary": [
         "brutal",
-        "lenda_espontaneidade",
+        "tempestade_crescente",
         "golpe_misericordia"
       ],
       "secondary": "faixa_mana"
@@ -7621,10 +7765,10 @@ export const FULL_ROSTER: ChampionGuide[] = [
         "phase": "Fim de jogo",
         "timeRange": "12+ min",
         "title": "Executar sua função na luta",
-        "tip": "Use Aclamação no momento certo junto da sua equipe e ative o encantamento da bota para sobreviver."
+        "tip": "Use Aclamação no momento certo junto da sua equipe e use seus itens defensivos e posicionamento para sobreviver."
       }
     ],
-    "patchNote": "Build atualizada para o Patch 7.3 (Wild Rift)."
+    "patchNote": "Build e runas revisadas para máxima sinergia no Patch 7.3 (Wild Rift)."
   },
   {
     "id": "jinx",
@@ -7632,7 +7776,7 @@ export const FULL_ROSTER: ChampionGuide[] = [
     "title": "O Gatilho Desenfreado",
     "lane": "dragao",
     "tier": "S",
-    "roleClass": "Atirador de Crítico",
+    "roleClass": "Atirador · Hiper-carry",
     "damageType": "Físico",
     "difficulty": "Média",
     "winRate": 52.7,
@@ -7644,35 +7788,39 @@ export const FULL_ROSTER: ChampionGuide[] = [
     "accentTo": "#EC4899",
     "summary": "Jinx (O Gatilho Desenfreado) atua como atirador de crítico no Wild Rift. Use a build recomendada abaixo para extrair o máximo do campeão no meta do Patch 7.3.",
     "strengths": [
-      "Boa presença como atirador de crítico nas lutas de objetivo",
+      "Boa presença como atirador · hiper-carry nas lutas de objetivo",
       "Build otimizada com foco em dano físico e consistência",
       "Sinergia forte com escolhas S+ do Patch 7.3"
     ],
     "weaknesses": [
-      "Precisa adaptar botas e itens situacionais conforme o time adversário",
+      "Adapte itens situacionais e posicionamento conforme a composição inimiga",
       "Vulnerável quando fica fora de posição ou sem os feitiços prontos"
     ],
     "spells": [
       "flash",
-      "barreira"
+      "curar"
     ],
     "boots": "grevas_vorazes",
     "enchantment": "enc_estase",
     "coreItems": [
-      "yun_tal",
+      "sedenta_sangue",
+      "faca_statikk",
+      "furacao_runaan",
       "gume_infinito",
-      "canhao_fumegante",
-      "lembrete_mortal",
-      "anjo_guardiao"
+      "lembrete_mortal"
     ],
     "situationalItems": [
       {
-        "itemId": "mandibula_malmortius",
-        "reason": "Proteção contra magos fortes."
+        "itemId": "canhao_fumegante",
+        "reason": "Ainda mais alcance seguro para foguetes."
       },
       {
-        "itemId": "bencao_mikael",
-        "reason": "Para limpar atordoamentos perigosos."
+        "itemId": "anjo_guardiao",
+        "reason": "Evita perder a luta por um único abate."
+      },
+      {
+        "itemId": "arco_escudo_imortal",
+        "reason": "Escudo contra assassinos."
       }
     ],
     "runes": {
@@ -7682,7 +7830,7 @@ export const FULL_ROSTER: ChampionGuide[] = [
         "lenda_espontaneidade",
         "golpe_misericordia"
       ],
-      "secondary": "triunfo"
+      "secondary": "osso_revestido"
     },
     "skills": [
       {
@@ -7793,10 +7941,10 @@ export const FULL_ROSTER: ChampionGuide[] = [
         "phase": "Fim de jogo",
         "timeRange": "12+ min",
         "title": "Executar sua função na luta",
-        "tip": "Use Super Mega Míssil da Morte! no momento certo junto da sua equipe e ative o encantamento da bota para sobreviver."
+        "tip": "Use Super Mega Míssil da Morte! no momento certo junto da sua equipe e use seus itens defensivos e posicionamento para sobreviver."
       }
     ],
-    "patchNote": "Build atualizada para o Patch 7.3 (Wild Rift)."
+    "patchNote": "Build e runas revisadas para máxima sinergia no Patch 7.3 (Wild Rift)."
   },
   {
     "id": "ksante",
@@ -7804,7 +7952,7 @@ export const FULL_ROSTER: ChampionGuide[] = [
     "title": "O Orgulho de Nazumah.",
     "lane": "barao",
     "tier": "S",
-    "roleClass": "Tanque · Linha de frente",
+    "roleClass": "Tanque · Duelista",
     "damageType": "Físico",
     "difficulty": "Difícil",
     "winRate": 52.4,
@@ -7816,45 +7964,49 @@ export const FULL_ROSTER: ChampionGuide[] = [
     "accentTo": "#34D399",
     "summary": "K'Sante (O Orgulho de Nazumah.) atua como tanque · linha de frente no Wild Rift. Use a build recomendada abaixo para extrair o máximo do campeão no meta do Patch 7.3.",
     "strengths": [
-      "Boa presença como tanque · linha de frente nas lutas de objetivo",
+      "Boa presença como tanque · duelista nas lutas de objetivo",
       "Build otimizada com foco em dano físico e consistência",
       "Sinergia forte com escolhas S+ do Patch 7.3"
     ],
     "weaknesses": [
-      "Precisa adaptar botas e itens situacionais conforme o time adversário",
+      "Adapte itens situacionais e posicionamento conforme a composição inimiga",
       "Vulnerável quando fica fora de posição ou sem os feitiços prontos"
     ],
     "spells": [
       "flash",
-      "incendiar"
+      "fantasma"
     ],
     "boots": "botas_aco",
     "enchantment": "enc_gargolitica",
     "coreItems": [
-      "egide_fogo",
-      "coracao_aco",
+      "manopla_glacinata",
       "armadura_espinhos",
+      "desespero_infinito",
       "forca_natureza",
-      "couraca_defunto"
+      "jak_sho"
     ],
     "situationalItems": [
       {
         "itemId": "pressagio_randuin",
-        "reason": "Contra times com muito dano crítico."
+        "reason": "Ótimo contra atiradores de crítico."
       },
       {
-        "itemId": "semelhança_espiritual",
-        "reason": "Melhora curas e escudos recebidos."
+        "itemId": "rookern_kaenic",
+        "reason": "Escudo gigante contra magos de explosão."
+      },
+      {
+        "itemId": "armadura_warmog",
+        "reason": "Regeneração fora de combate."
       }
     ],
     "runes": {
-      "keystone": "soberano_gelo",
+      "keystone": "aperto_mortos",
       "primary": [
+        "demolir",
         "ventos_revigorantes",
-        "perseveranca",
         "crescimento_excessivo"
       ],
-      "secondary": "demolir"
+      "secondary": "inabalavel"
     },
     "skills": [
       {
@@ -7965,10 +8117,10 @@ export const FULL_ROSTER: ChampionGuide[] = [
         "phase": "Fim de jogo",
         "timeRange": "12+ min",
         "title": "Executar sua função na luta",
-        "tip": "Use Forma Irrestrita no momento certo junto da sua equipe e ative o encantamento da bota para sobreviver."
+        "tip": "Use Forma Irrestrita no momento certo junto da sua equipe e use seus itens defensivos e posicionamento para sobreviver."
       }
     ],
-    "patchNote": "Build atualizada para o Patch 7.3 (Wild Rift)."
+    "patchNote": "Build e runas revisadas para máxima sinergia no Patch 7.3 (Wild Rift)."
   },
   {
     "id": "kai_sa",
@@ -7976,8 +8128,8 @@ export const FULL_ROSTER: ChampionGuide[] = [
     "title": "A Filha do Vazio",
     "lane": "dragao",
     "tier": "S",
-    "roleClass": "Atirador de Crítico",
-    "damageType": "Físico",
+    "roleClass": "Atirador · Híbrido",
+    "damageType": "Misto",
     "difficulty": "Média",
     "winRate": 52.2,
     "pickRate": 10.4,
@@ -7988,35 +8140,39 @@ export const FULL_ROSTER: ChampionGuide[] = [
     "accentTo": "#EC4899",
     "summary": "Kai'Sa (A Filha do Vazio) atua como atirador de crítico no Wild Rift. Use a build recomendada abaixo para extrair o máximo do campeão no meta do Patch 7.3.",
     "strengths": [
-      "Boa presença como atirador de crítico nas lutas de objetivo",
-      "Build otimizada com foco em dano físico e consistência",
+      "Boa presença como atirador · híbrido nas lutas de objetivo",
+      "Build otimizada com foco em dano misto e consistência",
       "Sinergia forte com escolhas S+ do Patch 7.3"
     ],
     "weaknesses": [
-      "Precisa adaptar botas e itens situacionais conforme o time adversário",
+      "Adapte itens situacionais e posicionamento conforme a composição inimiga",
       "Vulnerável quando fica fora de posição ou sem os feitiços prontos"
     ],
     "spells": [
       "flash",
-      "barreira"
+      "curar"
     ],
     "boots": "grevas_vorazes",
     "enchantment": "enc_estase",
     "coreItems": [
-      "yun_tal",
-      "gume_infinito",
-      "canhao_fumegante",
-      "lembrete_mortal",
+      "mata_craquens",
+      "lamina_guinsoo",
+      "dente_nashor",
+      "terminus",
       "anjo_guardiao"
     ],
     "situationalItems": [
       {
-        "itemId": "mandibula_malmortius",
-        "reason": "Proteção contra magos fortes."
+        "itemId": "a_coletora",
+        "reason": "Versão crítico explosiva contra alvos frágeis."
       },
       {
-        "itemId": "bencao_mikael",
-        "reason": "Para limpar atordoamentos perigosos."
+        "itemId": "ampulheta_zhonya",
+        "reason": "Sobrevive ao mergulhar com o Ultimate."
+      },
+      {
+        "itemId": "lembrete_mortal",
+        "reason": "Corta-cura contra curandeiros."
       }
     ],
     "runes": {
@@ -8026,7 +8182,7 @@ export const FULL_ROSTER: ChampionGuide[] = [
         "lenda_espontaneidade",
         "golpe_misericordia"
       ],
-      "secondary": "triunfo"
+      "secondary": "osso_revestido"
     },
     "skills": [
       {
@@ -8137,10 +8293,10 @@ export const FULL_ROSTER: ChampionGuide[] = [
         "phase": "Fim de jogo",
         "timeRange": "12+ min",
         "title": "Executar sua função na luta",
-        "tip": "Use Instinto Assassino no momento certo junto da sua equipe e ative o encantamento da bota para sobreviver."
+        "tip": "Use Instinto Assassino no momento certo junto da sua equipe e use seus itens defensivos e posicionamento para sobreviver."
       }
     ],
-    "patchNote": "Build atualizada para o Patch 7.3 (Wild Rift)."
+    "patchNote": "Build e runas revisadas para máxima sinergia no Patch 7.3 (Wild Rift)."
   },
   {
     "id": "kalista",
@@ -8148,7 +8304,7 @@ export const FULL_ROSTER: ChampionGuide[] = [
     "title": "A Lança da Vingança",
     "lane": "dragao",
     "tier": "A",
-    "roleClass": "Atirador de Crítico",
+    "roleClass": "Atirador · Mobilidade",
     "damageType": "Físico",
     "difficulty": "Média",
     "winRate": 50.3,
@@ -8160,45 +8316,49 @@ export const FULL_ROSTER: ChampionGuide[] = [
     "accentTo": "#EC4899",
     "summary": "Kalista (A Lança da Vingança) atua como atirador de crítico no Wild Rift. Use a build recomendada abaixo para extrair o máximo do campeão no meta do Patch 7.3.",
     "strengths": [
-      "Boa presença como atirador de crítico nas lutas de objetivo",
+      "Boa presença como atirador · mobilidade nas lutas de objetivo",
       "Build otimizada com foco em dano físico e consistência",
       "Sinergia forte com escolhas S+ do Patch 7.3"
     ],
     "weaknesses": [
-      "Precisa adaptar botas e itens situacionais conforme o time adversário",
+      "Adapte itens situacionais e posicionamento conforme a composição inimiga",
       "Vulnerável quando fica fora de posição ou sem os feitiços prontos"
     ],
     "spells": [
       "flash",
-      "barreira"
+      "curar"
     ],
     "boots": "grevas_vorazes",
     "enchantment": "enc_estase",
     "coreItems": [
-      "yun_tal",
-      "gume_infinito",
-      "canhao_fumegante",
-      "lembrete_mortal",
+      "espada_rei_destruido",
+      "lamina_guinsoo",
+      "furacao_runaan",
+      "terminus",
       "anjo_guardiao"
     ],
     "situationalItems": [
       {
-        "itemId": "mandibula_malmortius",
-        "reason": "Proteção contra magos fortes."
+        "itemId": "limite_razao",
+        "reason": "RM e velocidade de ataque contra magos."
       },
       {
-        "itemId": "bencao_mikael",
-        "reason": "Para limpar atordoamentos perigosos."
+        "itemId": "sedenta_sangue",
+        "reason": "Mais sustain em lutas longas."
+      },
+      {
+        "itemId": "lembrete_mortal",
+        "reason": "Corta-cura essencial."
       }
     ],
     "runes": {
       "keystone": "ritmo_fatal",
       "primary": [
-        "brutal",
+        "triunfo",
         "lenda_espontaneidade",
         "golpe_misericordia"
       ],
-      "secondary": "triunfo"
+      "secondary": "osso_revestido"
     },
     "skills": [
       {
@@ -8309,10 +8469,10 @@ export const FULL_ROSTER: ChampionGuide[] = [
         "phase": "Fim de jogo",
         "timeRange": "12+ min",
         "title": "Executar sua função na luta",
-        "tip": "Use Chamado do Destino no momento certo junto da sua equipe e ative o encantamento da bota para sobreviver."
+        "tip": "Use Chamado do Destino no momento certo junto da sua equipe e use seus itens defensivos e posicionamento para sobreviver."
       }
     ],
-    "patchNote": "Build atualizada para o Patch 7.3 (Wild Rift)."
+    "patchNote": "Build e runas revisadas para máxima sinergia no Patch 7.3 (Wild Rift)."
   },
   {
     "id": "karma",
@@ -8321,7 +8481,7 @@ export const FULL_ROSTER: ChampionGuide[] = [
     "lane": "suporte",
     "secondaryLane": "meio",
     "tier": "S",
-    "roleClass": "Encantador · Proteção",
+    "roleClass": "Suporte · Escudo / Poke",
     "damageType": "Mágico",
     "difficulty": "Média",
     "winRate": 52.8,
@@ -8333,12 +8493,12 @@ export const FULL_ROSTER: ChampionGuide[] = [
     "accentTo": "#C084FC",
     "summary": "Karma (A Iluminada) atua como encantador · proteção no Wild Rift. Use a build recomendada abaixo para extrair o máximo do campeão no meta do Patch 7.3.",
     "strengths": [
-      "Boa presença como encantador · proteção nas lutas de objetivo",
+      "Boa presença como suporte · escudo / poke nas lutas de objetivo",
       "Build otimizada com foco em dano mágico e consistência",
       "Sinergia forte com escolhas S+ do Patch 7.3"
     ],
     "weaknesses": [
-      "Precisa adaptar botas e itens situacionais conforme o time adversário",
+      "Adapte itens situacionais e posicionamento conforme a composição inimiga",
       "Vulnerável quando fica fora de posição ou sem os feitiços prontos"
     ],
     "spells": [
@@ -8349,29 +8509,33 @@ export const FULL_ROSTER: ChampionGuide[] = [
     "enchantment": "enc_medalhao",
     "coreItems": [
       "eco_harmonico",
-      "turibulo_ardente",
       "cajado_agua_fluida",
-      "promessa_protetor",
-      "veu_banshee"
+      "turibulo_ardente",
+      "mandato_imperial",
+      "nucleo_aurora"
     ],
     "situationalItems": [
       {
-        "itemId": "morellonomicon",
-        "reason": "Corta-cura quando o inimigo regenera muita vida."
+        "itemId": "redencao",
+        "reason": "Cura em área forte junto com o E fortalecido."
       },
       {
-        "itemId": "ampulheta_zhonya",
-        "reason": "Proteção contra assassinos focando você."
+        "itemId": "bencao_mikael",
+        "reason": "Salva carregadores de CC pesado."
+      },
+      {
+        "itemId": "morellonomicon",
+        "reason": "Corta-cura fácil no Q."
       }
     ],
     "runes": {
       "keystone": "aery",
       "primary": [
-        "chamuscar",
-        "fonte_vida",
-        "transcendencia"
+        "faixa_mana",
+        "transcendencia",
+        "chamuscar"
       ],
-      "secondary": "faixa_mana"
+      "secondary": "revitalizar"
     },
     "skills": [
       {
@@ -8482,10 +8646,10 @@ export const FULL_ROSTER: ChampionGuide[] = [
         "phase": "Fim de jogo",
         "timeRange": "12+ min",
         "title": "Executar sua função na luta",
-        "tip": "Use Mantra no momento certo junto da sua equipe e ative o encantamento da bota para sobreviver."
+        "tip": "Use Mantra no momento certo junto da sua equipe e use seus itens defensivos e posicionamento para sobreviver."
       }
     ],
-    "patchNote": "Build atualizada para o Patch 7.3 (Wild Rift)."
+    "patchNote": "Build e runas revisadas para máxima sinergia no Patch 7.3 (Wild Rift)."
   },
   {
     "id": "kassadin",
@@ -8493,7 +8657,7 @@ export const FULL_ROSTER: ChampionGuide[] = [
     "title": "O Andarilho do Vazio",
     "lane": "meio",
     "tier": "S",
-    "roleClass": "Assassino Mágico",
+    "roleClass": "Assassino Mágico · Escala",
     "damageType": "Mágico",
     "difficulty": "Difícil",
     "winRate": 52,
@@ -8505,12 +8669,12 @@ export const FULL_ROSTER: ChampionGuide[] = [
     "accentTo": "#818CF8",
     "summary": "Kassadin (O Andarilho do Vazio) atua como assassino mágico no Wild Rift. Use a build recomendada abaixo para extrair o máximo do campeão no meta do Patch 7.3.",
     "strengths": [
-      "Boa presença como assassino mágico nas lutas de objetivo",
+      "Boa presença como assassino mágico · escala nas lutas de objetivo",
       "Build otimizada com foco em dano mágico e consistência",
       "Sinergia forte com escolhas S+ do Patch 7.3"
     ],
     "weaknesses": [
-      "Precisa adaptar botas e itens situacionais conforme o time adversário",
+      "Adapte itens situacionais e posicionamento conforme a composição inimiga",
       "Vulnerável quando fica fora de posição ou sem os feitiços prontos"
     ],
     "spells": [
@@ -8520,30 +8684,34 @@ export const FULL_ROSTER: ChampionGuide[] = [
     "boots": "botas_mana",
     "enchantment": "enc_estase",
     "coreItems": [
-      "orbe_infinito",
-      "eco_luden",
+      "bastao_eras",
+      "cajado_arcanjo",
       "rabadon",
-      "veu_banshee",
-      "liandry"
+      "perdicao_lich",
+      "cajado_vazio"
     ],
     "situationalItems": [
       {
-        "itemId": "morellonomicon",
-        "reason": "Para cortar cura inimiga."
+        "itemId": "maleficencia",
+        "reason": "Excelente sinergia com os saltos curtos do R."
       },
       {
-        "itemId": "criafendas",
-        "reason": "Contra times mais resistentes."
+        "itemId": "ampulheta_zhonya",
+        "reason": "Permite entrar fundo e ganhar tempo para outro R."
+      },
+      {
+        "itemId": "orbe_infinito",
+        "reason": "Aumenta a execução em alvos frágeis."
       }
     ],
     "runes": {
-      "keystone": "eletrocutar",
+      "keystone": "primeiro_ataque",
       "primary": [
         "impacto_repentino",
-        "chamuscar",
-        "golpe_misericordia"
+        "faixa_mana",
+        "transcendencia"
       ],
-      "secondary": "triunfo"
+      "secondary": "tempestade_crescente"
     },
     "skills": [
       {
@@ -8654,10 +8822,10 @@ export const FULL_ROSTER: ChampionGuide[] = [
         "phase": "Fim de jogo",
         "timeRange": "12+ min",
         "title": "Executar sua função na luta",
-        "tip": "Use Caminhar na Fenda no momento certo junto da sua equipe e ative o encantamento da bota para sobreviver."
+        "tip": "Use Caminhar na Fenda no momento certo junto da sua equipe e use seus itens defensivos e posicionamento para sobreviver."
       }
     ],
-    "patchNote": "Build atualizada para o Patch 7.3 (Wild Rift)."
+    "patchNote": "Build e runas revisadas para máxima sinergia no Patch 7.3 (Wild Rift)."
   },
   {
     "id": "katarina",
@@ -8665,7 +8833,7 @@ export const FULL_ROSTER: ChampionGuide[] = [
     "title": "A Lâmina Sinistra",
     "lane": "meio",
     "tier": "A",
-    "roleClass": "Assassino Mágico",
+    "roleClass": "Assassino Mágico · Resets",
     "damageType": "Mágico",
     "difficulty": "Difícil",
     "winRate": 51.1,
@@ -8677,12 +8845,12 @@ export const FULL_ROSTER: ChampionGuide[] = [
     "accentTo": "#818CF8",
     "summary": "Katarina (A Lâmina Sinistra) atua como assassino mágico no Wild Rift. Use a build recomendada abaixo para extrair o máximo do campeão no meta do Patch 7.3.",
     "strengths": [
-      "Boa presença como assassino mágico nas lutas de objetivo",
+      "Boa presença como assassino mágico · resets nas lutas de objetivo",
       "Build otimizada com foco em dano mágico e consistência",
       "Sinergia forte com escolhas S+ do Patch 7.3"
     ],
     "weaknesses": [
-      "Precisa adaptar botas e itens situacionais conforme o time adversário",
+      "Adapte itens situacionais e posicionamento conforme a composição inimiga",
       "Vulnerável quando fica fora de posição ou sem os feitiços prontos"
     ],
     "spells": [
@@ -8693,26 +8861,30 @@ export const FULL_ROSTER: ChampionGuide[] = [
     "enchantment": "enc_estase",
     "coreItems": [
       "orbe_infinito",
-      "eco_luden",
+      "perdicao_lich",
       "rabadon",
-      "veu_banshee",
-      "liandry"
+      "dente_nashor",
+      "cajado_vazio"
     ],
     "situationalItems": [
       {
-        "itemId": "morellonomicon",
-        "reason": "Para cortar cura inimiga."
+        "itemId": "criafendas",
+        "reason": "Sustentação forte contra times mais resistentes."
       },
       {
-        "itemId": "criafendas",
-        "reason": "Contra times mais resistentes."
+        "itemId": "ampulheta_zhonya",
+        "reason": "Espera resets ou tempo do time sem morrer."
+      },
+      {
+        "itemId": "morellonomicon",
+        "reason": "Corta-cura somado ao do Ultimate."
       }
     ],
     "runes": {
       "keystone": "eletrocutar",
       "primary": [
         "impacto_repentino",
-        "chamuscar",
+        "globos_oculares",
         "golpe_misericordia"
       ],
       "secondary": "triunfo"
@@ -8826,10 +8998,10 @@ export const FULL_ROSTER: ChampionGuide[] = [
         "phase": "Fim de jogo",
         "timeRange": "12+ min",
         "title": "Executar sua função na luta",
-        "tip": "Use Lótus da Morte no momento certo junto da sua equipe e ative o encantamento da bota para sobreviver."
+        "tip": "Use Lótus da Morte no momento certo junto da sua equipe e use seus itens defensivos e posicionamento para sobreviver."
       }
     ],
-    "patchNote": "Build atualizada para o Patch 7.3 (Wild Rift)."
+    "patchNote": "Build e runas revisadas para máxima sinergia no Patch 7.3 (Wild Rift)."
   },
   {
     "id": "kayle",
@@ -8838,8 +9010,8 @@ export const FULL_ROSTER: ChampionGuide[] = [
     "lane": "barao",
     "secondaryLane": "meio",
     "tier": "A",
-    "roleClass": "Atirador de Crítico",
-    "damageType": "Físico",
+    "roleClass": "Hiper-carry Mágico",
+    "damageType": "Misto",
     "difficulty": "Média",
     "winRate": 50.3,
     "pickRate": 5.1,
@@ -8850,45 +9022,49 @@ export const FULL_ROSTER: ChampionGuide[] = [
     "accentTo": "#EC4899",
     "summary": "Kayle (A Justa) atua como atirador de crítico no Wild Rift. Use a build recomendada abaixo para extrair o máximo do campeão no meta do Patch 7.3.",
     "strengths": [
-      "Boa presença como atirador de crítico nas lutas de objetivo",
-      "Build otimizada com foco em dano físico e consistência",
+      "Boa presença como hiper-carry mágico nas lutas de objetivo",
+      "Build otimizada com foco em dano misto e consistência",
       "Sinergia forte com escolhas S+ do Patch 7.3"
     ],
     "weaknesses": [
-      "Precisa adaptar botas e itens situacionais conforme o time adversário",
+      "Adapte itens situacionais e posicionamento conforme a composição inimiga",
       "Vulnerável quando fica fora de posição ou sem os feitiços prontos"
     ],
     "spells": [
       "flash",
-      "barreira"
+      "fantasma"
     ],
-    "boots": "grevas_vorazes",
+    "boots": "grevas_berserker",
     "enchantment": "enc_estase",
     "coreItems": [
-      "yun_tal",
-      "gume_infinito",
-      "canhao_fumegante",
-      "lembrete_mortal",
-      "anjo_guardiao"
+      "dente_nashor",
+      "criafendas",
+      "rabadon",
+      "perdicao_lich",
+      "cajado_vazio"
     ],
     "situationalItems": [
       {
-        "itemId": "mandibula_malmortius",
-        "reason": "Proteção contra magos fortes."
+        "itemId": "lamina_guinsoo",
+        "reason": "Ótima opção para derreter tanques."
       },
       {
-        "itemId": "bencao_mikael",
-        "reason": "Para limpar atordoamentos perigosos."
+        "itemId": "ampulheta_zhonya",
+        "reason": "Combina com a invulnerabilidade do R."
+      },
+      {
+        "itemId": "limite_razao",
+        "reason": "Velocidade e RM em rotas difíceis contra AP."
       }
     ],
     "runes": {
       "keystone": "ritmo_fatal",
       "primary": [
-        "brutal",
+        "triunfo",
         "lenda_espontaneidade",
         "golpe_misericordia"
       ],
-      "secondary": "triunfo"
+      "secondary": "tempestade_crescente"
     },
     "skills": [
       {
@@ -8999,10 +9175,10 @@ export const FULL_ROSTER: ChampionGuide[] = [
         "phase": "Fim de jogo",
         "timeRange": "12+ min",
         "title": "Executar sua função na luta",
-        "tip": "Use Sentença Divina no momento certo junto da sua equipe e ative o encantamento da bota para sobreviver."
+        "tip": "Use Sentença Divina no momento certo junto da sua equipe e use seus itens defensivos e posicionamento para sobreviver."
       }
     ],
-    "patchNote": "Build atualizada para o Patch 7.3 (Wild Rift)."
+    "patchNote": "Build e runas revisadas para máxima sinergia no Patch 7.3 (Wild Rift)."
   },
   {
     "id": "kayn",
@@ -9010,7 +9186,7 @@ export const FULL_ROSTER: ChampionGuide[] = [
     "title": "O Ceifador das Sombras",
     "lane": "selva",
     "tier": "S",
-    "roleClass": "Assassino Físico",
+    "roleClass": "Assassino / Lutador · Selva",
     "damageType": "Físico",
     "difficulty": "Difícil",
     "winRate": 52.2,
@@ -9022,45 +9198,49 @@ export const FULL_ROSTER: ChampionGuide[] = [
     "accentTo": "#F59E0B",
     "summary": "Kayn (O Ceifador das Sombras) atua como assassino físico no Wild Rift. Use a build recomendada abaixo para extrair o máximo do campeão no meta do Patch 7.3.",
     "strengths": [
-      "Boa presença como assassino físico nas lutas de objetivo",
+      "Boa presença como assassino / lutador · selva nas lutas de objetivo",
       "Build otimizada com foco em dano físico e consistência",
       "Sinergia forte com escolhas S+ do Patch 7.3"
     ],
     "weaknesses": [
-      "Precisa adaptar botas e itens situacionais conforme o time adversário",
+      "Adapte itens situacionais e posicionamento conforme a composição inimiga",
       "Vulnerável quando fica fora de posição ou sem os feitiços prontos"
     ],
     "spells": [
       "flash",
       "golpear"
     ],
-    "boots": "botas_dinamismo",
+    "boots": "botas_lucidez",
     "enchantment": "enc_protobelt",
     "coreItems": [
       "lamina_youmuu",
       "eclipse",
+      "cutelo_negro",
       "serracao_serylda",
-      "danca_morte",
       "anjo_guardiao"
     ],
     "situationalItems": [
       {
-        "itemId": "mandibula_malmortius",
-        "reason": "Contra magos que explodem rápido."
+        "itemId": "danca_morte",
+        "reason": "Ideal na forma Rhaast (Vermelho) contra tanques."
       },
       {
-        "itemId": "lembrete_mortal",
-        "reason": "Contra times com muita cura."
+        "itemId": "sinal_sterak",
+        "reason": "Segura foco pesado nas lutas em grupo."
+      },
+      {
+        "itemId": "limiar_noite",
+        "reason": "Escudo para a forma Assassino das Sombras (Azul)."
       }
     ],
     "runes": {
-      "keystone": "eletrocutar",
+      "keystone": "conquistador",
       "primary": [
         "impacto_repentino",
-        "brutal",
-        "golpe_misericordia"
+        "triunfo",
+        "ate_morte"
       ],
-      "secondary": "triunfo"
+      "secondary": "lenda_aceleracao"
     },
     "skills": [
       {
@@ -9171,10 +9351,10 @@ export const FULL_ROSTER: ChampionGuide[] = [
         "phase": "Fim de jogo",
         "timeRange": "12+ min",
         "title": "Executar sua função na luta",
-        "tip": "Use Transgressão do Umbral no momento certo junto da sua equipe e ative o encantamento da bota para sobreviver."
+        "tip": "Use Transgressão do Umbral no momento certo junto da sua equipe e use seus itens defensivos e posicionamento para sobreviver."
       }
     ],
-    "patchNote": "Build atualizada para o Patch 7.3 (Wild Rift)."
+    "patchNote": "Build e runas revisadas para máxima sinergia no Patch 7.3 (Wild Rift)."
   },
   {
     "id": "kennen",
@@ -9183,7 +9363,7 @@ export const FULL_ROSTER: ChampionGuide[] = [
     "lane": "barao",
     "secondaryLane": "meio",
     "tier": "A",
-    "roleClass": "Mago de Controle",
+    "roleClass": "Mago · Iniciação em Área",
     "damageType": "Mágico",
     "difficulty": "Fácil",
     "winRate": 51,
@@ -9195,45 +9375,49 @@ export const FULL_ROSTER: ChampionGuide[] = [
     "accentTo": "#60A5FA",
     "summary": "Kennen (O Coração da Tempestade) atua como mago de controle no Wild Rift. Use a build recomendada abaixo para extrair o máximo do campeão no meta do Patch 7.3.",
     "strengths": [
-      "Boa presença como mago de controle nas lutas de objetivo",
+      "Boa presença como mago · iniciação em área nas lutas de objetivo",
       "Build otimizada com foco em dano mágico e consistência",
       "Sinergia forte com escolhas S+ do Patch 7.3"
     ],
     "weaknesses": [
-      "Precisa adaptar botas e itens situacionais conforme o time adversário",
+      "Adapte itens situacionais e posicionamento conforme a composição inimiga",
       "Vulnerável quando fica fora de posição ou sem os feitiços prontos"
     ],
     "spells": [
       "flash",
-      "barreira"
+      "incendiar"
     ],
     "boots": "botas_mana",
     "enchantment": "enc_estase",
     "coreItems": [
-      "eco_luden",
+      "cinturao_hextec",
       "orbe_infinito",
       "rabadon",
-      "liandry",
-      "veu_banshee"
+      "ampulheta_zhonya",
+      "cajado_vazio"
     ],
     "situationalItems": [
       {
-        "itemId": "morellonomicon",
-        "reason": "Corta-cura essencial contra sustentação."
+        "itemId": "liandry",
+        "reason": "Bom contra times com bastante vida."
       },
       {
-        "itemId": "cetro_rylai",
-        "reason": "Adiciona lentidão e vida extra."
+        "itemId": "morellonomicon",
+        "reason": "Corta-cura em área durante o Ultimate."
+      },
+      {
+        "itemId": "tormenta_tempestade",
+        "reason": "Explosão gigante em alvos frágeis."
       }
     ],
     "runes": {
       "keystone": "eletrocutar",
       "primary": [
-        "chamuscar",
-        "faixa_mana",
-        "transcendencia"
+        "impacto_repentino",
+        "globos_oculares",
+        "arcanista_axioma"
       ],
-      "secondary": "golpe_misericordia"
+      "secondary": "manto_nimbus"
     },
     "skills": [
       {
@@ -9344,10 +9528,10 @@ export const FULL_ROSTER: ChampionGuide[] = [
         "phase": "Fim de jogo",
         "timeRange": "12+ min",
         "title": "Executar sua função na luta",
-        "tip": "Use Turbilhão Cortante no momento certo junto da sua equipe e ative o encantamento da bota para sobreviver."
+        "tip": "Use Turbilhão Cortante no momento certo junto da sua equipe e use seus itens defensivos e posicionamento para sobreviver."
       }
     ],
-    "patchNote": "Build atualizada para o Patch 7.3 (Wild Rift)."
+    "patchNote": "Build e runas revisadas para máxima sinergia no Patch 7.3 (Wild Rift)."
   },
   {
     "id": "kha_zix",
@@ -9355,7 +9539,7 @@ export const FULL_ROSTER: ChampionGuide[] = [
     "title": "O Ceifador do Vazio",
     "lane": "selva",
     "tier": "S",
-    "roleClass": "Assassino Físico",
+    "roleClass": "Assassino · Isolamento",
     "damageType": "Físico",
     "difficulty": "Média",
     "winRate": 51.9,
@@ -9367,12 +9551,12 @@ export const FULL_ROSTER: ChampionGuide[] = [
     "accentTo": "#F59E0B",
     "summary": "Kha'Zix (O Ceifador do Vazio) atua como assassino físico no Wild Rift. Use a build recomendada abaixo para extrair o máximo do campeão no meta do Patch 7.3.",
     "strengths": [
-      "Boa presença como assassino físico nas lutas de objetivo",
+      "Boa presença como assassino · isolamento nas lutas de objetivo",
       "Build otimizada com foco em dano físico e consistência",
       "Sinergia forte com escolhas S+ do Patch 7.3"
     ],
     "weaknesses": [
-      "Precisa adaptar botas e itens situacionais conforme o time adversário",
+      "Adapte itens situacionais e posicionamento conforme a composição inimiga",
       "Vulnerável quando fica fora de posição ou sem os feitiços prontos"
     ],
     "spells": [
@@ -9383,29 +9567,33 @@ export const FULL_ROSTER: ChampionGuide[] = [
     "enchantment": "enc_protobelt",
     "coreItems": [
       "lamina_youmuu",
-      "eclipse",
+      "glaive_umbrial",
+      "crepusculo_draktharr",
       "serracao_serylda",
-      "danca_morte",
-      "anjo_guardiao"
+      "limiar_noite"
     ],
     "situationalItems": [
       {
-        "itemId": "mandibula_malmortius",
-        "reason": "Contra magos que explodem rápido."
+        "itemId": "presa_serpente",
+        "reason": "Essencial contra times com escudos."
       },
       {
-        "itemId": "lembrete_mortal",
-        "reason": "Contra times com muita cura."
+        "itemId": "arco_axioma",
+        "reason": "Mais Ultimates nas lutas de objetivo."
+      },
+      {
+        "itemId": "anjo_guardiao",
+        "reason": "Proteção para sair vivo após o abate."
       }
     ],
     "runes": {
-      "keystone": "eletrocutar",
+      "keystone": "primeiro_ataque",
       "primary": [
         "impacto_repentino",
-        "brutal",
+        "globos_oculares",
         "golpe_misericordia"
       ],
-      "secondary": "triunfo"
+      "secondary": "cacador_incansavel"
     },
     "skills": [
       {
@@ -9516,10 +9704,10 @@ export const FULL_ROSTER: ChampionGuide[] = [
         "phase": "Fim de jogo",
         "timeRange": "12+ min",
         "title": "Executar sua função na luta",
-        "tip": "Use Massacre do Vazio no momento certo junto da sua equipe e ative o encantamento da bota para sobreviver."
+        "tip": "Use Massacre do Vazio no momento certo junto da sua equipe e use seus itens defensivos e posicionamento para sobreviver."
       }
     ],
-    "patchNote": "Build atualizada para o Patch 7.3 (Wild Rift)."
+    "patchNote": "Build e runas revisadas para máxima sinergia no Patch 7.3 (Wild Rift)."
   },
   {
     "id": "kindred",
@@ -9527,7 +9715,7 @@ export const FULL_ROSTER: ChampionGuide[] = [
     "title": "Os Caçadores Eternos",
     "lane": "selva",
     "tier": "A",
-    "roleClass": "Atirador de Crítico",
+    "roleClass": "Atirador · Selva",
     "damageType": "Físico",
     "difficulty": "Fácil",
     "winRate": 50,
@@ -9539,12 +9727,12 @@ export const FULL_ROSTER: ChampionGuide[] = [
     "accentTo": "#EC4899",
     "summary": "Kindred (Os Caçadores Eternos) atua como atirador de crítico no Wild Rift. Use a build recomendada abaixo para extrair o máximo do campeão no meta do Patch 7.3.",
     "strengths": [
-      "Boa presença como atirador de crítico nas lutas de objetivo",
+      "Boa presença como atirador · selva nas lutas de objetivo",
       "Build otimizada com foco em dano físico e consistência",
       "Sinergia forte com escolhas S+ do Patch 7.3"
     ],
     "weaknesses": [
-      "Precisa adaptar botas e itens situacionais conforme o time adversário",
+      "Adapte itens situacionais e posicionamento conforme a composição inimiga",
       "Vulnerável quando fica fora de posição ou sem os feitiços prontos"
     ],
     "spells": [
@@ -9554,30 +9742,34 @@ export const FULL_ROSTER: ChampionGuide[] = [
     "boots": "grevas_vorazes",
     "enchantment": "enc_estase",
     "coreItems": [
-      "yun_tal",
+      "mata_craquens",
+      "furacao_runaan",
       "gume_infinito",
-      "canhao_fumegante",
       "lembrete_mortal",
       "anjo_guardiao"
     ],
     "situationalItems": [
       {
-        "itemId": "mandibula_malmortius",
-        "reason": "Proteção contra magos fortes."
+        "itemId": "limite_razao",
+        "reason": "Ótimo contra dano mágico e on-hit."
       },
       {
-        "itemId": "bencao_mikael",
-        "reason": "Para limpar atordoamentos perigosos."
+        "itemId": "dancarino_fantasma",
+        "reason": "Mais kiting e velocidade de ataque."
+      },
+      {
+        "itemId": "espada_rei_destruido",
+        "reason": "Sustentação contra tanques."
       }
     ],
     "runes": {
-      "keystone": "ritmo_fatal",
+      "keystone": "fortalecimento",
       "primary": [
-        "brutal",
+        "triunfo",
         "lenda_espontaneidade",
         "golpe_misericordia"
       ],
-      "secondary": "triunfo"
+      "secondary": "dilacerar"
     },
     "skills": [
       {
@@ -9688,10 +9880,10 @@ export const FULL_ROSTER: ChampionGuide[] = [
         "phase": "Fim de jogo",
         "timeRange": "12+ min",
         "title": "Executar sua função na luta",
-        "tip": "Use Refúgio da Ovelha no momento certo junto da sua equipe e ative o encantamento da bota para sobreviver."
+        "tip": "Use Refúgio da Ovelha no momento certo junto da sua equipe e use seus itens defensivos e posicionamento para sobreviver."
       }
     ],
-    "patchNote": "Build atualizada para o Patch 7.3 (Wild Rift)."
+    "patchNote": "Build e runas revisadas para máxima sinergia no Patch 7.3 (Wild Rift)."
   },
   {
     "id": "kog_maw",
@@ -9699,8 +9891,8 @@ export const FULL_ROSTER: ChampionGuide[] = [
     "title": "A Boca do Abismo",
     "lane": "dragao",
     "tier": "B",
-    "roleClass": "Atirador de Crítico",
-    "damageType": "Físico",
+    "roleClass": "Atirador · Hiper-carry",
+    "damageType": "Misto",
     "difficulty": "Média",
     "winRate": 49.1,
     "pickRate": 3.3,
@@ -9711,45 +9903,49 @@ export const FULL_ROSTER: ChampionGuide[] = [
     "accentTo": "#EC4899",
     "summary": "Kog'Maw (A Boca do Abismo) atua como atirador de crítico no Wild Rift. Use a build recomendada abaixo para extrair o máximo do campeão no meta do Patch 7.3.",
     "strengths": [
-      "Boa presença como atirador de crítico nas lutas de objetivo",
-      "Build otimizada com foco em dano físico e consistência",
+      "Boa presença como atirador · hiper-carry nas lutas de objetivo",
+      "Build otimizada com foco em dano misto e consistência",
       "Sinergia forte com escolhas S+ do Patch 7.3"
     ],
     "weaknesses": [
-      "Precisa adaptar botas e itens situacionais conforme o time adversário",
+      "Adapte itens situacionais e posicionamento conforme a composição inimiga",
       "Vulnerável quando fica fora de posição ou sem os feitiços prontos"
     ],
     "spells": [
       "flash",
-      "barreira"
+      "curar"
     ],
     "boots": "grevas_vorazes",
     "enchantment": "enc_estase",
     "coreItems": [
-      "yun_tal",
-      "gume_infinito",
-      "canhao_fumegante",
-      "lembrete_mortal",
-      "anjo_guardiao"
+      "espada_rei_destruido",
+      "lamina_guinsoo",
+      "furacao_runaan",
+      "limite_razao",
+      "terminus"
     ],
     "situationalItems": [
       {
-        "itemId": "mandibula_malmortius",
-        "reason": "Proteção contra magos fortes."
+        "itemId": "jak_sho",
+        "reason": "Defesa sólida já que não tem mobilidade."
       },
       {
-        "itemId": "bencao_mikael",
-        "reason": "Para limpar atordoamentos perigosos."
+        "itemId": "anjo_guardiao",
+        "reason": "Segunda chance contra assassinos."
+      },
+      {
+        "itemId": "pressagio_randuin",
+        "reason": "Evita morrer para críticos."
       }
     ],
     "runes": {
       "keystone": "ritmo_fatal",
       "primary": [
-        "brutal",
         "lenda_espontaneidade",
-        "golpe_misericordia"
+        "dilacerar",
+        "triunfo"
       ],
-      "secondary": "triunfo"
+      "secondary": "osso_revestido"
     },
     "skills": [
       {
@@ -9860,10 +10056,10 @@ export const FULL_ROSTER: ChampionGuide[] = [
         "phase": "Fim de jogo",
         "timeRange": "12+ min",
         "title": "Executar sua função na luta",
-        "tip": "Use Artilharia Viva no momento certo junto da sua equipe e ative o encantamento da bota para sobreviver."
+        "tip": "Use Artilharia Viva no momento certo junto da sua equipe e use seus itens defensivos e posicionamento para sobreviver."
       }
     ],
-    "patchNote": "Build atualizada para o Patch 7.3 (Wild Rift)."
+    "patchNote": "Build e runas revisadas para máxima sinergia no Patch 7.3 (Wild Rift)."
   },
   {
     "id": "lee_sin",
@@ -9871,7 +10067,7 @@ export const FULL_ROSTER: ChampionGuide[] = [
     "title": "O Monge Cego",
     "lane": "selva",
     "tier": "S+",
-    "roleClass": "Lutador · Duelo",
+    "roleClass": "Lutador · Mobilidade",
     "damageType": "Físico",
     "difficulty": "Média",
     "winRate": 54.3,
@@ -9883,49 +10079,49 @@ export const FULL_ROSTER: ChampionGuide[] = [
     "accentTo": "#E6B34B",
     "summary": "Lee Sin (O Monge Cego) atua como lutador · duelo no Wild Rift. Use a build recomendada abaixo para extrair o máximo do campeão no meta do Patch 7.3.",
     "strengths": [
-      "Boa presença como lutador · duelo nas lutas de objetivo",
+      "Boa presença como lutador · mobilidade nas lutas de objetivo",
       "Build otimizada com foco em dano físico e consistência",
       "Sinergia forte com escolhas S+ do Patch 7.3"
     ],
     "weaknesses": [
-      "Precisa adaptar botas e itens situacionais conforme o time adversário",
+      "Adapte itens situacionais e posicionamento conforme a composição inimiga",
       "Vulnerável quando fica fora de posição ou sem os feitiços prontos"
     ],
     "spells": [
       "flash",
       "golpear"
     ],
-    "boots": "botas_aco",
+    "boots": "botas_lucidez",
     "enchantment": "enc_gargolitica",
     "coreItems": [
-      "forca_trindade",
+      "eclipse",
       "cutelo_negro",
-      "sinal_sterak",
+      "ceu_dividido",
       "danca_morte",
       "anjo_guardiao"
     ],
     "situationalItems": [
       {
-        "itemId": "ruptor_divino",
-        "reason": "Melhor opção contra times com 2+ tanques."
+        "itemId": "lamina_youmuu",
+        "reason": "Excelente para snowball rápido no início."
       },
       {
-        "itemId": "forca_natureza",
-        "reason": "Defesa essencial contra dano mágico alto."
+        "itemId": "sinal_sterak",
+        "reason": "Mais sobrevivência ao entrar com Q+R."
       },
       {
-        "itemId": "armadura_espinhos",
-        "reason": "Contra atiradores rápidos e cura forte."
+        "itemId": "mandibula_malmortius",
+        "reason": "Proteção contra burst mágico."
       }
     ],
     "runes": {
       "keystone": "conquistador",
       "primary": [
-        "demolir",
-        "ventos_revigorantes",
-        "perseveranca"
+        "impacto_repentino",
+        "triunfo",
+        "golpe_misericordia"
       ],
-      "secondary": "triunfo"
+      "secondary": "lenda_aceleracao"
     },
     "skills": [
       {
@@ -10036,10 +10232,10 @@ export const FULL_ROSTER: ChampionGuide[] = [
         "phase": "Fim de jogo",
         "timeRange": "12+ min",
         "title": "Executar sua função na luta",
-        "tip": "Use Fúria do Dragão no momento certo junto da sua equipe e ative o encantamento da bota para sobreviver."
+        "tip": "Use Fúria do Dragão no momento certo junto da sua equipe e use seus itens defensivos e posicionamento para sobreviver."
       }
     ],
-    "patchNote": "Destaque S+ no meta atual do Patch 7.3."
+    "patchNote": "Build e runas revisadas para máxima sinergia no Patch 7.3 (Wild Rift)."
   },
   {
     "id": "leona",
@@ -10064,40 +10260,44 @@ export const FULL_ROSTER: ChampionGuide[] = [
       "Sinergia forte com escolhas S+ do Patch 7.3"
     ],
     "weaknesses": [
-      "Precisa adaptar botas e itens situacionais conforme o time adversário",
+      "Adapte itens situacionais e posicionamento conforme a composição inimiga",
       "Vulnerável quando fica fora de posição ou sem os feitiços prontos"
     ],
     "spells": [
       "flash",
       "incendiar"
     ],
-    "boots": "botas_lucidez",
+    "boots": "botas_aco",
     "enchantment": "enc_gargolitica",
     "coreItems": [
       "convergencia_zeke",
       "promessa_protetor",
-      "couraca_defunto",
       "armadura_espinhos",
-      "forca_natureza"
+      "forca_natureza",
+      "jak_sho"
     ],
     "situationalItems": [
       {
-        "itemId": "pressagio_randuin",
-        "reason": "Reduz dano de atiradores críticos."
+        "itemId": "couraca_defunto",
+        "reason": "Ótima velocidade para encaixar o E."
       },
       {
-        "itemId": "coracao_aco",
-        "reason": "Se quiser escalar muita vida máxima."
+        "itemId": "pressagio_randuin",
+        "reason": "Reduz dano crítico inimigo."
+      },
+      {
+        "itemId": "redencao",
+        "reason": "Utilidade forte em lutas pelo Dragão."
       }
     ],
     "runes": {
       "keystone": "soberano_gelo",
       "primary": [
-        "ataque_sequencia",
-        "fonte_vida",
+        "hexflash",
+        "coragem_colosso",
         "perseveranca"
       ],
-      "secondary": "hexflash"
+      "secondary": "fonte_vida"
     },
     "skills": [
       {
@@ -10208,10 +10408,10 @@ export const FULL_ROSTER: ChampionGuide[] = [
         "phase": "Fim de jogo",
         "timeRange": "12+ min",
         "title": "Executar sua função na luta",
-        "tip": "Use Labareda Solar no momento certo junto da sua equipe e ative o encantamento da bota para sobreviver."
+        "tip": "Use Labareda Solar no momento certo junto da sua equipe e use seus itens defensivos e posicionamento para sobreviver."
       }
     ],
-    "patchNote": "Destaque S+ no meta atual do Patch 7.3."
+    "patchNote": "Build e runas revisadas para máxima sinergia no Patch 7.3 (Wild Rift)."
   },
   {
     "id": "lillia",
@@ -10219,7 +10419,7 @@ export const FULL_ROSTER: ChampionGuide[] = [
     "title": "O Florir Receoso",
     "lane": "selva",
     "tier": "S",
-    "roleClass": "Lutador Mágico",
+    "roleClass": "Lutador Mágico · Selva",
     "damageType": "Mágico",
     "difficulty": "Difícil",
     "winRate": 52.2,
@@ -10231,43 +10431,47 @@ export const FULL_ROSTER: ChampionGuide[] = [
     "accentTo": "#14B8A6",
     "summary": "Lillia (O Florir Receoso) atua como lutador mágico no Wild Rift. Use a build recomendada abaixo para extrair o máximo do campeão no meta do Patch 7.3.",
     "strengths": [
-      "Boa presença como lutador mágico nas lutas de objetivo",
+      "Boa presença como lutador mágico · selva nas lutas de objetivo",
       "Build otimizada com foco em dano mágico e consistência",
       "Sinergia forte com escolhas S+ do Patch 7.3"
     ],
     "weaknesses": [
-      "Precisa adaptar botas e itens situacionais conforme o time adversário",
+      "Adapte itens situacionais e posicionamento conforme a composição inimiga",
       "Vulnerável quando fica fora de posição ou sem os feitiços prontos"
     ],
     "spells": [
       "flash",
       "golpear"
     ],
-    "boots": "botas_mana",
+    "boots": "botas_lucidez",
     "enchantment": "enc_estase",
     "coreItems": [
+      "liandry",
       "criafendas",
-      "dente_nashor",
-      "orbe_infinito",
+      "cetro_rylai",
       "rabadon",
-      "cetro_rylai"
+      "ampulheta_zhonya"
     ],
     "situationalItems": [
       {
-        "itemId": "morellonomicon",
-        "reason": "Se o inimigo curar muito."
+        "itemId": "impulso_cosmico",
+        "reason": "Deixa ainda mais rápida para caitar."
       },
       {
-        "itemId": "veu_banshee",
-        "reason": "Mais segurança contra explosões."
+        "itemId": "forca_natureza",
+        "reason": "Sobrevivência extra contra magos."
+      },
+      {
+        "itemId": "morellonomicon",
+        "reason": "Aplica corta-cura fácil com a passiva."
       }
     ],
     "runes": {
       "keystone": "conquistador",
       "primary": [
-        "impacto_repentino",
-        "brutal",
-        "golpe_misericordia"
+        "celeridade",
+        "tempestade_crescente",
+        "transcendencia"
       ],
       "secondary": "triunfo"
     },
@@ -10380,10 +10584,10 @@ export const FULL_ROSTER: ChampionGuide[] = [
         "phase": "Fim de jogo",
         "timeRange": "12+ min",
         "title": "Executar sua função na luta",
-        "tip": "Use Cadência de Ninar no momento certo junto da sua equipe e ative o encantamento da bota para sobreviver."
+        "tip": "Use Cadência de Ninar no momento certo junto da sua equipe e use seus itens defensivos e posicionamento para sobreviver."
       }
     ],
-    "patchNote": "Build atualizada para o Patch 7.3 (Wild Rift)."
+    "patchNote": "Build e runas revisadas para máxima sinergia no Patch 7.3 (Wild Rift)."
   },
   {
     "id": "lissandra",
@@ -10391,7 +10595,7 @@ export const FULL_ROSTER: ChampionGuide[] = [
     "title": "A Bruxa Gélida",
     "lane": "meio",
     "tier": "S+",
-    "roleClass": "Mago de Controle",
+    "roleClass": "Mago · Iniciação / Controle",
     "damageType": "Mágico",
     "difficulty": "Média",
     "winRate": 53.9,
@@ -10403,17 +10607,17 @@ export const FULL_ROSTER: ChampionGuide[] = [
     "accentTo": "#60A5FA",
     "summary": "Lissandra (A Bruxa Gélida) atua como mago de controle no Wild Rift. Use a build recomendada abaixo para extrair o máximo do campeão no meta do Patch 7.3.",
     "strengths": [
-      "Boa presença como mago de controle nas lutas de objetivo",
+      "Boa presença como mago · iniciação / controle nas lutas de objetivo",
       "Build otimizada com foco em dano mágico e consistência",
       "Sinergia forte com escolhas S+ do Patch 7.3"
     ],
     "weaknesses": [
-      "Precisa adaptar botas e itens situacionais conforme o time adversário",
+      "Adapte itens situacionais e posicionamento conforme a composição inimiga",
       "Vulnerável quando fica fora de posição ou sem os feitiços prontos"
     ],
     "spells": [
       "flash",
-      "barreira"
+      "incendiar"
     ],
     "boots": "botas_mana",
     "enchantment": "enc_estase",
@@ -10421,27 +10625,31 @@ export const FULL_ROSTER: ChampionGuide[] = [
       "eco_luden",
       "orbe_infinito",
       "rabadon",
-      "liandry",
-      "veu_banshee"
+      "ampulheta_zhonya",
+      "cajado_vazio"
     ],
     "situationalItems": [
       {
-        "itemId": "morellonomicon",
-        "reason": "Corta-cura essencial contra sustentação."
+        "itemId": "maleficencia",
+        "reason": "Mais ultimates e área de explosão."
       },
       {
-        "itemId": "cetro_rylai",
-        "reason": "Adiciona lentidão e vida extra."
+        "itemId": "veu_banshee",
+        "reason": "Evita ser interrompida ao entrar com o E."
+      },
+      {
+        "itemId": "morellonomicon",
+        "reason": "Corta-cura em lutas fechadas."
       }
     ],
     "runes": {
       "keystone": "eletrocutar",
       "primary": [
-        "chamuscar",
-        "faixa_mana",
-        "transcendencia"
+        "golpe_baixo",
+        "globos_oculares",
+        "arcanista_axioma"
       ],
-      "secondary": "golpe_misericordia"
+      "secondary": "transcendencia"
     },
     "skills": [
       {
@@ -10552,10 +10760,10 @@ export const FULL_ROSTER: ChampionGuide[] = [
         "phase": "Fim de jogo",
         "timeRange": "12+ min",
         "title": "Executar sua função na luta",
-        "tip": "Use Túmulo Congelado no momento certo junto da sua equipe e ative o encantamento da bota para sobreviver."
+        "tip": "Use Túmulo Congelado no momento certo junto da sua equipe e use seus itens defensivos e posicionamento para sobreviver."
       }
     ],
-    "patchNote": "Destaque S+ no meta atual do Patch 7.3."
+    "patchNote": "Build e runas revisadas para máxima sinergia no Patch 7.3 (Wild Rift)."
   },
   {
     "id": "lucian",
@@ -10564,7 +10772,7 @@ export const FULL_ROSTER: ChampionGuide[] = [
     "lane": "dragao",
     "secondaryLane": "meio",
     "tier": "S",
-    "roleClass": "Atirador de Habilidade",
+    "roleClass": "Atirador · Explosão",
     "damageType": "Físico",
     "difficulty": "Média",
     "winRate": 52.4,
@@ -10576,42 +10784,46 @@ export const FULL_ROSTER: ChampionGuide[] = [
     "accentTo": "#E6B34B",
     "summary": "Lucian (O Purificador) atua como atirador de habilidade no Wild Rift. Use a build recomendada abaixo para extrair o máximo do campeão no meta do Patch 7.3.",
     "strengths": [
-      "Boa presença como atirador de habilidade nas lutas de objetivo",
+      "Boa presença como atirador · explosão nas lutas de objetivo",
       "Build otimizada com foco em dano físico e consistência",
       "Sinergia forte com escolhas S+ do Patch 7.3"
     ],
     "weaknesses": [
-      "Precisa adaptar botas e itens situacionais conforme o time adversário",
+      "Adapte itens situacionais e posicionamento conforme a composição inimiga",
       "Vulnerável quando fica fora de posição ou sem os feitiços prontos"
     ],
     "spells": [
       "flash",
-      "barreira"
+      "curar"
     ],
     "boots": "botas_lucidez",
     "enchantment": "enc_estase",
     "coreItems": [
+      "a_coletora",
       "colhedor_essencia",
-      "muramana",
-      "forca_trindade",
-      "serracao_serylda",
-      "anjo_guardiao"
+      "laminas_navori",
+      "gume_infinito",
+      "lembrete_mortal"
     ],
     "situationalItems": [
       {
-        "itemId": "lembrete_mortal",
-        "reason": "Contra curas e tanques com armadura."
+        "itemId": "sedenta_sangue",
+        "reason": "Mais sustentabilidade em trocas curtas."
       },
       {
-        "itemId": "mandibula_malmortius",
-        "reason": "Contra dano mágico explosivo."
+        "itemId": "arco_escudo_imortal",
+        "reason": "Escudo contra assassinos."
+      },
+      {
+        "itemId": "anjo_guardiao",
+        "reason": "Segurança extra para avançar com o E."
       }
     ],
     "runes": {
-      "keystone": "primeiro_ataque",
+      "keystone": "fortalecimento",
       "primary": [
+        "impacto_repentino",
         "brutal",
-        "lenda_espontaneidade",
         "golpe_misericordia"
       ],
       "secondary": "faixa_mana"
@@ -10725,10 +10937,10 @@ export const FULL_ROSTER: ChampionGuide[] = [
         "phase": "Fim de jogo",
         "timeRange": "12+ min",
         "title": "Executar sua função na luta",
-        "tip": "Use O Expurgo no momento certo junto da sua equipe e ative o encantamento da bota para sobreviver."
+        "tip": "Use O Expurgo no momento certo junto da sua equipe e use seus itens defensivos e posicionamento para sobreviver."
       }
     ],
-    "patchNote": "Build atualizada para o Patch 7.3 (Wild Rift)."
+    "patchNote": "Build e runas revisadas para máxima sinergia no Patch 7.3 (Wild Rift)."
   },
   {
     "id": "lulu",
@@ -10736,7 +10948,7 @@ export const FULL_ROSTER: ChampionGuide[] = [
     "title": "A Fada Feiticeira",
     "lane": "suporte",
     "tier": "A",
-    "roleClass": "Encantador · Proteção",
+    "roleClass": "Suporte · Encantador",
     "damageType": "Mágico",
     "difficulty": "Média",
     "winRate": 51,
@@ -10748,12 +10960,12 @@ export const FULL_ROSTER: ChampionGuide[] = [
     "accentTo": "#C084FC",
     "summary": "Lulu (A Fada Feiticeira) atua como encantador · proteção no Wild Rift. Use a build recomendada abaixo para extrair o máximo do campeão no meta do Patch 7.3.",
     "strengths": [
-      "Boa presença como encantador · proteção nas lutas de objetivo",
+      "Boa presença como suporte · encantador nas lutas de objetivo",
       "Build otimizada com foco em dano mágico e consistência",
       "Sinergia forte com escolhas S+ do Patch 7.3"
     ],
     "weaknesses": [
-      "Precisa adaptar botas e itens situacionais conforme o time adversário",
+      "Adapte itens situacionais e posicionamento conforme a composição inimiga",
       "Vulnerável quando fica fora de posição ou sem os feitiços prontos"
     ],
     "spells": [
@@ -10763,30 +10975,34 @@ export const FULL_ROSTER: ChampionGuide[] = [
     "boots": "botas_lucidez",
     "enchantment": "enc_medalhao",
     "coreItems": [
-      "eco_harmonico",
       "turibulo_ardente",
+      "eco_harmonico",
       "cajado_agua_fluida",
-      "promessa_protetor",
-      "veu_banshee"
+      "nucleo_aurora",
+      "redencao"
     ],
     "situationalItems": [
       {
-        "itemId": "morellonomicon",
-        "reason": "Corta-cura quando o inimigo regenera muita vida."
+        "itemId": "bencao_mikael",
+        "reason": "Remove CC pesado do seu atirador."
       },
       {
-        "itemId": "ampulheta_zhonya",
-        "reason": "Proteção contra assassinos focando você."
+        "itemId": "hino_belico_shurelya",
+        "reason": "Velocidade para ajudar o time a avançar."
+      },
+      {
+        "itemId": "promessa_protetor",
+        "reason": "Proteção extra contra assassinos."
       }
     ],
     "runes": {
       "keystone": "aery",
       "primary": [
-        "chamuscar",
-        "fonte_vida",
-        "transcendencia"
+        "faixa_mana",
+        "transcendencia",
+        "revitalizar"
       ],
-      "secondary": "faixa_mana"
+      "secondary": "fonte_vida"
     },
     "skills": [
       {
@@ -10897,10 +11113,10 @@ export const FULL_ROSTER: ChampionGuide[] = [
         "phase": "Fim de jogo",
         "timeRange": "12+ min",
         "title": "Executar sua função na luta",
-        "tip": "Use Crescimento Virente no momento certo junto da sua equipe e ative o encantamento da bota para sobreviver."
+        "tip": "Use Crescimento Virente no momento certo junto da sua equipe e use seus itens defensivos e posicionamento para sobreviver."
       }
     ],
-    "patchNote": "Build atualizada para o Patch 7.3 (Wild Rift)."
+    "patchNote": "Build e runas revisadas para máxima sinergia no Patch 7.3 (Wild Rift)."
   },
   {
     "id": "lux",
@@ -10909,7 +11125,7 @@ export const FULL_ROSTER: ChampionGuide[] = [
     "lane": "meio",
     "secondaryLane": "suporte",
     "tier": "A",
-    "roleClass": "Mago de Controle",
+    "roleClass": "Mago · Artilharia",
     "damageType": "Mágico",
     "difficulty": "Média",
     "winRate": 51.3,
@@ -10921,12 +11137,12 @@ export const FULL_ROSTER: ChampionGuide[] = [
     "accentTo": "#60A5FA",
     "summary": "Lux (A Dama da Luz) atua como mago de controle no Wild Rift. Use a build recomendada abaixo para extrair o máximo do campeão no meta do Patch 7.3.",
     "strengths": [
-      "Boa presença como mago de controle nas lutas de objetivo",
+      "Boa presença como mago · artilharia nas lutas de objetivo",
       "Build otimizada com foco em dano mágico e consistência",
       "Sinergia forte com escolhas S+ do Patch 7.3"
     ],
     "weaknesses": [
-      "Precisa adaptar botas e itens situacionais conforme o time adversário",
+      "Adapte itens situacionais e posicionamento conforme a composição inimiga",
       "Vulnerável quando fica fora de posição ou sem os feitiços prontos"
     ],
     "spells": [
@@ -10937,27 +11153,31 @@ export const FULL_ROSTER: ChampionGuide[] = [
     "enchantment": "enc_estase",
     "coreItems": [
       "eco_luden",
+      "foco_horizonte",
       "orbe_infinito",
       "rabadon",
-      "liandry",
-      "veu_banshee"
+      "cajado_vazio"
     ],
     "situationalItems": [
       {
-        "itemId": "morellonomicon",
-        "reason": "Corta-cura essencial contra sustentação."
+        "itemId": "maleficencia",
+        "reason": "Reduz recarga do Ultimate global."
       },
       {
-        "itemId": "cetro_rylai",
-        "reason": "Adiciona lentidão e vida extra."
+        "itemId": "ampulheta_zhonya",
+        "reason": "Segurança contra mergulhos."
+      },
+      {
+        "itemId": "morellonomicon",
+        "reason": "Corta-cura de longa distância."
       }
     ],
     "runes": {
-      "keystone": "eletrocutar",
+      "keystone": "primeiro_ataque",
       "primary": [
-        "chamuscar",
         "faixa_mana",
-        "transcendencia"
+        "transcendencia",
+        "tempestade_crescente"
       ],
       "secondary": "golpe_misericordia"
     },
@@ -11070,10 +11290,10 @@ export const FULL_ROSTER: ChampionGuide[] = [
         "phase": "Fim de jogo",
         "timeRange": "12+ min",
         "title": "Executar sua função na luta",
-        "tip": "Use Centelha Final no momento certo junto da sua equipe e ative o encantamento da bota para sobreviver."
+        "tip": "Use Centelha Final no momento certo junto da sua equipe e use seus itens defensivos e posicionamento para sobreviver."
       }
     ],
-    "patchNote": "Build atualizada para o Patch 7.3 (Wild Rift)."
+    "patchNote": "Build e runas revisadas para máxima sinergia no Patch 7.3 (Wild Rift)."
   },
   {
     "id": "malphite",
@@ -11082,7 +11302,7 @@ export const FULL_ROSTER: ChampionGuide[] = [
     "lane": "barao",
     "secondaryLane": "suporte",
     "tier": "A",
-    "roleClass": "Tanque · Linha de frente",
+    "roleClass": "Tanque · Iniciação",
     "damageType": "Mágico",
     "difficulty": "Fácil",
     "winRate": 51.3,
@@ -11094,12 +11314,12 @@ export const FULL_ROSTER: ChampionGuide[] = [
     "accentTo": "#34D399",
     "summary": "Malphite (O Fragmento do Monolito) atua como tanque · linha de frente no Wild Rift. Use a build recomendada abaixo para extrair o máximo do campeão no meta do Patch 7.3.",
     "strengths": [
-      "Boa presença como tanque · linha de frente nas lutas de objetivo",
+      "Boa presença como tanque · iniciação nas lutas de objetivo",
       "Build otimizada com foco em dano mágico e consistência",
       "Sinergia forte com escolhas S+ do Patch 7.3"
     ],
     "weaknesses": [
-      "Precisa adaptar botas e itens situacionais conforme o time adversário",
+      "Adapte itens situacionais e posicionamento conforme a composição inimiga",
       "Vulnerável quando fica fora de posição ou sem os feitiços prontos"
     ],
     "spells": [
@@ -11109,30 +11329,34 @@ export const FULL_ROSTER: ChampionGuide[] = [
     "boots": "botas_aco",
     "enchantment": "enc_gargolitica",
     "coreItems": [
-      "egide_fogo",
-      "coracao_aco",
+      "manopla_glacinata",
       "armadura_espinhos",
+      "coracao_congelado",
       "forca_natureza",
-      "couraca_defunto"
+      "jak_sho"
     ],
     "situationalItems": [
       {
-        "itemId": "pressagio_randuin",
-        "reason": "Contra times com muito dano crítico."
+        "itemId": "egide_fogo",
+        "reason": "Ajuda a limpar ondas e dar dano contínuo."
       },
       {
-        "itemId": "semelhança_espiritual",
-        "reason": "Melhora curas e escudos recebidos."
+        "itemId": "pressagio_randuin",
+        "reason": "Reduz ainda mais dano físico e crítico."
+      },
+      {
+        "itemId": "mascara_abissal",
+        "reason": "Mais dano para o time mágico após o R."
       }
     ],
     "runes": {
-      "keystone": "soberano_gelo",
+      "keystone": "aperto_mortos",
       "primary": [
-        "ventos_revigorantes",
         "perseveranca",
+        "ventos_revigorantes",
         "crescimento_excessivo"
       ],
-      "secondary": "demolir"
+      "secondary": "inabalavel"
     },
     "skills": [
       {
@@ -11243,10 +11467,10 @@ export const FULL_ROSTER: ChampionGuide[] = [
         "phase": "Fim de jogo",
         "timeRange": "12+ min",
         "title": "Executar sua função na luta",
-        "tip": "Use Força Incontrolável no momento certo junto da sua equipe e ative o encantamento da bota para sobreviver."
+        "tip": "Use Força Incontrolável no momento certo junto da sua equipe e use seus itens defensivos e posicionamento para sobreviver."
       }
     ],
-    "patchNote": "Build atualizada para o Patch 7.3 (Wild Rift)."
+    "patchNote": "Build e runas revisadas para máxima sinergia no Patch 7.3 (Wild Rift)."
   },
   {
     "id": "maokai",
@@ -11255,7 +11479,7 @@ export const FULL_ROSTER: ChampionGuide[] = [
     "lane": "suporte",
     "secondaryLane": "selva",
     "tier": "A",
-    "roleClass": "Tanque · Iniciação",
+    "roleClass": "Tanque · Controle",
     "damageType": "Mágico",
     "difficulty": "Fácil",
     "winRate": 49.9,
@@ -11267,45 +11491,49 @@ export const FULL_ROSTER: ChampionGuide[] = [
     "accentTo": "#60A5FA",
     "summary": "Maokai (O Ente Sinistro) atua como tanque · iniciação no Wild Rift. Use a build recomendada abaixo para extrair o máximo do campeão no meta do Patch 7.3.",
     "strengths": [
-      "Boa presença como tanque · iniciação nas lutas de objetivo",
+      "Boa presença como tanque · controle nas lutas de objetivo",
       "Build otimizada com foco em dano mágico e consistência",
       "Sinergia forte com escolhas S+ do Patch 7.3"
     ],
     "weaknesses": [
-      "Precisa adaptar botas e itens situacionais conforme o time adversário",
+      "Adapte itens situacionais e posicionamento conforme a composição inimiga",
       "Vulnerável quando fica fora de posição ou sem os feitiços prontos"
     ],
     "spells": [
       "flash",
-      "incendiar"
+      "exaustao"
     ],
-    "boots": "botas_lucidez",
+    "boots": "botas_aco",
     "enchantment": "enc_gargolitica",
     "coreItems": [
-      "convergencia_zeke",
-      "promessa_protetor",
-      "couraca_defunto",
+      "egide_fogo",
+      "coracao_aco",
+      "semelhança_espiritual",
       "armadura_espinhos",
       "forca_natureza"
     ],
     "situationalItems": [
       {
-        "itemId": "pressagio_randuin",
-        "reason": "Reduz dano de atiradores críticos."
+        "itemId": "jak_sho",
+        "reason": "Resistências altas para ficar vivo com a passiva."
       },
       {
-        "itemId": "coracao_aco",
-        "reason": "Se quiser escalar muita vida máxima."
+        "itemId": "liandry",
+        "reason": "Mais dano nas mudas (E) se precisar de AP."
+      },
+      {
+        "itemId": "convergencia_zeke",
+        "reason": "Excelente quando jogar de suporte."
       }
     ],
     "runes": {
       "keystone": "soberano_gelo",
       "primary": [
-        "ataque_sequencia",
-        "fonte_vida",
-        "perseveranca"
+        "coragem_colosso",
+        "ventos_revigorantes",
+        "crescimento_excessivo"
       ],
-      "secondary": "hexflash"
+      "secondary": "revitalizar"
     },
     "skills": [
       {
@@ -11416,10 +11644,10 @@ export const FULL_ROSTER: ChampionGuide[] = [
         "phase": "Fim de jogo",
         "timeRange": "12+ min",
         "title": "Executar sua função na luta",
-        "tip": "Use Garras da Natureza no momento certo junto da sua equipe e ative o encantamento da bota para sobreviver."
+        "tip": "Use Garras da Natureza no momento certo junto da sua equipe e use seus itens defensivos e posicionamento para sobreviver."
       }
     ],
-    "patchNote": "Build atualizada para o Patch 7.3 (Wild Rift)."
+    "patchNote": "Build e runas revisadas para máxima sinergia no Patch 7.3 (Wild Rift)."
   },
   {
     "id": "master_yi",
@@ -11427,7 +11655,7 @@ export const FULL_ROSTER: ChampionGuide[] = [
     "title": "O Espadachim Wuju",
     "lane": "selva",
     "tier": "B",
-    "roleClass": "Lutador · Duelo",
+    "roleClass": "Hiper-carry · Velocidade",
     "damageType": "Físico",
     "difficulty": "Fácil",
     "winRate": 49.4,
@@ -11439,49 +11667,49 @@ export const FULL_ROSTER: ChampionGuide[] = [
     "accentTo": "#E6B34B",
     "summary": "Master Yi (O Espadachim Wuju) atua como lutador · duelo no Wild Rift. Use a build recomendada abaixo para extrair o máximo do campeão no meta do Patch 7.3.",
     "strengths": [
-      "Boa presença como lutador · duelo nas lutas de objetivo",
+      "Boa presença como hiper-carry · velocidade nas lutas de objetivo",
       "Build otimizada com foco em dano físico e consistência",
       "Sinergia forte com escolhas S+ do Patch 7.3"
     ],
     "weaknesses": [
-      "Precisa adaptar botas e itens situacionais conforme o time adversário",
+      "Adapte itens situacionais e posicionamento conforme a composição inimiga",
       "Vulnerável quando fica fora de posição ou sem os feitiços prontos"
     ],
     "spells": [
       "flash",
       "golpear"
     ],
-    "boots": "botas_aco",
+    "boots": "grevas_vorazes",
     "enchantment": "enc_gargolitica",
     "coreItems": [
-      "forca_trindade",
-      "cutelo_negro",
-      "sinal_sterak",
+      "espada_rei_destruido",
+      "lamina_guinsoo",
+      "limite_razao",
       "danca_morte",
       "anjo_guardiao"
     ],
     "situationalItems": [
       {
-        "itemId": "ruptor_divino",
-        "reason": "Melhor opção contra times com 2+ tanques."
+        "itemId": "mata_craquens",
+        "reason": "Ainda mais dano verdadeiro e DPS."
       },
       {
-        "itemId": "forca_natureza",
-        "reason": "Defesa essencial contra dano mágico alto."
+        "itemId": "dancarino_fantasma",
+        "reason": "Alternativa crítica/velocidade."
       },
       {
-        "itemId": "armadura_espinhos",
-        "reason": "Contra atiradores rápidos e cura forte."
+        "itemId": "lembrete_mortal",
+        "reason": "Corta-cura contra tanques e curandeiros."
       }
     ],
     "runes": {
-      "keystone": "conquistador",
+      "keystone": "ritmo_fatal",
       "primary": [
-        "demolir",
-        "ventos_revigorantes",
-        "perseveranca"
+        "triunfo",
+        "lenda_espontaneidade",
+        "golpe_misericordia"
       ],
-      "secondary": "triunfo"
+      "secondary": "ate_morte"
     },
     "skills": [
       {
@@ -11592,10 +11820,10 @@ export const FULL_ROSTER: ChampionGuide[] = [
         "phase": "Fim de jogo",
         "timeRange": "12+ min",
         "title": "Executar sua função na luta",
-        "tip": "Use Highlander no momento certo junto da sua equipe e ative o encantamento da bota para sobreviver."
+        "tip": "Use Highlander no momento certo junto da sua equipe e use seus itens defensivos e posicionamento para sobreviver."
       }
     ],
-    "patchNote": "Build atualizada para o Patch 7.3 (Wild Rift)."
+    "patchNote": "Build e runas revisadas para máxima sinergia no Patch 7.3 (Wild Rift)."
   },
   {
     "id": "mel",
@@ -11604,7 +11832,7 @@ export const FULL_ROSTER: ChampionGuide[] = [
     "lane": "meio",
     "secondaryLane": "suporte",
     "tier": "S+",
-    "roleClass": "Mago de Controle",
+    "roleClass": "Mago · Execução / Controle",
     "damageType": "Mágico",
     "difficulty": "Média",
     "winRate": 53.6,
@@ -11616,45 +11844,49 @@ export const FULL_ROSTER: ChampionGuide[] = [
     "accentTo": "#60A5FA",
     "summary": "Mel (O Reflexo da Alma) atua como mago de controle no Wild Rift. Use a build recomendada abaixo para extrair o máximo do campeão no meta do Patch 7.3.",
     "strengths": [
-      "Boa presença como mago de controle nas lutas de objetivo",
+      "Boa presença como mago · execução / controle nas lutas de objetivo",
       "Build otimizada com foco em dano mágico e consistência",
       "Sinergia forte com escolhas S+ do Patch 7.3"
     ],
     "weaknesses": [
-      "Precisa adaptar botas e itens situacionais conforme o time adversário",
+      "Adapte itens situacionais e posicionamento conforme a composição inimiga",
       "Vulnerável quando fica fora de posição ou sem os feitiços prontos"
     ],
     "spells": [
       "flash",
       "barreira"
     ],
-    "boots": "botas_mana",
+    "boots": "botas_lucidez",
     "enchantment": "enc_estase",
     "coreItems": [
       "eco_luden",
       "orbe_infinito",
       "rabadon",
-      "liandry",
-      "veu_banshee"
+      "foco_horizonte",
+      "cajado_vazio"
     ],
     "situationalItems": [
       {
-        "itemId": "morellonomicon",
-        "reason": "Corta-cura essencial contra sustentação."
+        "itemId": "cajado_arcanjo",
+        "reason": "Escudo extra e mana infinita."
       },
       {
-        "itemId": "cetro_rylai",
-        "reason": "Adiciona lentidão e vida extra."
+        "itemId": "ampulheta_zhonya",
+        "reason": "Combina com o W para neutralizar assassinos."
+      },
+      {
+        "itemId": "liandry",
+        "reason": "Derrete tanques com as pilhas da passiva."
       }
     ],
     "runes": {
-      "keystone": "eletrocutar",
+      "keystone": "colheita_sombria",
       "primary": [
-        "chamuscar",
         "faixa_mana",
-        "transcendencia"
+        "transcendencia",
+        "golpe_misericordia"
       ],
-      "secondary": "golpe_misericordia"
+      "secondary": "chamuscar"
     },
     "skills": [
       {
@@ -11765,10 +11997,10 @@ export const FULL_ROSTER: ChampionGuide[] = [
         "phase": "Fim de jogo",
         "timeRange": "12+ min",
         "title": "Executar sua função na luta",
-        "tip": "Use Eclipse Dourado no momento certo junto da sua equipe e ative o encantamento da bota para sobreviver."
+        "tip": "Use Eclipse Dourado no momento certo junto da sua equipe e use seus itens defensivos e posicionamento para sobreviver."
       }
     ],
-    "patchNote": "Destaque S+ no meta atual do Patch 7.3."
+    "patchNote": "Build e runas revisadas para máxima sinergia no Patch 7.3 (Wild Rift)."
   },
   {
     "id": "milio",
@@ -11776,7 +12008,7 @@ export const FULL_ROSTER: ChampionGuide[] = [
     "title": "A Chama Gentil",
     "lane": "suporte",
     "tier": "S",
-    "roleClass": "Encantador · Proteção",
+    "roleClass": "Suporte · Cura / Alcance",
     "damageType": "Mágico",
     "difficulty": "Média",
     "winRate": 52.2,
@@ -11788,12 +12020,12 @@ export const FULL_ROSTER: ChampionGuide[] = [
     "accentTo": "#C084FC",
     "summary": "Milio (A Chama Gentil) atua como encantador · proteção no Wild Rift. Use a build recomendada abaixo para extrair o máximo do campeão no meta do Patch 7.3.",
     "strengths": [
-      "Boa presença como encantador · proteção nas lutas de objetivo",
+      "Boa presença como suporte · cura / alcance nas lutas de objetivo",
       "Build otimizada com foco em dano mágico e consistência",
       "Sinergia forte com escolhas S+ do Patch 7.3"
     ],
     "weaknesses": [
-      "Precisa adaptar botas e itens situacionais conforme o time adversário",
+      "Adapte itens situacionais e posicionamento conforme a composição inimiga",
       "Vulnerável quando fica fora de posição ou sem os feitiços prontos"
     ],
     "spells": [
@@ -11803,30 +12035,34 @@ export const FULL_ROSTER: ChampionGuide[] = [
     "boots": "botas_lucidez",
     "enchantment": "enc_medalhao",
     "coreItems": [
-      "eco_harmonico",
       "turibulo_ardente",
+      "eco_harmonico",
       "cajado_agua_fluida",
-      "promessa_protetor",
-      "veu_banshee"
+      "nucleo_aurora",
+      "redencao"
     ],
     "situationalItems": [
       {
-        "itemId": "morellonomicon",
-        "reason": "Corta-cura quando o inimigo regenera muita vida."
+        "itemId": "bencao_mikael",
+        "reason": "Complementa o Ultimate para limpar CC."
       },
       {
-        "itemId": "ampulheta_zhonya",
-        "reason": "Proteção contra assassinos focando você."
+        "itemId": "hino_belico_shurelya",
+        "reason": "Velocidade extra para o atirador caitar."
+      },
+      {
+        "itemId": "promessa_protetor",
+        "reason": "Absorve burst contra assassinos."
       }
     ],
     "runes": {
       "keystone": "aery",
       "primary": [
-        "chamuscar",
-        "fonte_vida",
-        "transcendencia"
+        "faixa_mana",
+        "transcendencia",
+        "revitalizar"
       ],
-      "secondary": "faixa_mana"
+      "secondary": "fonte_vida"
     },
     "skills": [
       {
@@ -11937,10 +12173,10 @@ export const FULL_ROSTER: ChampionGuide[] = [
         "phase": "Fim de jogo",
         "timeRange": "12+ min",
         "title": "Executar sua função na luta",
-        "tip": "Use Sopro de Vida no momento certo junto da sua equipe e ative o encantamento da bota para sobreviver."
+        "tip": "Use Sopro de Vida no momento certo junto da sua equipe e use seus itens defensivos e posicionamento para sobreviver."
       }
     ],
-    "patchNote": "Build atualizada para o Patch 7.3 (Wild Rift)."
+    "patchNote": "Build e runas revisadas para máxima sinergia no Patch 7.3 (Wild Rift)."
   },
   {
     "id": "miss_fortune",
@@ -11948,7 +12184,7 @@ export const FULL_ROSTER: ChampionGuide[] = [
     "title": "A Caçadora de Recompensas",
     "lane": "dragao",
     "tier": "S",
-    "roleClass": "Atirador de Habilidade",
+    "roleClass": "Atirador · Área / Ult",
     "damageType": "Físico",
     "difficulty": "Fácil",
     "winRate": 52.2,
@@ -11960,42 +12196,46 @@ export const FULL_ROSTER: ChampionGuide[] = [
     "accentTo": "#E6B34B",
     "summary": "Miss Fortune (A Caçadora de Recompensas) atua como atirador de habilidade no Wild Rift. Use a build recomendada abaixo para extrair o máximo do campeão no meta do Patch 7.3.",
     "strengths": [
-      "Boa presença como atirador de habilidade nas lutas de objetivo",
+      "Boa presença como atirador · área / ult nas lutas de objetivo",
       "Build otimizada com foco em dano físico e consistência",
       "Sinergia forte com escolhas S+ do Patch 7.3"
     ],
     "weaknesses": [
-      "Precisa adaptar botas e itens situacionais conforme o time adversário",
+      "Adapte itens situacionais e posicionamento conforme a composição inimiga",
       "Vulnerável quando fica fora de posição ou sem os feitiços prontos"
     ],
     "spells": [
       "flash",
-      "barreira"
+      "curar"
     ],
-    "boots": "botas_lucidez",
+    "boots": "grevas_vorazes",
     "enchantment": "enc_estase",
     "coreItems": [
-      "colhedor_essencia",
-      "muramana",
-      "forca_trindade",
+      "a_coletora",
+      "gume_infinito",
       "serracao_serylda",
+      "sedenta_sangue",
       "anjo_guardiao"
     ],
     "situationalItems": [
       {
         "itemId": "lembrete_mortal",
-        "reason": "Contra curas e tanques com armadura."
+        "reason": "Corta-cura contra times de sustain."
       },
       {
-        "itemId": "mandibula_malmortius",
-        "reason": "Contra dano mágico explosivo."
+        "itemId": "lamina_youmuu",
+        "reason": "Versão letalidade para estourar no Ultimate."
+      },
+      {
+        "itemId": "limiar_noite",
+        "reason": "Protege o canal do Ultimate contra CC."
       }
     ],
     "runes": {
       "keystone": "primeiro_ataque",
       "primary": [
         "brutal",
-        "lenda_espontaneidade",
+        "tempestade_crescente",
         "golpe_misericordia"
       ],
       "secondary": "faixa_mana"
@@ -12109,10 +12349,10 @@ export const FULL_ROSTER: ChampionGuide[] = [
         "phase": "Fim de jogo",
         "timeRange": "12+ min",
         "title": "Executar sua função na luta",
-        "tip": "Use Metendo Bala no momento certo junto da sua equipe e ative o encantamento da bota para sobreviver."
+        "tip": "Use Metendo Bala no momento certo junto da sua equipe e use seus itens defensivos e posicionamento para sobreviver."
       }
     ],
-    "patchNote": "Build atualizada para o Patch 7.3 (Wild Rift)."
+    "patchNote": "Build e runas revisadas para máxima sinergia no Patch 7.3 (Wild Rift)."
   },
   {
     "id": "mordekaiser",
@@ -12121,7 +12361,7 @@ export const FULL_ROSTER: ChampionGuide[] = [
     "lane": "barao",
     "secondaryLane": "selva",
     "tier": "S+",
-    "roleClass": "Lutador Mágico",
+    "roleClass": "Colosso Mágico",
     "damageType": "Mágico",
     "difficulty": "Fácil",
     "winRate": 54.2,
@@ -12133,45 +12373,49 @@ export const FULL_ROSTER: ChampionGuide[] = [
     "accentTo": "#14B8A6",
     "summary": "Mordekaiser (O Revenã de Ferro) atua como lutador mágico no Wild Rift. Use a build recomendada abaixo para extrair o máximo do campeão no meta do Patch 7.3.",
     "strengths": [
-      "Boa presença como lutador mágico nas lutas de objetivo",
+      "Boa presença como colosso mágico nas lutas de objetivo",
       "Build otimizada com foco em dano mágico e consistência",
       "Sinergia forte com escolhas S+ do Patch 7.3"
     ],
     "weaknesses": [
-      "Precisa adaptar botas e itens situacionais conforme o time adversário",
+      "Adapte itens situacionais e posicionamento conforme a composição inimiga",
       "Vulnerável quando fica fora de posição ou sem os feitiços prontos"
     ],
     "spells": [
       "flash",
       "incendiar"
     ],
-    "boots": "botas_mana",
+    "boots": "botas_aco",
     "enchantment": "enc_estase",
     "coreItems": [
       "criafendas",
-      "dente_nashor",
-      "orbe_infinito",
-      "rabadon",
-      "cetro_rylai"
+      "cetro_rylai",
+      "liandry",
+      "couraca_defunto",
+      "semelhança_espiritual"
     ],
     "situationalItems": [
       {
-        "itemId": "morellonomicon",
-        "reason": "Se o inimigo curar muito."
+        "itemId": "jak_sho",
+        "reason": "Resistências imensas dentro do Reino da Morte (R)."
       },
       {
-        "itemId": "veu_banshee",
-        "reason": "Mais segurança contra explosões."
+        "itemId": "armadura_espinhos",
+        "reason": "Corta-cura obrigatório contra ADCs e lutadores."
+      },
+      {
+        "itemId": "forca_natureza",
+        "reason": "Segura magos com dano contínuo."
       }
     ],
     "runes": {
       "keystone": "conquistador",
       "primary": [
-        "impacto_repentino",
-        "brutal",
-        "golpe_misericordia"
+        "triunfo",
+        "lenda_espontaneidade",
+        "ate_morte"
       ],
-      "secondary": "triunfo"
+      "secondary": "osso_revestido"
     },
     "skills": [
       {
@@ -12282,10 +12526,10 @@ export const FULL_ROSTER: ChampionGuide[] = [
         "phase": "Fim de jogo",
         "timeRange": "12+ min",
         "title": "Executar sua função na luta",
-        "tip": "Use Reino da Morte no momento certo junto da sua equipe e ative o encantamento da bota para sobreviver."
+        "tip": "Use Reino da Morte no momento certo junto da sua equipe e use seus itens defensivos e posicionamento para sobreviver."
       }
     ],
-    "patchNote": "Destaque S+ no meta atual do Patch 7.3."
+    "patchNote": "Build e runas revisadas para máxima sinergia no Patch 7.3 (Wild Rift)."
   },
   {
     "id": "morgana",
@@ -12294,7 +12538,7 @@ export const FULL_ROSTER: ChampionGuide[] = [
     "lane": "meio",
     "secondaryLane": "suporte",
     "tier": "A",
-    "roleClass": "Mago de Controle",
+    "roleClass": "Mago · Controle / Utilidade",
     "damageType": "Mágico",
     "difficulty": "Fácil",
     "winRate": 51.4,
@@ -12306,45 +12550,49 @@ export const FULL_ROSTER: ChampionGuide[] = [
     "accentTo": "#60A5FA",
     "summary": "Morgana (A Caída) atua como mago de controle no Wild Rift. Use a build recomendada abaixo para extrair o máximo do campeão no meta do Patch 7.3.",
     "strengths": [
-      "Boa presença como mago de controle nas lutas de objetivo",
+      "Boa presença como mago · controle / utilidade nas lutas de objetivo",
       "Build otimizada com foco em dano mágico e consistência",
       "Sinergia forte com escolhas S+ do Patch 7.3"
     ],
     "weaknesses": [
-      "Precisa adaptar botas e itens situacionais conforme o time adversário",
+      "Adapte itens situacionais e posicionamento conforme a composição inimiga",
       "Vulnerável quando fica fora de posição ou sem os feitiços prontos"
     ],
     "spells": [
       "flash",
-      "barreira"
+      "incendiar"
     ],
-    "boots": "botas_mana",
+    "boots": "botas_lucidez",
     "enchantment": "enc_estase",
     "coreItems": [
-      "eco_luden",
-      "orbe_infinito",
-      "rabadon",
       "liandry",
-      "veu_banshee"
+      "cetro_rylai",
+      "ampulheta_zhonya",
+      "rabadon",
+      "cajado_vazio"
     ],
     "situationalItems": [
       {
         "itemId": "morellonomicon",
-        "reason": "Corta-cura essencial contra sustentação."
+        "reason": "Corta-cura garantido no W em área."
       },
       {
-        "itemId": "cetro_rylai",
-        "reason": "Adiciona lentidão e vida extra."
+        "itemId": "eco_luden",
+        "reason": "Mais burst e limpeza rápida de ondas."
+      },
+      {
+        "itemId": "maleficencia",
+        "reason": "Excelente sinergia com o Ultimate."
       }
     ],
     "runes": {
-      "keystone": "eletrocutar",
+      "keystone": "cometa_arcano",
       "primary": [
-        "chamuscar",
         "faixa_mana",
-        "transcendencia"
+        "transcendencia",
+        "chamuscar"
       ],
-      "secondary": "golpe_misericordia"
+      "secondary": "arcanista_axioma"
     },
     "skills": [
       {
@@ -12455,10 +12703,10 @@ export const FULL_ROSTER: ChampionGuide[] = [
         "phase": "Fim de jogo",
         "timeRange": "12+ min",
         "title": "Executar sua função na luta",
-        "tip": "Use Grilhões da Alma no momento certo junto da sua equipe e ative o encantamento da bota para sobreviver."
+        "tip": "Use Grilhões da Alma no momento certo junto da sua equipe e use seus itens defensivos e posicionamento para sobreviver."
       }
     ],
-    "patchNote": "Build atualizada para o Patch 7.3 (Wild Rift)."
+    "patchNote": "Build e runas revisadas para máxima sinergia no Patch 7.3 (Wild Rift)."
   },
   {
     "id": "nami",
@@ -12466,7 +12714,7 @@ export const FULL_ROSTER: ChampionGuide[] = [
     "title": "A Conjuradora das Marés",
     "lane": "suporte",
     "tier": "S",
-    "roleClass": "Encantador · Proteção",
+    "roleClass": "Suporte · Cura / Controle",
     "damageType": "Mágico",
     "difficulty": "Média",
     "winRate": 52.9,
@@ -12478,12 +12726,12 @@ export const FULL_ROSTER: ChampionGuide[] = [
     "accentTo": "#C084FC",
     "summary": "Nami (A Conjuradora das Marés) atua como encantador · proteção no Wild Rift. Use a build recomendada abaixo para extrair o máximo do campeão no meta do Patch 7.3.",
     "strengths": [
-      "Boa presença como encantador · proteção nas lutas de objetivo",
+      "Boa presença como suporte · cura / controle nas lutas de objetivo",
       "Build otimizada com foco em dano mágico e consistência",
       "Sinergia forte com escolhas S+ do Patch 7.3"
     ],
     "weaknesses": [
-      "Precisa adaptar botas e itens situacionais conforme o time adversário",
+      "Adapte itens situacionais e posicionamento conforme a composição inimiga",
       "Vulnerável quando fica fora de posição ou sem os feitiços prontos"
     ],
     "spells": [
@@ -12493,30 +12741,34 @@ export const FULL_ROSTER: ChampionGuide[] = [
     "boots": "botas_lucidez",
     "enchantment": "enc_medalhao",
     "coreItems": [
+      "mandato_imperial",
       "eco_harmonico",
-      "turibulo_ardente",
       "cajado_agua_fluida",
-      "promessa_protetor",
-      "veu_banshee"
+      "turibulo_ardente",
+      "redencao"
     ],
     "situationalItems": [
       {
-        "itemId": "morellonomicon",
-        "reason": "Corta-cura quando o inimigo regenera muita vida."
+        "itemId": "nucleo_aurora",
+        "reason": "Aumenta muito a cura das ondas (W)."
       },
       {
-        "itemId": "ampulheta_zhonya",
-        "reason": "Proteção contra assassinos focando você."
+        "itemId": "bencao_mikael",
+        "reason": "Contra times com muito controle de grupo."
+      },
+      {
+        "itemId": "morellonomicon",
+        "reason": "Corta-cura situacional."
       }
     ],
     "runes": {
       "keystone": "aery",
       "primary": [
-        "chamuscar",
-        "fonte_vida",
-        "transcendencia"
+        "faixa_mana",
+        "transcendencia",
+        "chamuscar"
       ],
-      "secondary": "faixa_mana"
+      "secondary": "fonte_vida"
     },
     "skills": [
       {
@@ -12627,10 +12879,10 @@ export const FULL_ROSTER: ChampionGuide[] = [
         "phase": "Fim de jogo",
         "timeRange": "12+ min",
         "title": "Executar sua função na luta",
-        "tip": "Use Maré Violenta no momento certo junto da sua equipe e ative o encantamento da bota para sobreviver."
+        "tip": "Use Maré Violenta no momento certo junto da sua equipe e use seus itens defensivos e posicionamento para sobreviver."
       }
     ],
-    "patchNote": "Build atualizada para o Patch 7.3 (Wild Rift)."
+    "patchNote": "Build e runas revisadas para máxima sinergia no Patch 7.3 (Wild Rift)."
   },
   {
     "id": "nasus",
@@ -12638,8 +12890,8 @@ export const FULL_ROSTER: ChampionGuide[] = [
     "title": "O Curador das Areias",
     "lane": "barao",
     "tier": "B",
-    "roleClass": "Tanque · Linha de frente",
-    "damageType": "Mágico",
+    "roleClass": "Colosso · Escalonamento",
+    "damageType": "Físico",
     "difficulty": "Média",
     "winRate": 48.3,
     "pickRate": 2.1,
@@ -12650,45 +12902,49 @@ export const FULL_ROSTER: ChampionGuide[] = [
     "accentTo": "#34D399",
     "summary": "Nasus (O Curador das Areias) atua como tanque · linha de frente no Wild Rift. Use a build recomendada abaixo para extrair o máximo do campeão no meta do Patch 7.3.",
     "strengths": [
-      "Boa presença como tanque · linha de frente nas lutas de objetivo",
-      "Build otimizada com foco em dano mágico e consistência",
+      "Boa presença como colosso · escalonamento nas lutas de objetivo",
+      "Build otimizada com foco em dano físico e consistência",
       "Sinergia forte com escolhas S+ do Patch 7.3"
     ],
     "weaknesses": [
-      "Precisa adaptar botas e itens situacionais conforme o time adversário",
+      "Adapte itens situacionais e posicionamento conforme a composição inimiga",
       "Vulnerável quando fica fora de posição ou sem os feitiços prontos"
     ],
     "spells": [
       "flash",
-      "incendiar"
+      "fantasma"
     ],
     "boots": "botas_aco",
     "enchantment": "enc_gargolitica",
     "coreItems": [
-      "egide_fogo",
-      "coracao_aco",
+      "forca_trindade",
+      "coracao_congelado",
+      "semelhança_espiritual",
       "armadura_espinhos",
-      "forca_natureza",
-      "couraca_defunto"
+      "jak_sho"
     ],
     "situationalItems": [
       {
-        "itemId": "pressagio_randuin",
-        "reason": "Contra times com muito dano crítico."
+        "itemId": "ruptor_divino",
+        "reason": "Substitua a Trindade contra tanques com muita vida."
       },
       {
-        "itemId": "semelhança_espiritual",
-        "reason": "Melhora curas e escudos recebidos."
+        "itemId": "forca_natureza",
+        "reason": "Velocidade para não ser caitado por magos."
+      },
+      {
+        "itemId": "hidra_titanica",
+        "reason": "Aumenta dano do Q e limpa ondas rápido."
       }
     ],
     "runes": {
-      "keystone": "soberano_gelo",
+      "keystone": "aperto_mortos",
       "primary": [
+        "demolir",
         "ventos_revigorantes",
-        "perseveranca",
         "crescimento_excessivo"
       ],
-      "secondary": "demolir"
+      "secondary": "triunfo"
     },
     "skills": [
       {
@@ -12799,10 +13055,10 @@ export const FULL_ROSTER: ChampionGuide[] = [
         "phase": "Fim de jogo",
         "timeRange": "12+ min",
         "title": "Executar sua função na luta",
-        "tip": "Use Fúria das Areias no momento certo junto da sua equipe e ative o encantamento da bota para sobreviver."
+        "tip": "Use Fúria das Areias no momento certo junto da sua equipe e use seus itens defensivos e posicionamento para sobreviver."
       }
     ],
-    "patchNote": "Build atualizada para o Patch 7.3 (Wild Rift)."
+    "patchNote": "Build e runas revisadas para máxima sinergia no Patch 7.3 (Wild Rift)."
   },
   {
     "id": "nautilus",
@@ -12828,40 +13084,44 @@ export const FULL_ROSTER: ChampionGuide[] = [
       "Sinergia forte com escolhas S+ do Patch 7.3"
     ],
     "weaknesses": [
-      "Precisa adaptar botas e itens situacionais conforme o time adversário",
+      "Adapte itens situacionais e posicionamento conforme a composição inimiga",
       "Vulnerável quando fica fora de posição ou sem os feitiços prontos"
     ],
     "spells": [
       "flash",
       "incendiar"
     ],
-    "boots": "botas_lucidez",
+    "boots": "botas_aco",
     "enchantment": "enc_gargolitica",
     "coreItems": [
+      "aproximacao_inverno",
       "convergencia_zeke",
       "promessa_protetor",
-      "couraca_defunto",
       "armadura_espinhos",
       "forca_natureza"
     ],
     "situationalItems": [
       {
-        "itemId": "pressagio_randuin",
-        "reason": "Reduz dano de atiradores críticos."
+        "itemId": "mascara_abissal",
+        "reason": "Aumenta dano mágico do time no alvo preso."
       },
       {
-        "itemId": "coracao_aco",
-        "reason": "Se quiser escalar muita vida máxima."
+        "itemId": "coracao_congelado",
+        "reason": "Reduz velocidade de ataque dos inimigos."
+      },
+      {
+        "itemId": "jak_sho",
+        "reason": "Segura muito dano após o Q+R."
       }
     ],
     "runes": {
       "keystone": "soberano_gelo",
       "primary": [
-        "ataque_sequencia",
-        "fonte_vida",
+        "hexflash",
+        "coragem_colosso",
         "perseveranca"
       ],
-      "secondary": "hexflash"
+      "secondary": "fonte_vida"
     },
     "skills": [
       {
@@ -12972,10 +13232,10 @@ export const FULL_ROSTER: ChampionGuide[] = [
         "phase": "Fim de jogo",
         "timeRange": "12+ min",
         "title": "Executar sua função na luta",
-        "tip": "Use Carga de Profundidade no momento certo junto da sua equipe e ative o encantamento da bota para sobreviver."
+        "tip": "Use Carga de Profundidade no momento certo junto da sua equipe e use seus itens defensivos e posicionamento para sobreviver."
       }
     ],
-    "patchNote": "Build atualizada para o Patch 7.3 (Wild Rift)."
+    "patchNote": "Build e runas revisadas para máxima sinergia no Patch 7.3 (Wild Rift)."
   },
   {
     "id": "nidalee",
@@ -12983,7 +13243,7 @@ export const FULL_ROSTER: ChampionGuide[] = [
     "title": "A Caçadora Bestial",
     "lane": "selva",
     "tier": "S+",
-    "roleClass": "Lutador Mágico",
+    "roleClass": "Assassino Mágico · Selva",
     "damageType": "Mágico",
     "difficulty": "Difícil",
     "winRate": 53.3,
@@ -12995,12 +13255,12 @@ export const FULL_ROSTER: ChampionGuide[] = [
     "accentTo": "#14B8A6",
     "summary": "Nidalee (A Caçadora Bestial) atua como lutador mágico no Wild Rift. Use a build recomendada abaixo para extrair o máximo do campeão no meta do Patch 7.3.",
     "strengths": [
-      "Boa presença como lutador mágico nas lutas de objetivo",
+      "Boa presença como assassino mágico · selva nas lutas de objetivo",
       "Build otimizada com foco em dano mágico e consistência",
       "Sinergia forte com escolhas S+ do Patch 7.3"
     ],
     "weaknesses": [
-      "Precisa adaptar botas e itens situacionais conforme o time adversário",
+      "Adapte itens situacionais e posicionamento conforme a composição inimiga",
       "Vulnerável quando fica fora de posição ou sem os feitiços prontos"
     ],
     "spells": [
@@ -13010,30 +13270,34 @@ export const FULL_ROSTER: ChampionGuide[] = [
     "boots": "botas_mana",
     "enchantment": "enc_estase",
     "coreItems": [
-      "criafendas",
-      "dente_nashor",
+      "perdicao_lich",
       "orbe_infinito",
       "rabadon",
-      "cetro_rylai"
+      "cajado_vazio",
+      "ampulheta_zhonya"
     ],
     "situationalItems": [
       {
+        "itemId": "foco_horizonte",
+        "reason": "Amplifica lanças acertadas de longa distância."
+      },
+      {
         "itemId": "morellonomicon",
-        "reason": "Se o inimigo curar muito."
+        "reason": "Corta-cura situacional."
       },
       {
         "itemId": "veu_banshee",
-        "reason": "Mais segurança contra explosões."
+        "reason": "Segurança para entrar na forma Puma."
       }
     ],
     "runes": {
-      "keystone": "conquistador",
+      "keystone": "colheita_sombria",
       "primary": [
         "impacto_repentino",
-        "brutal",
+        "globos_oculares",
         "golpe_misericordia"
       ],
-      "secondary": "triunfo"
+      "secondary": "transcendencia"
     },
     "skills": [
       {
@@ -13144,10 +13408,10 @@ export const FULL_ROSTER: ChampionGuide[] = [
         "phase": "Fim de jogo",
         "timeRange": "12+ min",
         "title": "Executar sua função na luta",
-        "tip": "Use Aspecto do Puma no momento certo junto da sua equipe e ative o encantamento da bota para sobreviver."
+        "tip": "Use Aspecto do Puma no momento certo junto da sua equipe e use seus itens defensivos e posicionamento para sobreviver."
       }
     ],
-    "patchNote": "Destaque S+ no meta atual do Patch 7.3."
+    "patchNote": "Build e runas revisadas para máxima sinergia no Patch 7.3 (Wild Rift)."
   },
   {
     "id": "nilah",
@@ -13155,7 +13419,7 @@ export const FULL_ROSTER: ChampionGuide[] = [
     "title": "A Alegria Irrestrita",
     "lane": "dragao",
     "tier": "B",
-    "roleClass": "Lutador · Duelo",
+    "roleClass": "Atirador · Corpo a Corpo",
     "damageType": "Físico",
     "difficulty": "Difícil",
     "winRate": 49.8,
@@ -13167,49 +13431,49 @@ export const FULL_ROSTER: ChampionGuide[] = [
     "accentTo": "#E6B34B",
     "summary": "Nilah (A Alegria Irrestrita) atua como lutador · duelo no Wild Rift. Use a build recomendada abaixo para extrair o máximo do campeão no meta do Patch 7.3.",
     "strengths": [
-      "Boa presença como lutador · duelo nas lutas de objetivo",
+      "Boa presença como atirador · corpo a corpo nas lutas de objetivo",
       "Build otimizada com foco em dano físico e consistência",
       "Sinergia forte com escolhas S+ do Patch 7.3"
     ],
     "weaknesses": [
-      "Precisa adaptar botas e itens situacionais conforme o time adversário",
+      "Adapte itens situacionais e posicionamento conforme a composição inimiga",
       "Vulnerável quando fica fora de posição ou sem os feitiços prontos"
     ],
     "spells": [
       "flash",
-      "incendiar"
+      "curar"
     ],
-    "boots": "botas_aco",
+    "boots": "grevas_vorazes",
     "enchantment": "enc_gargolitica",
     "coreItems": [
-      "forca_trindade",
-      "cutelo_negro",
-      "sinal_sterak",
-      "danca_morte",
-      "anjo_guardiao"
+      "a_coletora",
+      "laminas_navori",
+      "sedenta_sangue",
+      "gume_infinito",
+      "lembrete_mortal"
     ],
     "situationalItems": [
       {
-        "itemId": "ruptor_divino",
-        "reason": "Melhor opção contra times com 2+ tanques."
+        "itemId": "danca_morte",
+        "reason": "Sustentação extrema no meio da luta."
       },
       {
-        "itemId": "forca_natureza",
-        "reason": "Defesa essencial contra dano mágico alto."
+        "itemId": "arco_escudo_imortal",
+        "reason": "Escudo gigante somado à passiva."
       },
       {
-        "itemId": "armadura_espinhos",
-        "reason": "Contra atiradores rápidos e cura forte."
+        "itemId": "anjo_guardiao",
+        "reason": "Garante impacto no R."
       }
     ],
     "runes": {
       "keystone": "conquistador",
       "primary": [
-        "demolir",
-        "ventos_revigorantes",
-        "perseveranca"
+        "triunfo",
+        "lenda_espontaneidade",
+        "ate_morte"
       ],
-      "secondary": "triunfo"
+      "secondary": "osso_revestido"
     },
     "skills": [
       {
@@ -13320,10 +13584,10 @@ export const FULL_ROSTER: ChampionGuide[] = [
         "phase": "Fim de jogo",
         "timeRange": "12+ min",
         "title": "Executar sua função na luta",
-        "tip": "Use Apoteose no momento certo junto da sua equipe e ative o encantamento da bota para sobreviver."
+        "tip": "Use Apoteose no momento certo junto da sua equipe e use seus itens defensivos e posicionamento para sobreviver."
       }
     ],
-    "patchNote": "Build atualizada para o Patch 7.3 (Wild Rift)."
+    "patchNote": "Build e runas revisadas para máxima sinergia no Patch 7.3 (Wild Rift)."
   },
   {
     "id": "nocturne",
@@ -13331,7 +13595,7 @@ export const FULL_ROSTER: ChampionGuide[] = [
     "title": "O Eterno Pesadelo",
     "lane": "selva",
     "tier": "S",
-    "roleClass": "Assassino Físico",
+    "roleClass": "Assassino · Global",
     "damageType": "Físico",
     "difficulty": "Fácil",
     "winRate": 52.8,
@@ -13343,12 +13607,12 @@ export const FULL_ROSTER: ChampionGuide[] = [
     "accentTo": "#F59E0B",
     "summary": "Nocturne (O Eterno Pesadelo) atua como assassino físico no Wild Rift. Use a build recomendada abaixo para extrair o máximo do campeão no meta do Patch 7.3.",
     "strengths": [
-      "Boa presença como assassino físico nas lutas de objetivo",
+      "Boa presença como assassino · global nas lutas de objetivo",
       "Build otimizada com foco em dano físico e consistência",
       "Sinergia forte com escolhas S+ do Patch 7.3"
     ],
     "weaknesses": [
-      "Precisa adaptar botas e itens situacionais conforme o time adversário",
+      "Adapte itens situacionais e posicionamento conforme a composição inimiga",
       "Vulnerável quando fica fora de posição ou sem os feitiços prontos"
     ],
     "spells": [
@@ -13359,29 +13623,33 @@ export const FULL_ROSTER: ChampionGuide[] = [
     "enchantment": "enc_protobelt",
     "coreItems": [
       "lamina_youmuu",
-      "eclipse",
+      "crepusculo_draktharr",
+      "limiar_noite",
       "serracao_serylda",
-      "danca_morte",
       "anjo_guardiao"
     ],
     "situationalItems": [
       {
-        "itemId": "mandibula_malmortius",
-        "reason": "Contra magos que explodem rápido."
+        "itemId": "espada_rei_destruido",
+        "reason": "Duelo mais forte contra lutadores."
       },
       {
-        "itemId": "lembrete_mortal",
-        "reason": "Contra times com muita cura."
+        "itemId": "arco_axioma",
+        "reason": "Reduz recarga do Ultimate (Paranoia)."
+      },
+      {
+        "itemId": "placa_hex_experimental",
+        "reason": "Velocidade absurda logo após ultar."
       }
     ],
     "runes": {
-      "keystone": "eletrocutar",
+      "keystone": "ritmo_fatal",
       "primary": [
         "impacto_repentino",
-        "brutal",
+        "triunfo",
         "golpe_misericordia"
       ],
-      "secondary": "triunfo"
+      "secondary": "lenda_aceleracao"
     },
     "skills": [
       {
@@ -13492,10 +13760,10 @@ export const FULL_ROSTER: ChampionGuide[] = [
         "phase": "Fim de jogo",
         "timeRange": "12+ min",
         "title": "Executar sua função na luta",
-        "tip": "Use Paranoia no momento certo junto da sua equipe e ative o encantamento da bota para sobreviver."
+        "tip": "Use Paranoia no momento certo junto da sua equipe e use seus itens defensivos e posicionamento para sobreviver."
       }
     ],
-    "patchNote": "Build atualizada para o Patch 7.3 (Wild Rift)."
+    "patchNote": "Build e runas revisadas para máxima sinergia no Patch 7.3 (Wild Rift)."
   },
   {
     "id": "norra",
@@ -13504,7 +13772,7 @@ export const FULL_ROSTER: ChampionGuide[] = [
     "lane": "meio",
     "secondaryLane": "suporte",
     "tier": "A",
-    "roleClass": "Mago de Controle",
+    "roleClass": "Mago · Artilharia",
     "damageType": "Mágico",
     "difficulty": "Média",
     "winRate": 50.3,
@@ -13516,12 +13784,12 @@ export const FULL_ROSTER: ChampionGuide[] = [
     "accentTo": "#60A5FA",
     "summary": "Norra (A Guardiã dos Portais) atua como mago de controle no Wild Rift. Use a build recomendada abaixo para extrair o máximo do campeão no meta do Patch 7.3.",
     "strengths": [
-      "Boa presença como mago de controle nas lutas de objetivo",
+      "Boa presença como mago · artilharia nas lutas de objetivo",
       "Build otimizada com foco em dano mágico e consistência",
       "Sinergia forte com escolhas S+ do Patch 7.3"
     ],
     "weaknesses": [
-      "Precisa adaptar botas e itens situacionais conforme o time adversário",
+      "Adapte itens situacionais e posicionamento conforme a composição inimiga",
       "Vulnerável quando fica fora de posição ou sem os feitiços prontos"
     ],
     "spells": [
@@ -13534,27 +13802,31 @@ export const FULL_ROSTER: ChampionGuide[] = [
       "eco_luden",
       "orbe_infinito",
       "rabadon",
-      "liandry",
-      "veu_banshee"
+      "foco_horizonte",
+      "cajado_vazio"
     ],
     "situationalItems": [
       {
-        "itemId": "morellonomicon",
-        "reason": "Corta-cura essencial contra sustentação."
+        "itemId": "ampulheta_zhonya",
+        "reason": "Proteção segura contra mergulhos."
       },
       {
-        "itemId": "cetro_rylai",
-        "reason": "Adiciona lentidão e vida extra."
+        "itemId": "liandry",
+        "reason": "Ótimo contra linhas de frente pesadas."
+      },
+      {
+        "itemId": "morellonomicon",
+        "reason": "Corta-cura situacional."
       }
     ],
     "runes": {
       "keystone": "eletrocutar",
       "primary": [
-        "chamuscar",
+        "brutal",
         "faixa_mana",
         "transcendencia"
       ],
-      "secondary": "golpe_misericordia"
+      "secondary": "tempestade_crescente"
     },
     "skills": [
       {
@@ -13665,10 +13937,10 @@ export const FULL_ROSTER: ChampionGuide[] = [
         "phase": "Fim de jogo",
         "timeRange": "12+ min",
         "title": "Executar sua função na luta",
-        "tip": "Use Travessia dos Reinos no momento certo junto da sua equipe e ative o encantamento da bota para sobreviver."
+        "tip": "Use Travessia dos Reinos no momento certo junto da sua equipe e use seus itens defensivos e posicionamento para sobreviver."
       }
     ],
-    "patchNote": "Campeã exclusiva de Wild Rift — forte controle e utilidade no Patch 7.3."
+    "patchNote": "Build e runas revisadas para máxima sinergia no Patch 7.3 (Wild Rift)."
   },
   {
     "id": "nunu_e_willump",
@@ -13676,7 +13948,7 @@ export const FULL_ROSTER: ChampionGuide[] = [
     "title": "O Garoto e seu Yeti",
     "lane": "selva",
     "tier": "A",
-    "roleClass": "Tanque · Linha de frente",
+    "roleClass": "Tanque · Objetivos",
     "damageType": "Mágico",
     "difficulty": "Fácil",
     "winRate": 50.4,
@@ -13688,12 +13960,12 @@ export const FULL_ROSTER: ChampionGuide[] = [
     "accentTo": "#34D399",
     "summary": "Nunu e Willump (O Garoto e seu Yeti) atua como tanque · linha de frente no Wild Rift. Use a build recomendada abaixo para extrair o máximo do campeão no meta do Patch 7.3.",
     "strengths": [
-      "Boa presença como tanque · linha de frente nas lutas de objetivo",
+      "Boa presença como tanque · objetivos nas lutas de objetivo",
       "Build otimizada com foco em dano mágico e consistência",
       "Sinergia forte com escolhas S+ do Patch 7.3"
     ],
     "weaknesses": [
-      "Precisa adaptar botas e itens situacionais conforme o time adversário",
+      "Adapte itens situacionais e posicionamento conforme a composição inimiga",
       "Vulnerável quando fica fora de posição ou sem os feitiços prontos"
     ],
     "spells": [
@@ -13704,29 +13976,33 @@ export const FULL_ROSTER: ChampionGuide[] = [
     "enchantment": "enc_gargolitica",
     "coreItems": [
       "egide_fogo",
-      "coracao_aco",
-      "armadura_espinhos",
+      "couraca_defunto",
       "forca_natureza",
-      "couraca_defunto"
+      "armadura_espinhos",
+      "armadura_warmog"
     ],
     "situationalItems": [
       {
-        "itemId": "pressagio_randuin",
-        "reason": "Contra times com muito dano crítico."
+        "itemId": "semelhança_espiritual",
+        "reason": "Cura ainda maior no Q."
       },
       {
-        "itemId": "semelhança_espiritual",
-        "reason": "Melhora curas e escudos recebidos."
+        "itemId": "jak_sho",
+        "reason": "Durabilidade extrema nas lutas finais."
+      },
+      {
+        "itemId": "pressagio_randuin",
+        "reason": "Reduz dano de críticos."
       }
     ],
     "runes": {
       "keystone": "soberano_gelo",
       "primary": [
+        "coragem_colosso",
         "ventos_revigorantes",
-        "perseveranca",
         "crescimento_excessivo"
       ],
-      "secondary": "demolir"
+      "secondary": "celeridade"
     },
     "skills": [
       {
@@ -13837,10 +14113,10 @@ export const FULL_ROSTER: ChampionGuide[] = [
         "phase": "Fim de jogo",
         "timeRange": "12+ min",
         "title": "Executar sua função na luta",
-        "tip": "Use Zero Absoluto no momento certo junto da sua equipe e ative o encantamento da bota para sobreviver."
+        "tip": "Use Zero Absoluto no momento certo junto da sua equipe e use seus itens defensivos e posicionamento para sobreviver."
       }
     ],
-    "patchNote": "Build atualizada para o Patch 7.3 (Wild Rift)."
+    "patchNote": "Build e runas revisadas para máxima sinergia no Patch 7.3 (Wild Rift)."
   },
   {
     "id": "olaf",
@@ -13849,8 +14125,8 @@ export const FULL_ROSTER: ChampionGuide[] = [
     "lane": "barao",
     "secondaryLane": "selva",
     "tier": "A",
-    "roleClass": "Tanque · Linha de frente",
-    "damageType": "Mágico",
+    "roleClass": "Colosso · Anti-CC",
+    "damageType": "Físico",
     "difficulty": "Fácil",
     "winRate": 50.2,
     "pickRate": 4.6,
@@ -13861,45 +14137,49 @@ export const FULL_ROSTER: ChampionGuide[] = [
     "accentTo": "#34D399",
     "summary": "Olaf (O Berserker) atua como tanque · linha de frente no Wild Rift. Use a build recomendada abaixo para extrair o máximo do campeão no meta do Patch 7.3.",
     "strengths": [
-      "Boa presença como tanque · linha de frente nas lutas de objetivo",
-      "Build otimizada com foco em dano mágico e consistência",
+      "Boa presença como colosso · anti-cc nas lutas de objetivo",
+      "Build otimizada com foco em dano físico e consistência",
       "Sinergia forte com escolhas S+ do Patch 7.3"
     ],
     "weaknesses": [
-      "Precisa adaptar botas e itens situacionais conforme o time adversário",
+      "Adapte itens situacionais e posicionamento conforme a composição inimiga",
       "Vulnerável quando fica fora de posição ou sem os feitiços prontos"
     ],
     "spells": [
       "flash",
-      "incendiar"
+      "fantasma"
     ],
-    "boots": "botas_aco",
+    "boots": "grevas_vorazes",
     "enchantment": "enc_gargolitica",
     "coreItems": [
-      "egide_fogo",
-      "coracao_aco",
-      "armadura_espinhos",
-      "forca_natureza",
-      "couraca_defunto"
+      "espada_rei_destruido",
+      "cutelo_negro",
+      "sinal_sterak",
+      "danca_morte",
+      "semelhança_espiritual"
     ],
     "situationalItems": [
       {
-        "itemId": "pressagio_randuin",
-        "reason": "Contra times com muito dano crítico."
+        "itemId": "jak_sho",
+        "reason": "Fica imortal correndo na backline com o R."
       },
       {
-        "itemId": "semelhança_espiritual",
-        "reason": "Melhora curas e escudos recebidos."
+        "itemId": "pressagio_randuin",
+        "reason": "Reduz dano de atiradores críticos."
+      },
+      {
+        "itemId": "forca_natureza",
+        "reason": "Velocidade e RM contra magos."
       }
     ],
     "runes": {
-      "keystone": "soberano_gelo",
+      "keystone": "conquistador",
       "primary": [
-        "ventos_revigorantes",
-        "perseveranca",
-        "crescimento_excessivo"
+        "triunfo",
+        "lenda_espontaneidade",
+        "ate_morte"
       ],
-      "secondary": "demolir"
+      "secondary": "manto_nimbus"
     },
     "skills": [
       {
@@ -14010,10 +14290,10 @@ export const FULL_ROSTER: ChampionGuide[] = [
         "phase": "Fim de jogo",
         "timeRange": "12+ min",
         "title": "Executar sua função na luta",
-        "tip": "Use Ragnarok no momento certo junto da sua equipe e ative o encantamento da bota para sobreviver."
+        "tip": "Use Ragnarok no momento certo junto da sua equipe e use seus itens defensivos e posicionamento para sobreviver."
       }
     ],
-    "patchNote": "Build atualizada para o Patch 7.3 (Wild Rift)."
+    "patchNote": "Build e runas revisadas para máxima sinergia no Patch 7.3 (Wild Rift)."
   },
   {
     "id": "orianna",
@@ -14021,7 +14301,7 @@ export const FULL_ROSTER: ChampionGuide[] = [
     "title": "A Donzela Mecânica",
     "lane": "meio",
     "tier": "S+",
-    "roleClass": "Mago de Controle",
+    "roleClass": "Mago · Controle",
     "damageType": "Mágico",
     "difficulty": "Média",
     "winRate": 53,
@@ -14033,45 +14313,49 @@ export const FULL_ROSTER: ChampionGuide[] = [
     "accentTo": "#60A5FA",
     "summary": "Orianna (A Donzela Mecânica) atua como mago de controle no Wild Rift. Use a build recomendada abaixo para extrair o máximo do campeão no meta do Patch 7.3.",
     "strengths": [
-      "Boa presença como mago de controle nas lutas de objetivo",
+      "Boa presença como mago · controle nas lutas de objetivo",
       "Build otimizada com foco em dano mágico e consistência",
       "Sinergia forte com escolhas S+ do Patch 7.3"
     ],
     "weaknesses": [
-      "Precisa adaptar botas e itens situacionais conforme o time adversário",
+      "Adapte itens situacionais e posicionamento conforme a composição inimiga",
       "Vulnerável quando fica fora de posição ou sem os feitiços prontos"
     ],
     "spells": [
       "flash",
       "barreira"
     ],
-    "boots": "botas_mana",
+    "boots": "botas_lucidez",
     "enchantment": "enc_estase",
     "coreItems": [
+      "cajado_arcanjo",
       "eco_luden",
-      "orbe_infinito",
+      "impulso_cosmico",
       "rabadon",
-      "liandry",
-      "veu_banshee"
+      "cajado_vazio"
     ],
     "situationalItems": [
       {
-        "itemId": "morellonomicon",
-        "reason": "Corta-cura essencial contra sustentação."
+        "itemId": "orbe_infinito",
+        "reason": "Explosão ainda maior no Ultimate."
       },
       {
-        "itemId": "cetro_rylai",
-        "reason": "Adiciona lentidão e vida extra."
+        "itemId": "ampulheta_zhonya",
+        "reason": "Essencial contra assassinos AD."
+      },
+      {
+        "itemId": "morellonomicon",
+        "reason": "Corta-cura fácil com a Bola."
       }
     ],
     "runes": {
-      "keystone": "eletrocutar",
+      "keystone": "aery",
       "primary": [
-        "chamuscar",
         "faixa_mana",
-        "transcendencia"
+        "transcendencia",
+        "tempestade_crescente"
       ],
-      "secondary": "golpe_misericordia"
+      "secondary": "chamuscar"
     },
     "skills": [
       {
@@ -14182,10 +14466,10 @@ export const FULL_ROSTER: ChampionGuide[] = [
         "phase": "Fim de jogo",
         "timeRange": "12+ min",
         "title": "Executar sua função na luta",
-        "tip": "Use Comando: Onda de Choque no momento certo junto da sua equipe e ative o encantamento da bota para sobreviver."
+        "tip": "Use Comando: Onda de Choque no momento certo junto da sua equipe e use seus itens defensivos e posicionamento para sobreviver."
       }
     ],
-    "patchNote": "Destaque S+ no meta atual do Patch 7.3."
+    "patchNote": "Build e runas revisadas para máxima sinergia no Patch 7.3 (Wild Rift)."
   },
   {
     "id": "ornn",
@@ -14193,8 +14477,8 @@ export const FULL_ROSTER: ChampionGuide[] = [
     "title": "O Fogo sob a Montanha",
     "lane": "barao",
     "tier": "S",
-    "roleClass": "Tanque · Linha de frente",
-    "damageType": "Mágico",
+    "roleClass": "Tanque · Iniciação",
+    "damageType": "Misto",
     "difficulty": "Média",
     "winRate": 52.3,
     "pickRate": 10.6,
@@ -14205,12 +14489,12 @@ export const FULL_ROSTER: ChampionGuide[] = [
     "accentTo": "#34D399",
     "summary": "Ornn (O Fogo sob a Montanha) atua como tanque · linha de frente no Wild Rift. Use a build recomendada abaixo para extrair o máximo do campeão no meta do Patch 7.3.",
     "strengths": [
-      "Boa presença como tanque · linha de frente nas lutas de objetivo",
-      "Build otimizada com foco em dano mágico e consistência",
+      "Boa presença como tanque · iniciação nas lutas de objetivo",
+      "Build otimizada com foco em dano misto e consistência",
       "Sinergia forte com escolhas S+ do Patch 7.3"
     ],
     "weaknesses": [
-      "Precisa adaptar botas e itens situacionais conforme o time adversário",
+      "Adapte itens situacionais e posicionamento conforme a composição inimiga",
       "Vulnerável quando fica fora de posição ou sem os feitiços prontos"
     ],
     "spells": [
@@ -14220,30 +14504,34 @@ export const FULL_ROSTER: ChampionGuide[] = [
     "boots": "botas_aco",
     "enchantment": "enc_gargolitica",
     "coreItems": [
-      "egide_fogo",
       "coracao_aco",
+      "egide_fogo",
       "armadura_espinhos",
       "forca_natureza",
-      "couraca_defunto"
+      "jak_sho"
     ],
     "situationalItems": [
       {
-        "itemId": "pressagio_randuin",
-        "reason": "Contra times com muito dano crítico."
+        "itemId": "mascara_abissal",
+        "reason": "Amplifica todo o dano mágico do combo."
       },
       {
-        "itemId": "semelhança_espiritual",
-        "reason": "Melhora curas e escudos recebidos."
+        "itemId": "coracao_congelado",
+        "reason": "Excelente contra atiradores rápidos."
+      },
+      {
+        "itemId": "pressagio_randuin",
+        "reason": "Reduz dano crítico inimigo."
       }
     ],
     "runes": {
-      "keystone": "soberano_gelo",
+      "keystone": "aperto_mortos",
       "primary": [
+        "demolir",
         "ventos_revigorantes",
-        "perseveranca",
         "crescimento_excessivo"
       ],
-      "secondary": "demolir"
+      "secondary": "inabalavel"
     },
     "skills": [
       {
@@ -14354,10 +14642,10 @@ export const FULL_ROSTER: ChampionGuide[] = [
         "phase": "Fim de jogo",
         "timeRange": "12+ min",
         "title": "Executar sua função na luta",
-        "tip": "Use Chamado do Deus da Forja no momento certo junto da sua equipe e ative o encantamento da bota para sobreviver."
+        "tip": "Use Chamado do Deus da Forja no momento certo junto da sua equipe e use seus itens defensivos e posicionamento para sobreviver."
       }
     ],
-    "patchNote": "Build atualizada para o Patch 7.3 (Wild Rift)."
+    "patchNote": "Build e runas revisadas para máxima sinergia no Patch 7.3 (Wild Rift)."
   },
   {
     "id": "pantheon",
@@ -14366,7 +14654,7 @@ export const FULL_ROSTER: ChampionGuide[] = [
     "lane": "meio",
     "secondaryLane": "selva",
     "tier": "A",
-    "roleClass": "Lutador · Duelo",
+    "roleClass": "Lutador · Explosão",
     "damageType": "Físico",
     "difficulty": "Fácil",
     "winRate": 51.5,
@@ -14378,47 +14666,47 @@ export const FULL_ROSTER: ChampionGuide[] = [
     "accentTo": "#E6B34B",
     "summary": "Pantheon (A Lança Indestrutível) atua como lutador · duelo no Wild Rift. Use a build recomendada abaixo para extrair o máximo do campeão no meta do Patch 7.3.",
     "strengths": [
-      "Boa presença como lutador · duelo nas lutas de objetivo",
+      "Boa presença como lutador · explosão nas lutas de objetivo",
       "Build otimizada com foco em dano físico e consistência",
       "Sinergia forte com escolhas S+ do Patch 7.3"
     ],
     "weaknesses": [
-      "Precisa adaptar botas e itens situacionais conforme o time adversário",
+      "Adapte itens situacionais e posicionamento conforme a composição inimiga",
       "Vulnerável quando fica fora de posição ou sem os feitiços prontos"
     ],
     "spells": [
       "flash",
       "incendiar"
     ],
-    "boots": "botas_aco",
+    "boots": "botas_dinamismo",
     "enchantment": "enc_gargolitica",
     "coreItems": [
-      "forca_trindade",
+      "eclipse",
       "cutelo_negro",
-      "sinal_sterak",
+      "espada_rei_destruido",
       "danca_morte",
       "anjo_guardiao"
     ],
     "situationalItems": [
       {
-        "itemId": "ruptor_divino",
-        "reason": "Melhor opção contra times com 2+ tanques."
+        "itemId": "lamina_youmuu",
+        "reason": "Mais mobilidade para roaming e snowball."
       },
       {
-        "itemId": "forca_natureza",
-        "reason": "Defesa essencial contra dano mágico alto."
+        "itemId": "presa_serpente",
+        "reason": "Corta escudos com o W fortalecido."
       },
       {
-        "itemId": "armadura_espinhos",
-        "reason": "Contra atiradores rápidos e cura forte."
+        "itemId": "sinal_sterak",
+        "reason": "Sobrevivência extra ao saltar com o R."
       }
     ],
     "runes": {
-      "keystone": "conquistador",
+      "keystone": "fortalecimento",
       "primary": [
-        "demolir",
-        "ventos_revigorantes",
-        "perseveranca"
+        "impacto_repentino",
+        "golpe_misericordia",
+        "brutal"
       ],
       "secondary": "triunfo"
     },
@@ -14531,10 +14819,10 @@ export const FULL_ROSTER: ChampionGuide[] = [
         "phase": "Fim de jogo",
         "timeRange": "12+ min",
         "title": "Executar sua função na luta",
-        "tip": "Use Constelação Cadente no momento certo junto da sua equipe e ative o encantamento da bota para sobreviver."
+        "tip": "Use Constelação Cadente no momento certo junto da sua equipe e use seus itens defensivos e posicionamento para sobreviver."
       }
     ],
-    "patchNote": "Build atualizada para o Patch 7.3 (Wild Rift)."
+    "patchNote": "Build e runas revisadas para máxima sinergia no Patch 7.3 (Wild Rift)."
   },
   {
     "id": "poppy",
@@ -14543,7 +14831,7 @@ export const FULL_ROSTER: ChampionGuide[] = [
     "lane": "barao",
     "secondaryLane": "selva",
     "tier": "A",
-    "roleClass": "Tanque · Linha de frente",
+    "roleClass": "Tanque · Anti-dash",
     "damageType": "Físico",
     "difficulty": "Média",
     "winRate": 50.9,
@@ -14555,12 +14843,12 @@ export const FULL_ROSTER: ChampionGuide[] = [
     "accentTo": "#34D399",
     "summary": "Poppy (A Guardiã do Martelo) atua como tanque · linha de frente no Wild Rift. Use a build recomendada abaixo para extrair o máximo do campeão no meta do Patch 7.3.",
     "strengths": [
-      "Boa presença como tanque · linha de frente nas lutas de objetivo",
+      "Boa presença como tanque · anti-dash nas lutas de objetivo",
       "Build otimizada com foco em dano físico e consistência",
       "Sinergia forte com escolhas S+ do Patch 7.3"
     ],
     "weaknesses": [
-      "Precisa adaptar botas e itens situacionais conforme o time adversário",
+      "Adapte itens situacionais e posicionamento conforme a composição inimiga",
       "Vulnerável quando fica fora de posição ou sem os feitiços prontos"
     ],
     "spells": [
@@ -14570,28 +14858,32 @@ export const FULL_ROSTER: ChampionGuide[] = [
     "boots": "botas_aco",
     "enchantment": "enc_gargolitica",
     "coreItems": [
-      "egide_fogo",
       "coracao_aco",
+      "egide_fogo",
       "armadura_espinhos",
       "forca_natureza",
-      "couraca_defunto"
+      "jak_sho"
     ],
     "situationalItems": [
       {
-        "itemId": "pressagio_randuin",
-        "reason": "Contra times com muito dano crítico."
+        "itemId": "manopla_glacinata",
+        "reason": "Slow extra para acertar o E na parede."
       },
       {
-        "itemId": "semelhança_espiritual",
-        "reason": "Melhora curas e escudos recebidos."
+        "itemId": "couraca_defunto",
+        "reason": "Velocidade para flanquear e empurrar alvos."
+      },
+      {
+        "itemId": "pressagio_randuin",
+        "reason": "Corta críticos nas lutas longas."
       }
     ],
     "runes": {
-      "keystone": "soberano_gelo",
+      "keystone": "aperto_mortos",
       "primary": [
+        "osso_revestido",
         "ventos_revigorantes",
-        "perseveranca",
-        "crescimento_excessivo"
+        "inabalavel"
       ],
       "secondary": "demolir"
     },
@@ -14704,10 +14996,10 @@ export const FULL_ROSTER: ChampionGuide[] = [
         "phase": "Fim de jogo",
         "timeRange": "12+ min",
         "title": "Executar sua função na luta",
-        "tip": "Use Veredito da Guardiã no momento certo junto da sua equipe e ative o encantamento da bota para sobreviver."
+        "tip": "Use Veredito da Guardiã no momento certo junto da sua equipe e use seus itens defensivos e posicionamento para sobreviver."
       }
     ],
-    "patchNote": "Build atualizada para o Patch 7.3 (Wild Rift)."
+    "patchNote": "Build e runas revisadas para máxima sinergia no Patch 7.3 (Wild Rift)."
   },
   {
     "id": "pyke",
@@ -14715,7 +15007,7 @@ export const FULL_ROSTER: ChampionGuide[] = [
     "title": "O Estripador das Águas Sangrentas",
     "lane": "suporte",
     "tier": "A",
-    "roleClass": "Assassino Físico",
+    "roleClass": "Suporte · Assassino",
     "damageType": "Físico",
     "difficulty": "Média",
     "winRate": 49.8,
@@ -14727,45 +15019,49 @@ export const FULL_ROSTER: ChampionGuide[] = [
     "accentTo": "#F59E0B",
     "summary": "Pyke (O Estripador das Águas Sangrentas) atua como assassino físico no Wild Rift. Use a build recomendada abaixo para extrair o máximo do campeão no meta do Patch 7.3.",
     "strengths": [
-      "Boa presença como assassino físico nas lutas de objetivo",
+      "Boa presença como suporte · assassino nas lutas de objetivo",
       "Build otimizada com foco em dano físico e consistência",
       "Sinergia forte com escolhas S+ do Patch 7.3"
     ],
     "weaknesses": [
-      "Precisa adaptar botas e itens situacionais conforme o time adversário",
+      "Adapte itens situacionais e posicionamento conforme a composição inimiga",
       "Vulnerável quando fica fora de posição ou sem os feitiços prontos"
     ],
     "spells": [
       "flash",
       "incendiar"
     ],
-    "boots": "botas_dinamismo",
+    "boots": "botas_rapidez",
     "enchantment": "enc_protobelt",
     "coreItems": [
       "lamina_youmuu",
-      "eclipse",
-      "serracao_serylda",
-      "danca_morte",
-      "anjo_guardiao"
+      "glaive_umbrial",
+      "limiar_noite",
+      "arco_axioma",
+      "presa_serpente"
     ],
     "situationalItems": [
       {
-        "itemId": "mandibula_malmortius",
-        "reason": "Contra magos que explodem rápido."
+        "itemId": "anjo_guardiao",
+        "reason": "Garante mais um Ultimate na luta."
       },
       {
-        "itemId": "lembrete_mortal",
-        "reason": "Contra times com muita cura."
+        "itemId": "serracao_serylda",
+        "reason": "Lentidão e penetração de armadura."
+      },
+      {
+        "itemId": "crepusculo_draktharr",
+        "reason": "Dano extra para garantir execuções."
       }
     ],
     "runes": {
       "keystone": "eletrocutar",
       "primary": [
         "impacto_repentino",
-        "brutal",
-        "golpe_misericordia"
+        "globos_oculares",
+        "cacador_incansavel"
       ],
-      "secondary": "triunfo"
+      "secondary": "osso_revestido"
     },
     "skills": [
       {
@@ -14876,10 +15172,10 @@ export const FULL_ROSTER: ChampionGuide[] = [
         "phase": "Fim de jogo",
         "timeRange": "12+ min",
         "title": "Executar sua função na luta",
-        "tip": "Use Morte das Profundezas no momento certo junto da sua equipe e ative o encantamento da bota para sobreviver."
+        "tip": "Use Morte das Profundezas no momento certo junto da sua equipe e use seus itens defensivos e posicionamento para sobreviver."
       }
     ],
-    "patchNote": "Build atualizada para o Patch 7.3 (Wild Rift)."
+    "patchNote": "Build e runas revisadas para máxima sinergia no Patch 7.3 (Wild Rift)."
   },
   {
     "id": "rakan",
@@ -14887,8 +15183,8 @@ export const FULL_ROSTER: ChampionGuide[] = [
     "title": "O Charmoso",
     "lane": "suporte",
     "tier": "A",
-    "roleClass": "Lutador · Duelo",
-    "damageType": "Físico",
+    "roleClass": "Tanque / Utilidade · Iniciação",
+    "damageType": "Mágico",
     "difficulty": "Média",
     "winRate": 50,
     "pickRate": 4.2,
@@ -14899,49 +15195,49 @@ export const FULL_ROSTER: ChampionGuide[] = [
     "accentTo": "#E6B34B",
     "summary": "Rakan (O Charmoso) atua como lutador · duelo no Wild Rift. Use a build recomendada abaixo para extrair o máximo do campeão no meta do Patch 7.3.",
     "strengths": [
-      "Boa presença como lutador · duelo nas lutas de objetivo",
-      "Build otimizada com foco em dano físico e consistência",
+      "Boa presença como tanque / utilidade · iniciação nas lutas de objetivo",
+      "Build otimizada com foco em dano mágico e consistência",
       "Sinergia forte com escolhas S+ do Patch 7.3"
     ],
     "weaknesses": [
-      "Precisa adaptar botas e itens situacionais conforme o time adversário",
+      "Adapte itens situacionais e posicionamento conforme a composição inimiga",
       "Vulnerável quando fica fora de posição ou sem os feitiços prontos"
     ],
     "spells": [
       "flash",
       "incendiar"
     ],
-    "boots": "botas_aco",
+    "boots": "botas_lucidez",
     "enchantment": "enc_gargolitica",
     "coreItems": [
-      "forca_trindade",
-      "cutelo_negro",
-      "sinal_sterak",
-      "danca_morte",
-      "anjo_guardiao"
+      "convergencia_zeke",
+      "promessa_protetor",
+      "hino_belico_shurelya",
+      "redencao",
+      "forca_natureza"
     ],
     "situationalItems": [
       {
-        "itemId": "ruptor_divino",
-        "reason": "Melhor opção contra times com 2+ tanques."
+        "itemId": "mandato_imperial",
+        "reason": "Mais dano no combo W+R."
       },
       {
-        "itemId": "forca_natureza",
-        "reason": "Defesa essencial contra dano mágico alto."
+        "itemId": "eco_harmonico",
+        "reason": "Aumenta cura e escudos se jogar encantador."
       },
       {
         "itemId": "armadura_espinhos",
-        "reason": "Contra atiradores rápidos e cura forte."
+        "reason": "Corta-cura para a linha de frente."
       }
     ],
     "runes": {
-      "keystone": "conquistador",
+      "keystone": "soberano_gelo",
       "primary": [
-        "demolir",
-        "ventos_revigorantes",
-        "perseveranca"
+        "fonte_vida",
+        "coragem_colosso",
+        "transcendencia"
       ],
-      "secondary": "triunfo"
+      "secondary": "celeridade"
     },
     "skills": [
       {
@@ -15052,10 +15348,10 @@ export const FULL_ROSTER: ChampionGuide[] = [
         "phase": "Fim de jogo",
         "timeRange": "12+ min",
         "title": "Executar sua função na luta",
-        "tip": "Use Rapidez no momento certo junto da sua equipe e ative o encantamento da bota para sobreviver."
+        "tip": "Use Rapidez no momento certo junto da sua equipe e use seus itens defensivos e posicionamento para sobreviver."
       }
     ],
-    "patchNote": "Build atualizada para o Patch 7.3 (Wild Rift)."
+    "patchNote": "Build e runas revisadas para máxima sinergia no Patch 7.3 (Wild Rift)."
   },
   {
     "id": "rammus",
@@ -15063,7 +15359,7 @@ export const FULL_ROSTER: ChampionGuide[] = [
     "title": "O Tatu Blindado",
     "lane": "selva",
     "tier": "A",
-    "roleClass": "Tanque · Linha de frente",
+    "roleClass": "Tanque · Anti-AD",
     "damageType": "Mágico",
     "difficulty": "Média",
     "winRate": 51.5,
@@ -15075,12 +15371,12 @@ export const FULL_ROSTER: ChampionGuide[] = [
     "accentTo": "#34D399",
     "summary": "Rammus (O Tatu Blindado) atua como tanque · linha de frente no Wild Rift. Use a build recomendada abaixo para extrair o máximo do campeão no meta do Patch 7.3.",
     "strengths": [
-      "Boa presença como tanque · linha de frente nas lutas de objetivo",
+      "Boa presença como tanque · anti-ad nas lutas de objetivo",
       "Build otimizada com foco em dano mágico e consistência",
       "Sinergia forte com escolhas S+ do Patch 7.3"
     ],
     "weaknesses": [
-      "Precisa adaptar botas e itens situacionais conforme o time adversário",
+      "Adapte itens situacionais e posicionamento conforme a composição inimiga",
       "Vulnerável quando fica fora de posição ou sem os feitiços prontos"
     ],
     "spells": [
@@ -15090,30 +15386,34 @@ export const FULL_ROSTER: ChampionGuide[] = [
     "boots": "botas_aco",
     "enchantment": "enc_gargolitica",
     "coreItems": [
-      "egide_fogo",
-      "coracao_aco",
       "armadura_espinhos",
-      "forca_natureza",
-      "couraca_defunto"
+      "couraca_defunto",
+      "egide_fogo",
+      "jak_sho",
+      "forca_natureza"
     ],
     "situationalItems": [
       {
-        "itemId": "pressagio_randuin",
-        "reason": "Contra times com muito dano crítico."
+        "itemId": "coracao_congelado",
+        "reason": "Ótimo contra atiradores de muita velocidade de ataque."
       },
       {
-        "itemId": "semelhança_espiritual",
-        "reason": "Melhora curas e escudos recebidos."
+        "itemId": "pressagio_randuin",
+        "reason": "Counter direto de críticos."
+      },
+      {
+        "itemId": "armadura_warmog",
+        "reason": "Regeneração para gankar sem parar."
       }
     ],
     "runes": {
       "keystone": "soberano_gelo",
       "primary": [
-        "ventos_revigorantes",
+        "coragem_colosso",
         "perseveranca",
         "crescimento_excessivo"
       ],
-      "secondary": "demolir"
+      "secondary": "celeridade"
     },
     "skills": [
       {
@@ -15224,10 +15524,10 @@ export const FULL_ROSTER: ChampionGuide[] = [
         "phase": "Fim de jogo",
         "timeRange": "12+ min",
         "title": "Executar sua função na luta",
-        "tip": "Use Colisão Ascendente no momento certo junto da sua equipe e ative o encantamento da bota para sobreviver."
+        "tip": "Use Colisão Ascendente no momento certo junto da sua equipe e use seus itens defensivos e posicionamento para sobreviver."
       }
     ],
-    "patchNote": "Build atualizada para o Patch 7.3 (Wild Rift)."
+    "patchNote": "Build e runas revisadas para máxima sinergia no Patch 7.3 (Wild Rift)."
   },
   {
     "id": "rek_sai",
@@ -15235,8 +15535,8 @@ export const FULL_ROSTER: ChampionGuide[] = [
     "title": "A Escavadora do Vazio",
     "lane": "selva",
     "tier": "S+",
-    "roleClass": "Tanque · Linha de frente",
-    "damageType": "Mágico",
+    "roleClass": "Lutador · Pressão Inicial",
+    "damageType": "Físico",
     "difficulty": "Fácil",
     "winRate": 53.3,
     "pickRate": 13.9,
@@ -15247,12 +15547,12 @@ export const FULL_ROSTER: ChampionGuide[] = [
     "accentTo": "#34D399",
     "summary": "Rek'Sai (A Escavadora do Vazio) atua como tanque · linha de frente no Wild Rift. Use a build recomendada abaixo para extrair o máximo do campeão no meta do Patch 7.3.",
     "strengths": [
-      "Boa presença como tanque · linha de frente nas lutas de objetivo",
-      "Build otimizada com foco em dano mágico e consistência",
+      "Boa presença como lutador · pressão inicial nas lutas de objetivo",
+      "Build otimizada com foco em dano físico e consistência",
       "Sinergia forte com escolhas S+ do Patch 7.3"
     ],
     "weaknesses": [
-      "Precisa adaptar botas e itens situacionais conforme o time adversário",
+      "Adapte itens situacionais e posicionamento conforme a composição inimiga",
       "Vulnerável quando fica fora de posição ou sem os feitiços prontos"
     ],
     "spells": [
@@ -15262,30 +15562,34 @@ export const FULL_ROSTER: ChampionGuide[] = [
     "boots": "botas_aco",
     "enchantment": "enc_gargolitica",
     "coreItems": [
-      "egide_fogo",
-      "coracao_aco",
-      "armadura_espinhos",
-      "forca_natureza",
-      "couraca_defunto"
+      "cutelo_negro",
+      "hidra_titanica",
+      "sinal_sterak",
+      "danca_morte",
+      "anjo_guardiao"
     ],
     "situationalItems": [
       {
-        "itemId": "pressagio_randuin",
-        "reason": "Contra times com muito dano crítico."
+        "itemId": "limiar_noite",
+        "reason": "Evita CC ao sair do túnel."
       },
       {
-        "itemId": "semelhança_espiritual",
-        "reason": "Melhora curas e escudos recebidos."
+        "itemId": "eclipse",
+        "reason": "Mais burst em ganks iniciais."
+      },
+      {
+        "itemId": "forca_natureza",
+        "reason": "Defesa contra magos."
       }
     ],
     "runes": {
-      "keystone": "soberano_gelo",
+      "keystone": "conquistador",
       "primary": [
-        "ventos_revigorantes",
-        "perseveranca",
-        "crescimento_excessivo"
+        "impacto_repentino",
+        "triunfo",
+        "ate_morte"
       ],
-      "secondary": "demolir"
+      "secondary": "celeridade"
     },
     "skills": [
       {
@@ -15396,10 +15700,10 @@ export const FULL_ROSTER: ChampionGuide[] = [
         "phase": "Fim de jogo",
         "timeRange": "12+ min",
         "title": "Executar sua função na luta",
-        "tip": "Use Investida do Vazio no momento certo junto da sua equipe e ative o encantamento da bota para sobreviver."
+        "tip": "Use Investida do Vazio no momento certo junto da sua equipe e use seus itens defensivos e posicionamento para sobreviver."
       }
     ],
-    "patchNote": "Destaque S+ no meta atual do Patch 7.3."
+    "patchNote": "Build e runas revisadas para máxima sinergia no Patch 7.3 (Wild Rift)."
   },
   {
     "id": "rell",
@@ -15424,40 +15728,44 @@ export const FULL_ROSTER: ChampionGuide[] = [
       "Sinergia forte com escolhas S+ do Patch 7.3"
     ],
     "weaknesses": [
-      "Precisa adaptar botas e itens situacionais conforme o time adversário",
+      "Adapte itens situacionais e posicionamento conforme a composição inimiga",
       "Vulnerável quando fica fora de posição ou sem os feitiços prontos"
     ],
     "spells": [
       "flash",
-      "incendiar"
+      "exaustao"
     ],
-    "boots": "botas_lucidez",
+    "boots": "botas_aco",
     "enchantment": "enc_gargolitica",
     "coreItems": [
       "convergencia_zeke",
       "promessa_protetor",
-      "couraca_defunto",
       "armadura_espinhos",
-      "forca_natureza"
+      "forca_natureza",
+      "jak_sho"
     ],
     "situationalItems": [
       {
-        "itemId": "pressagio_randuin",
-        "reason": "Reduz dano de atiradores críticos."
+        "itemId": "couraca_defunto",
+        "reason": "Velocidade para conectar o W+R."
       },
       {
-        "itemId": "coracao_aco",
-        "reason": "Se quiser escalar muita vida máxima."
+        "itemId": "redencao",
+        "reason": "Cura forte durante o controle em área."
+      },
+      {
+        "itemId": "pressagio_randuin",
+        "reason": "Reduz dano de críticos inimigos."
       }
     ],
     "runes": {
       "keystone": "soberano_gelo",
       "primary": [
-        "ataque_sequencia",
-        "fonte_vida",
+        "hexflash",
+        "coragem_colosso",
         "perseveranca"
       ],
-      "secondary": "hexflash"
+      "secondary": "fonte_vida"
     },
     "skills": [
       {
@@ -15568,10 +15876,10 @@ export const FULL_ROSTER: ChampionGuide[] = [
         "phase": "Fim de jogo",
         "timeRange": "12+ min",
         "title": "Executar sua função na luta",
-        "tip": "Use Tempestade Magnética no momento certo junto da sua equipe e ative o encantamento da bota para sobreviver."
+        "tip": "Use Tempestade Magnética no momento certo junto da sua equipe e use seus itens defensivos e posicionamento para sobreviver."
       }
     ],
-    "patchNote": "Build atualizada para o Patch 7.3 (Wild Rift)."
+    "patchNote": "Build e runas revisadas para máxima sinergia no Patch 7.3 (Wild Rift)."
   },
   {
     "id": "renekton",
@@ -15579,8 +15887,8 @@ export const FULL_ROSTER: ChampionGuide[] = [
     "title": "O Carniceiro das Areias",
     "lane": "barao",
     "tier": "A",
-    "roleClass": "Tanque · Linha de frente",
-    "damageType": "Mágico",
+    "roleClass": "Lutador · Early Game",
+    "damageType": "Físico",
     "difficulty": "Fácil",
     "winRate": 50.9,
     "pickRate": 6.7,
@@ -15591,12 +15899,12 @@ export const FULL_ROSTER: ChampionGuide[] = [
     "accentTo": "#34D399",
     "summary": "Renekton (O Carniceiro das Areias) atua como tanque · linha de frente no Wild Rift. Use a build recomendada abaixo para extrair o máximo do campeão no meta do Patch 7.3.",
     "strengths": [
-      "Boa presença como tanque · linha de frente nas lutas de objetivo",
-      "Build otimizada com foco em dano mágico e consistência",
+      "Boa presença como lutador · early game nas lutas de objetivo",
+      "Build otimizada com foco em dano físico e consistência",
       "Sinergia forte com escolhas S+ do Patch 7.3"
     ],
     "weaknesses": [
-      "Precisa adaptar botas e itens situacionais conforme o time adversário",
+      "Adapte itens situacionais e posicionamento conforme a composição inimiga",
       "Vulnerável quando fica fora de posição ou sem os feitiços prontos"
     ],
     "spells": [
@@ -15606,30 +15914,34 @@ export const FULL_ROSTER: ChampionGuide[] = [
     "boots": "botas_aco",
     "enchantment": "enc_gargolitica",
     "coreItems": [
-      "egide_fogo",
-      "coracao_aco",
-      "armadura_espinhos",
-      "forca_natureza",
-      "couraca_defunto"
+      "ceu_dividido",
+      "cutelo_negro",
+      "sinal_sterak",
+      "danca_morte",
+      "anjo_guardiao"
     ],
     "situationalItems": [
       {
-        "itemId": "pressagio_randuin",
-        "reason": "Contra times com muito dano crítico."
+        "itemId": "eclipse",
+        "reason": "Trocas curtas ainda mais fortes na rota."
+      },
+      {
+        "itemId": "espada_rei_destruido",
+        "reason": "Ótimo contra lutadores de muita vida."
       },
       {
         "itemId": "semelhança_espiritual",
-        "reason": "Melhora curas e escudos recebidos."
+        "reason": "Amplifica a cura do Q fortalecido."
       }
     ],
     "runes": {
-      "keystone": "soberano_gelo",
+      "keystone": "conquistador",
       "primary": [
-        "ventos_revigorantes",
-        "perseveranca",
-        "crescimento_excessivo"
+        "triunfo",
+        "lenda_aceleracao",
+        "ate_morte"
       ],
-      "secondary": "demolir"
+      "secondary": "osso_revestido"
     },
     "skills": [
       {
@@ -15740,10 +16052,10 @@ export const FULL_ROSTER: ChampionGuide[] = [
         "phase": "Fim de jogo",
         "timeRange": "12+ min",
         "title": "Executar sua função na luta",
-        "tip": "Use Dominus no momento certo junto da sua equipe e ative o encantamento da bota para sobreviver."
+        "tip": "Use Dominus no momento certo junto da sua equipe e use seus itens defensivos e posicionamento para sobreviver."
       }
     ],
-    "patchNote": "Build atualizada para o Patch 7.3 (Wild Rift)."
+    "patchNote": "Build e runas revisadas para máxima sinergia no Patch 7.3 (Wild Rift)."
   },
   {
     "id": "rengar",
@@ -15752,7 +16064,7 @@ export const FULL_ROSTER: ChampionGuide[] = [
     "lane": "selva",
     "secondaryLane": "barao",
     "tier": "A",
-    "roleClass": "Assassino Físico",
+    "roleClass": "Assassino · Explosão",
     "damageType": "Físico",
     "difficulty": "Difícil",
     "winRate": 50.4,
@@ -15764,12 +16076,12 @@ export const FULL_ROSTER: ChampionGuide[] = [
     "accentTo": "#F59E0B",
     "summary": "Rengar (O Acossador da Alcateia) atua como assassino físico no Wild Rift. Use a build recomendada abaixo para extrair o máximo do campeão no meta do Patch 7.3.",
     "strengths": [
-      "Boa presença como assassino físico nas lutas de objetivo",
+      "Boa presença como assassino · explosão nas lutas de objetivo",
       "Build otimizada com foco em dano físico e consistência",
       "Sinergia forte com escolhas S+ do Patch 7.3"
     ],
     "weaknesses": [
-      "Precisa adaptar botas e itens situacionais conforme o time adversário",
+      "Adapte itens situacionais e posicionamento conforme a composição inimiga",
       "Vulnerável quando fica fora de posição ou sem os feitiços prontos"
     ],
     "spells": [
@@ -15780,29 +16092,33 @@ export const FULL_ROSTER: ChampionGuide[] = [
     "enchantment": "enc_protobelt",
     "coreItems": [
       "lamina_youmuu",
-      "eclipse",
-      "serracao_serylda",
-      "danca_morte",
-      "anjo_guardiao"
+      "a_coletora",
+      "gume_infinito",
+      "lembranca_dominik",
+      "sedenta_sangue"
     ],
     "situationalItems": [
       {
-        "itemId": "mandibula_malmortius",
-        "reason": "Contra magos que explodem rápido."
+        "itemId": "limiar_noite",
+        "reason": "Bloqueia o primeiro CC ao saltar do arbusto."
       },
       {
-        "itemId": "lembrete_mortal",
-        "reason": "Contra times com muita cura."
+        "itemId": "lamina_youmuu",
+        "reason": "Mais velocidade para caçar alvos isolados."
+      },
+      {
+        "itemId": "presa_serpente",
+        "reason": "Corta escudos de encantadores."
       }
     ],
     "runes": {
       "keystone": "eletrocutar",
       "primary": [
         "impacto_repentino",
-        "brutal",
+        "globos_oculares",
         "golpe_misericordia"
       ],
-      "secondary": "triunfo"
+      "secondary": "cacador_incansavel"
     },
     "skills": [
       {
@@ -15913,10 +16229,10 @@ export const FULL_ROSTER: ChampionGuide[] = [
         "phase": "Fim de jogo",
         "timeRange": "12+ min",
         "title": "Executar sua função na luta",
-        "tip": "Use Furor da Caçada no momento certo junto da sua equipe e ative o encantamento da bota para sobreviver."
+        "tip": "Use Furor da Caçada no momento certo junto da sua equipe e use seus itens defensivos e posicionamento para sobreviver."
       }
     ],
-    "patchNote": "Build atualizada para o Patch 7.3 (Wild Rift)."
+    "patchNote": "Build e runas revisadas para máxima sinergia no Patch 7.3 (Wild Rift)."
   },
   {
     "id": "riven",
@@ -15925,7 +16241,7 @@ export const FULL_ROSTER: ChampionGuide[] = [
     "lane": "barao",
     "secondaryLane": "selva",
     "tier": "A",
-    "roleClass": "Lutador · Duelo",
+    "roleClass": "Lutador · Combos",
     "damageType": "Físico",
     "difficulty": "Difícil",
     "winRate": 50.1,
@@ -15937,49 +16253,49 @@ export const FULL_ROSTER: ChampionGuide[] = [
     "accentTo": "#E6B34B",
     "summary": "Riven (A Exilada) atua como lutador · duelo no Wild Rift. Use a build recomendada abaixo para extrair o máximo do campeão no meta do Patch 7.3.",
     "strengths": [
-      "Boa presença como lutador · duelo nas lutas de objetivo",
+      "Boa presença como lutador · combos nas lutas de objetivo",
       "Build otimizada com foco em dano físico e consistência",
       "Sinergia forte com escolhas S+ do Patch 7.3"
     ],
     "weaknesses": [
-      "Precisa adaptar botas e itens situacionais conforme o time adversário",
+      "Adapte itens situacionais e posicionamento conforme a composição inimiga",
       "Vulnerável quando fica fora de posição ou sem os feitiços prontos"
     ],
     "spells": [
       "flash",
       "incendiar"
     ],
-    "boots": "botas_aco",
+    "boots": "botas_lucidez",
     "enchantment": "enc_gargolitica",
     "coreItems": [
-      "forca_trindade",
+      "eclipse",
+      "ceu_dividido",
       "cutelo_negro",
-      "sinal_sterak",
       "danca_morte",
-      "anjo_guardiao"
+      "sinal_sterak"
     ],
     "situationalItems": [
       {
-        "itemId": "ruptor_divino",
-        "reason": "Melhor opção contra times com 2+ tanques."
+        "itemId": "anjo_guardiao",
+        "reason": "Ideal para entrar na backline nas lutas finais."
       },
       {
-        "itemId": "forca_natureza",
-        "reason": "Defesa essencial contra dano mágico alto."
+        "itemId": "serracao_serylda",
+        "reason": "Penetração pesada contra armadura."
       },
       {
-        "itemId": "armadura_espinhos",
-        "reason": "Contra atiradores rápidos e cura forte."
+        "itemId": "mandibula_malmortius",
+        "reason": "Escudo mágico para duelar contra magos."
       }
     ],
     "runes": {
       "keystone": "conquistador",
       "primary": [
-        "demolir",
-        "ventos_revigorantes",
-        "perseveranca"
+        "impacto_repentino",
+        "lenda_aceleracao",
+        "ate_morte"
       ],
-      "secondary": "triunfo"
+      "secondary": "osso_revestido"
     },
     "skills": [
       {
@@ -16090,10 +16406,10 @@ export const FULL_ROSTER: ChampionGuide[] = [
         "phase": "Fim de jogo",
         "timeRange": "12+ min",
         "title": "Executar sua função na luta",
-        "tip": "Use Lâmina do Exílio no momento certo junto da sua equipe e ative o encantamento da bota para sobreviver."
+        "tip": "Use Lâmina do Exílio no momento certo junto da sua equipe e use seus itens defensivos e posicionamento para sobreviver."
       }
     ],
-    "patchNote": "Build atualizada para o Patch 7.3 (Wild Rift)."
+    "patchNote": "Build e runas revisadas para máxima sinergia no Patch 7.3 (Wild Rift)."
   },
   {
     "id": "rumble",
@@ -16102,7 +16418,7 @@ export const FULL_ROSTER: ChampionGuide[] = [
     "lane": "barao",
     "secondaryLane": "selva",
     "tier": "A",
-    "roleClass": "Lutador Mágico",
+    "roleClass": "Lutador Mágico · Área",
     "damageType": "Mágico",
     "difficulty": "Difícil",
     "winRate": 50,
@@ -16114,12 +16430,12 @@ export const FULL_ROSTER: ChampionGuide[] = [
     "accentTo": "#14B8A6",
     "summary": "Rumble (A Ameaça Mecânica) atua como lutador mágico no Wild Rift. Use a build recomendada abaixo para extrair o máximo do campeão no meta do Patch 7.3.",
     "strengths": [
-      "Boa presença como lutador mágico nas lutas de objetivo",
+      "Boa presença como lutador mágico · área nas lutas de objetivo",
       "Build otimizada com foco em dano mágico e consistência",
       "Sinergia forte com escolhas S+ do Patch 7.3"
     ],
     "weaknesses": [
-      "Precisa adaptar botas e itens situacionais conforme o time adversário",
+      "Adapte itens situacionais e posicionamento conforme a composição inimiga",
       "Vulnerável quando fica fora de posição ou sem os feitiços prontos"
     ],
     "spells": [
@@ -16129,30 +16445,34 @@ export const FULL_ROSTER: ChampionGuide[] = [
     "boots": "botas_mana",
     "enchantment": "enc_estase",
     "coreItems": [
+      "liandry",
       "criafendas",
-      "dente_nashor",
       "orbe_infinito",
       "rabadon",
-      "cetro_rylai"
+      "cajado_vazio"
     ],
     "situationalItems": [
       {
-        "itemId": "morellonomicon",
-        "reason": "Se o inimigo curar muito."
+        "itemId": "ampulheta_zhonya",
+        "reason": "Fica intocável queimando todos com o Q ligado."
       },
       {
-        "itemId": "veu_banshee",
-        "reason": "Mais segurança contra explosões."
+        "itemId": "morellonomicon",
+        "reason": "Corta-cura fácil no Equalizador (R)."
+      },
+      {
+        "itemId": "cetro_rylai",
+        "reason": "Mantém inimigos presos dentro do Ultimate."
       }
     ],
     "runes": {
-      "keystone": "conquistador",
+      "keystone": "impeto_gradual",
       "primary": [
-        "impacto_repentino",
-        "brutal",
-        "golpe_misericordia"
+        "golpe_baixo",
+        "tempestade_crescente",
+        "transcendencia"
       ],
-      "secondary": "triunfo"
+      "secondary": "osso_revestido"
     },
     "skills": [
       {
@@ -16263,10 +16583,10 @@ export const FULL_ROSTER: ChampionGuide[] = [
         "phase": "Fim de jogo",
         "timeRange": "12+ min",
         "title": "Executar sua função na luta",
-        "tip": "Use O Equalizador no momento certo junto da sua equipe e ative o encantamento da bota para sobreviver."
+        "tip": "Use O Equalizador no momento certo junto da sua equipe e use seus itens defensivos e posicionamento para sobreviver."
       }
     ],
-    "patchNote": "Build atualizada para o Patch 7.3 (Wild Rift)."
+    "patchNote": "Build e runas revisadas para máxima sinergia no Patch 7.3 (Wild Rift)."
   },
   {
     "id": "ryze",
@@ -16274,7 +16594,7 @@ export const FULL_ROSTER: ChampionGuide[] = [
     "title": "O Mago Rúnico",
     "lane": "meio",
     "tier": "S",
-    "roleClass": "Mago de Controle",
+    "roleClass": "Mago de Batalha · Mana",
     "damageType": "Mágico",
     "difficulty": "Média",
     "winRate": 52.3,
@@ -16286,45 +16606,49 @@ export const FULL_ROSTER: ChampionGuide[] = [
     "accentTo": "#60A5FA",
     "summary": "Ryze (O Mago Rúnico) atua como mago de controle no Wild Rift. Use a build recomendada abaixo para extrair o máximo do campeão no meta do Patch 7.3.",
     "strengths": [
-      "Boa presença como mago de controle nas lutas de objetivo",
+      "Boa presença como mago de batalha · mana nas lutas de objetivo",
       "Build otimizada com foco em dano mágico e consistência",
       "Sinergia forte com escolhas S+ do Patch 7.3"
     ],
     "weaknesses": [
-      "Precisa adaptar botas e itens situacionais conforme o time adversário",
+      "Adapte itens situacionais e posicionamento conforme a composição inimiga",
       "Vulnerável quando fica fora de posição ou sem os feitiços prontos"
     ],
     "spells": [
       "flash",
-      "barreira"
+      "fantasma"
     ],
-    "boots": "botas_mana",
+    "boots": "botas_lucidez",
     "enchantment": "enc_estase",
     "coreItems": [
-      "eco_luden",
-      "orbe_infinito",
+      "bastao_eras",
+      "cajado_arcanjo",
       "rabadon",
-      "liandry",
-      "veu_banshee"
+      "cajado_vazio",
+      "criafendas"
     ],
     "situationalItems": [
       {
-        "itemId": "morellonomicon",
-        "reason": "Corta-cura essencial contra sustentação."
+        "itemId": "impulso_cosmico",
+        "reason": "Aceleração e velocidade para caitar sem parar."
       },
       {
-        "itemId": "cetro_rylai",
-        "reason": "Adiciona lentidão e vida extra."
+        "itemId": "coracao_congelado",
+        "reason": "Converte mana em dano e te deixa muito tanque."
+      },
+      {
+        "itemId": "ampulheta_zhonya",
+        "reason": "Permite ultar fora de perigo com segurança."
       }
     ],
     "runes": {
-      "keystone": "eletrocutar",
+      "keystone": "impeto_gradual",
       "primary": [
-        "chamuscar",
         "faixa_mana",
-        "transcendencia"
+        "transcendencia",
+        "tempestade_crescente"
       ],
-      "secondary": "golpe_misericordia"
+      "secondary": "manto_nimbus"
     },
     "skills": [
       {
@@ -16435,10 +16759,10 @@ export const FULL_ROSTER: ChampionGuide[] = [
         "phase": "Fim de jogo",
         "timeRange": "12+ min",
         "title": "Executar sua função na luta",
-        "tip": "Use Portal de Reinos no momento certo junto da sua equipe e ative o encantamento da bota para sobreviver."
+        "tip": "Use Portal de Reinos no momento certo junto da sua equipe e use seus itens defensivos e posicionamento para sobreviver."
       }
     ],
-    "patchNote": "Build atualizada para o Patch 7.3 (Wild Rift)."
+    "patchNote": "Build e runas revisadas para máxima sinergia no Patch 7.3 (Wild Rift)."
   },
   {
     "id": "samira",
@@ -16446,7 +16770,7 @@ export const FULL_ROSTER: ChampionGuide[] = [
     "title": "A Rosa do Deserto",
     "lane": "dragao",
     "tier": "S",
-    "roleClass": "Atirador de Crítico",
+    "roleClass": "Atirador · Combo / Ult",
     "damageType": "Físico",
     "difficulty": "Média",
     "winRate": 52.9,
@@ -16458,45 +16782,49 @@ export const FULL_ROSTER: ChampionGuide[] = [
     "accentTo": "#EC4899",
     "summary": "Samira (A Rosa do Deserto) atua como atirador de crítico no Wild Rift. Use a build recomendada abaixo para extrair o máximo do campeão no meta do Patch 7.3.",
     "strengths": [
-      "Boa presença como atirador de crítico nas lutas de objetivo",
+      "Boa presença como atirador · combo / ult nas lutas de objetivo",
       "Build otimizada com foco em dano físico e consistência",
       "Sinergia forte com escolhas S+ do Patch 7.3"
     ],
     "weaknesses": [
-      "Precisa adaptar botas e itens situacionais conforme o time adversário",
+      "Adapte itens situacionais e posicionamento conforme a composição inimiga",
       "Vulnerável quando fica fora de posição ou sem os feitiços prontos"
     ],
     "spells": [
       "flash",
-      "barreira"
+      "incendiar"
     ],
     "boots": "grevas_vorazes",
     "enchantment": "enc_estase",
     "coreItems": [
-      "yun_tal",
+      "a_coletora",
       "gume_infinito",
-      "canhao_fumegante",
+      "sedenta_sangue",
       "lembrete_mortal",
       "anjo_guardiao"
     ],
     "situationalItems": [
       {
-        "itemId": "mandibula_malmortius",
-        "reason": "Proteção contra magos fortes."
+        "itemId": "arco_escudo_imortal",
+        "reason": "Ótimo contra explosão quando entrar com o R."
       },
       {
-        "itemId": "bencao_mikael",
-        "reason": "Para limpar atordoamentos perigosos."
+        "itemId": "danca_morte",
+        "reason": "Sobrevive aos resets dentro do time inimigo."
+      },
+      {
+        "itemId": "lembranca_dominik",
+        "reason": "Contra tanques sem cura."
       }
     ],
     "runes": {
-      "keystone": "ritmo_fatal",
+      "keystone": "conquistador",
       "primary": [
-        "brutal",
-        "lenda_espontaneidade",
-        "golpe_misericordia"
+        "triunfo",
+        "lenda_linhagem",
+        "ate_morte"
       ],
-      "secondary": "triunfo"
+      "secondary": "osso_revestido"
     },
     "skills": [
       {
@@ -16607,10 +16935,10 @@ export const FULL_ROSTER: ChampionGuide[] = [
         "phase": "Fim de jogo",
         "timeRange": "12+ min",
         "title": "Executar sua função na luta",
-        "tip": "Use Gatilho Infernal no momento certo junto da sua equipe e ative o encantamento da bota para sobreviver."
+        "tip": "Use Gatilho Infernal no momento certo junto da sua equipe e use seus itens defensivos e posicionamento para sobreviver."
       }
     ],
-    "patchNote": "Build atualizada para o Patch 7.3 (Wild Rift)."
+    "patchNote": "Build e runas revisadas para máxima sinergia no Patch 7.3 (Wild Rift)."
   },
   {
     "id": "senna",
@@ -16619,7 +16947,7 @@ export const FULL_ROSTER: ChampionGuide[] = [
     "lane": "suporte",
     "secondaryLane": "dragao",
     "tier": "A",
-    "roleClass": "Atirador de Crítico",
+    "roleClass": "Suporte · Atirador",
     "damageType": "Físico",
     "difficulty": "Média",
     "winRate": 51.2,
@@ -16631,45 +16959,49 @@ export const FULL_ROSTER: ChampionGuide[] = [
     "accentTo": "#EC4899",
     "summary": "Senna (A Redentora) atua como atirador de crítico no Wild Rift. Use a build recomendada abaixo para extrair o máximo do campeão no meta do Patch 7.3.",
     "strengths": [
-      "Boa presença como atirador de crítico nas lutas de objetivo",
+      "Boa presença como suporte · atirador nas lutas de objetivo",
       "Build otimizada com foco em dano físico e consistência",
       "Sinergia forte com escolhas S+ do Patch 7.3"
     ],
     "weaknesses": [
-      "Precisa adaptar botas e itens situacionais conforme o time adversário",
+      "Adapte itens situacionais e posicionamento conforme a composição inimiga",
       "Vulnerável quando fica fora de posição ou sem os feitiços prontos"
     ],
     "spells": [
       "flash",
-      "barreira"
+      "curar"
     ],
-    "boots": "grevas_vorazes",
+    "boots": "botas_rapidez",
     "enchantment": "enc_estase",
     "coreItems": [
-      "yun_tal",
-      "gume_infinito",
+      "cutelo_negro",
       "canhao_fumegante",
       "lembrete_mortal",
+      "gume_infinito",
       "anjo_guardiao"
     ],
     "situationalItems": [
       {
-        "itemId": "mandibula_malmortius",
-        "reason": "Proteção contra magos fortes."
+        "itemId": "glaive_umbrial",
+        "reason": "Controle de visão excelente para suporte."
       },
       {
-        "itemId": "bencao_mikael",
-        "reason": "Para limpar atordoamentos perigosos."
+        "itemId": "presa_serpente",
+        "reason": "Ótimo contra times cheios de escudos."
+      },
+      {
+        "itemId": "serracao_serylda",
+        "reason": "Lentidão fácil de longa distância."
       }
     ],
     "runes": {
-      "keystone": "ritmo_fatal",
+      "keystone": "agilidade_pes",
       "primary": [
-        "brutal",
-        "lenda_espontaneidade",
-        "golpe_misericordia"
+        "faixa_mana",
+        "lenda_aceleracao",
+        "tempestade_crescente"
       ],
-      "secondary": "triunfo"
+      "secondary": "golpe_misericordia"
     },
     "skills": [
       {
@@ -16780,10 +17112,10 @@ export const FULL_ROSTER: ChampionGuide[] = [
         "phase": "Fim de jogo",
         "timeRange": "12+ min",
         "title": "Executar sua função na luta",
-        "tip": "Use Sombra da Alvorada no momento certo junto da sua equipe e ative o encantamento da bota para sobreviver."
+        "tip": "Use Sombra da Alvorada no momento certo junto da sua equipe e use seus itens defensivos e posicionamento para sobreviver."
       }
     ],
-    "patchNote": "Build atualizada para o Patch 7.3 (Wild Rift)."
+    "patchNote": "Build e runas revisadas para máxima sinergia no Patch 7.3 (Wild Rift)."
   },
   {
     "id": "seraphine",
@@ -16792,7 +17124,7 @@ export const FULL_ROSTER: ChampionGuide[] = [
     "lane": "suporte",
     "secondaryLane": "meio",
     "tier": "A",
-    "roleClass": "Encantador · Proteção",
+    "roleClass": "Suporte · Controle / Escudo",
     "damageType": "Mágico",
     "difficulty": "Fácil",
     "winRate": 50.8,
@@ -16804,12 +17136,12 @@ export const FULL_ROSTER: ChampionGuide[] = [
     "accentTo": "#C084FC",
     "summary": "Seraphine (A Cantora Sonhadora) atua como encantador · proteção no Wild Rift. Use a build recomendada abaixo para extrair o máximo do campeão no meta do Patch 7.3.",
     "strengths": [
-      "Boa presença como encantador · proteção nas lutas de objetivo",
+      "Boa presença como suporte · controle / escudo nas lutas de objetivo",
       "Build otimizada com foco em dano mágico e consistência",
       "Sinergia forte com escolhas S+ do Patch 7.3"
     ],
     "weaknesses": [
-      "Precisa adaptar botas e itens situacionais conforme o time adversário",
+      "Adapte itens situacionais e posicionamento conforme a composição inimiga",
       "Vulnerável quando fica fora de posição ou sem os feitiços prontos"
     ],
     "spells": [
@@ -16820,29 +17152,33 @@ export const FULL_ROSTER: ChampionGuide[] = [
     "enchantment": "enc_medalhao",
     "coreItems": [
       "eco_harmonico",
-      "turibulo_ardente",
       "cajado_agua_fluida",
-      "promessa_protetor",
-      "veu_banshee"
+      "mandato_imperial",
+      "redencao",
+      "cetro_rylai"
     ],
     "situationalItems": [
       {
-        "itemId": "morellonomicon",
-        "reason": "Corta-cura quando o inimigo regenera muita vida."
+        "itemId": "turibulo_ardente",
+        "reason": "Forte se tiver 2+ atacantes rápidos no time."
       },
       {
-        "itemId": "ampulheta_zhonya",
-        "reason": "Proteção contra assassinos focando você."
+        "itemId": "bencao_mikael",
+        "reason": "Salva aliados de CC."
+      },
+      {
+        "itemId": "morellonomicon",
+        "reason": "Corta-cura em área fácil."
       }
     ],
     "runes": {
       "keystone": "aery",
       "primary": [
-        "chamuscar",
-        "fonte_vida",
-        "transcendencia"
+        "faixa_mana",
+        "transcendencia",
+        "revitalizar"
       ],
-      "secondary": "faixa_mana"
+      "secondary": "fonte_vida"
     },
     "skills": [
       {
@@ -16953,10 +17289,10 @@ export const FULL_ROSTER: ChampionGuide[] = [
         "phase": "Fim de jogo",
         "timeRange": "12+ min",
         "title": "Executar sua função na luta",
-        "tip": "Use Bis no momento certo junto da sua equipe e ative o encantamento da bota para sobreviver."
+        "tip": "Use Bis no momento certo junto da sua equipe e use seus itens defensivos e posicionamento para sobreviver."
       }
     ],
-    "patchNote": "Build atualizada para o Patch 7.3 (Wild Rift)."
+    "patchNote": "Build e runas revisadas para máxima sinergia no Patch 7.3 (Wild Rift)."
   },
   {
     "id": "sett",
@@ -16965,8 +17301,8 @@ export const FULL_ROSTER: ChampionGuide[] = [
     "lane": "barao",
     "secondaryLane": "suporte",
     "tier": "S",
-    "roleClass": "Tanque · Linha de frente",
-    "damageType": "Mágico",
+    "roleClass": "Colosso · Linha de Frente",
+    "damageType": "Físico",
     "difficulty": "Fácil",
     "winRate": 51.9,
     "pickRate": 9.4,
@@ -16977,12 +17313,12 @@ export const FULL_ROSTER: ChampionGuide[] = [
     "accentTo": "#34D399",
     "summary": "Sett (O Chefe) atua como tanque · linha de frente no Wild Rift. Use a build recomendada abaixo para extrair o máximo do campeão no meta do Patch 7.3.",
     "strengths": [
-      "Boa presença como tanque · linha de frente nas lutas de objetivo",
-      "Build otimizada com foco em dano mágico e consistência",
+      "Boa presença como colosso · linha de frente nas lutas de objetivo",
+      "Build otimizada com foco em dano físico e consistência",
       "Sinergia forte com escolhas S+ do Patch 7.3"
     ],
     "weaknesses": [
-      "Precisa adaptar botas e itens situacionais conforme o time adversário",
+      "Adapte itens situacionais e posicionamento conforme a composição inimiga",
       "Vulnerável quando fica fora de posição ou sem os feitiços prontos"
     ],
     "spells": [
@@ -16992,30 +17328,34 @@ export const FULL_ROSTER: ChampionGuide[] = [
     "boots": "botas_aco",
     "enchantment": "enc_gargolitica",
     "coreItems": [
-      "egide_fogo",
       "coracao_aco",
-      "armadura_espinhos",
-      "forca_natureza",
-      "couraca_defunto"
+      "hidra_titanica",
+      "sinal_sterak",
+      "ceu_dividido",
+      "sangue_senhor"
     ],
     "situationalItems": [
       {
-        "itemId": "pressagio_randuin",
-        "reason": "Contra times com muito dano crítico."
+        "itemId": "forca_natureza",
+        "reason": "Velocidade e RM contra dano mágico."
       },
       {
-        "itemId": "semelhança_espiritual",
-        "reason": "Melhora curas e escudos recebidos."
+        "itemId": "armadura_espinhos",
+        "reason": "Corta-cura essencial contra ADCs."
+      },
+      {
+        "itemId": "armadura_warmog",
+        "reason": "Mais vida bruta para explodir com o W."
       }
     ],
     "runes": {
-      "keystone": "soberano_gelo",
+      "keystone": "aperto_mortos",
       "primary": [
+        "demolir",
         "ventos_revigorantes",
-        "perseveranca",
         "crescimento_excessivo"
       ],
-      "secondary": "demolir"
+      "secondary": "ate_morte"
     },
     "skills": [
       {
@@ -17126,10 +17466,10 @@ export const FULL_ROSTER: ChampionGuide[] = [
         "phase": "Fim de jogo",
         "timeRange": "12+ min",
         "title": "Executar sua função na luta",
-        "tip": "Use Hora do Show no momento certo junto da sua equipe e ative o encantamento da bota para sobreviver."
+        "tip": "Use Hora do Show no momento certo junto da sua equipe e use seus itens defensivos e posicionamento para sobreviver."
       }
     ],
-    "patchNote": "Build atualizada para o Patch 7.3 (Wild Rift)."
+    "patchNote": "Build e runas revisadas para máxima sinergia no Patch 7.3 (Wild Rift)."
   },
   {
     "id": "shen",
@@ -17138,8 +17478,8 @@ export const FULL_ROSTER: ChampionGuide[] = [
     "lane": "barao",
     "secondaryLane": "suporte",
     "tier": "S+",
-    "roleClass": "Tanque · Linha de frente",
-    "damageType": "Mágico",
+    "roleClass": "Tanque · Global",
+    "damageType": "Misto",
     "difficulty": "Fácil",
     "winRate": 52.6,
     "pickRate": 10.4,
@@ -17150,12 +17490,12 @@ export const FULL_ROSTER: ChampionGuide[] = [
     "accentTo": "#34D399",
     "summary": "Shen (O Olho do Crepúsculo) atua como tanque · linha de frente no Wild Rift. Use a build recomendada abaixo para extrair o máximo do campeão no meta do Patch 7.3.",
     "strengths": [
-      "Boa presença como tanque · linha de frente nas lutas de objetivo",
-      "Build otimizada com foco em dano mágico e consistência",
+      "Boa presença como tanque · global nas lutas de objetivo",
+      "Build otimizada com foco em dano misto e consistência",
       "Sinergia forte com escolhas S+ do Patch 7.3"
     ],
     "weaknesses": [
-      "Precisa adaptar botas e itens situacionais conforme o time adversário",
+      "Adapte itens situacionais e posicionamento conforme a composição inimiga",
       "Vulnerável quando fica fora de posição ou sem os feitiços prontos"
     ],
     "spells": [
@@ -17166,29 +17506,33 @@ export const FULL_ROSTER: ChampionGuide[] = [
     "enchantment": "enc_gargolitica",
     "coreItems": [
       "egide_fogo",
-      "coracao_aco",
+      "hidra_titanica",
       "armadura_espinhos",
       "forca_natureza",
-      "couraca_defunto"
+      "armadura_warmog"
     ],
     "situationalItems": [
       {
+        "itemId": "jak_sho",
+        "reason": "Sobrevive após ultar na linha de frente."
+      },
+      {
         "itemId": "pressagio_randuin",
-        "reason": "Contra times com muito dano crítico."
+        "reason": "Ótimo contra atiradores críticos."
       },
       {
         "itemId": "semelhança_espiritual",
-        "reason": "Melhora curas e escudos recebidos."
+        "reason": "Escudos maiores na passiva."
       }
     ],
     "runes": {
-      "keystone": "soberano_gelo",
+      "keystone": "aperto_mortos",
       "primary": [
+        "demolir",
         "ventos_revigorantes",
-        "perseveranca",
         "crescimento_excessivo"
       ],
-      "secondary": "demolir"
+      "secondary": "transcendencia"
     },
     "skills": [
       {
@@ -17299,10 +17643,10 @@ export const FULL_ROSTER: ChampionGuide[] = [
         "phase": "Fim de jogo",
         "timeRange": "12+ min",
         "title": "Executar sua função na luta",
-        "tip": "Use Manter a União no momento certo junto da sua equipe e ative o encantamento da bota para sobreviver."
+        "tip": "Use Manter a União no momento certo junto da sua equipe e use seus itens defensivos e posicionamento para sobreviver."
       }
     ],
-    "patchNote": "Destaque S+ no meta atual do Patch 7.3."
+    "patchNote": "Build e runas revisadas para máxima sinergia no Patch 7.3 (Wild Rift)."
   },
   {
     "id": "shyvana",
@@ -17311,8 +17655,8 @@ export const FULL_ROSTER: ChampionGuide[] = [
     "lane": "selva",
     "secondaryLane": "barao",
     "tier": "S+",
-    "roleClass": "Tanque · Linha de frente",
-    "damageType": "Mágico",
+    "roleClass": "Lutador · Dragão",
+    "damageType": "Misto",
     "difficulty": "Fácil",
     "winRate": 52.6,
     "pickRate": 19.3,
@@ -17323,12 +17667,12 @@ export const FULL_ROSTER: ChampionGuide[] = [
     "accentTo": "#34D399",
     "summary": "Shyvana (A Meio-Dragão) atua como tanque · linha de frente no Wild Rift. Use a build recomendada abaixo para extrair o máximo do campeão no meta do Patch 7.3.",
     "strengths": [
-      "Boa presença como tanque · linha de frente nas lutas de objetivo",
-      "Build otimizada com foco em dano mágico e consistência",
+      "Boa presença como lutador · dragão nas lutas de objetivo",
+      "Build otimizada com foco em dano misto e consistência",
       "Sinergia forte com escolhas S+ do Patch 7.3"
     ],
     "weaknesses": [
-      "Precisa adaptar botas e itens situacionais conforme o time adversário",
+      "Adapte itens situacionais e posicionamento conforme a composição inimiga",
       "Vulnerável quando fica fora de posição ou sem os feitiços prontos"
     ],
     "spells": [
@@ -17338,30 +17682,34 @@ export const FULL_ROSTER: ChampionGuide[] = [
     "boots": "botas_aco",
     "enchantment": "enc_gargolitica",
     "coreItems": [
-      "egide_fogo",
-      "coracao_aco",
-      "armadura_espinhos",
-      "forca_natureza",
-      "couraca_defunto"
+      "forca_trindade",
+      "espada_rei_destruido",
+      "hidra_titanica",
+      "sinal_sterak",
+      "jak_sho"
     ],
     "situationalItems": [
       {
-        "itemId": "pressagio_randuin",
-        "reason": "Contra times com muito dano crítico."
+        "itemId": "dente_nashor",
+        "reason": "Para jogar com estilo híbrido/AP explosivo."
       },
       {
-        "itemId": "semelhança_espiritual",
-        "reason": "Melhora curas e escudos recebidos."
+        "itemId": "couraca_defunto",
+        "reason": "Velocidade para chegar no time inimigo."
+      },
+      {
+        "itemId": "forca_natureza",
+        "reason": "RM contra dano mágico contínuo."
       }
     ],
     "runes": {
-      "keystone": "soberano_gelo",
+      "keystone": "conquistador",
       "primary": [
-        "ventos_revigorantes",
-        "perseveranca",
-        "crescimento_excessivo"
+        "triunfo",
+        "lenda_espontaneidade",
+        "ate_morte"
       ],
-      "secondary": "demolir"
+      "secondary": "crescimento_excessivo"
     },
     "skills": [
       {
@@ -17472,10 +17820,10 @@ export const FULL_ROSTER: ChampionGuide[] = [
         "phase": "Fim de jogo",
         "timeRange": "12+ min",
         "title": "Executar sua função na luta",
-        "tip": "Use Descida do Dragão no momento certo junto da sua equipe e ative o encantamento da bota para sobreviver."
+        "tip": "Use Descida do Dragão no momento certo junto da sua equipe e use seus itens defensivos e posicionamento para sobreviver."
       }
     ],
-    "patchNote": "Destaque S+ no meta atual do Patch 7.3."
+    "patchNote": "Build e runas revisadas para máxima sinergia no Patch 7.3 (Wild Rift)."
   },
   {
     "id": "singed",
@@ -17483,7 +17831,7 @@ export const FULL_ROSTER: ChampionGuide[] = [
     "title": "O Químico Louco",
     "lane": "barao",
     "tier": "B",
-    "roleClass": "Mago de Controle",
+    "roleClass": "Tanque Mágico · Disruptor",
     "damageType": "Mágico",
     "difficulty": "Média",
     "winRate": 49.2,
@@ -17495,45 +17843,49 @@ export const FULL_ROSTER: ChampionGuide[] = [
     "accentTo": "#60A5FA",
     "summary": "Singed (O Químico Louco) atua como mago de controle no Wild Rift. Use a build recomendada abaixo para extrair o máximo do campeão no meta do Patch 7.3.",
     "strengths": [
-      "Boa presença como mago de controle nas lutas de objetivo",
+      "Boa presença como tanque mágico · disruptor nas lutas de objetivo",
       "Build otimizada com foco em dano mágico e consistência",
       "Sinergia forte com escolhas S+ do Patch 7.3"
     ],
     "weaknesses": [
-      "Precisa adaptar botas e itens situacionais conforme o time adversário",
+      "Adapte itens situacionais e posicionamento conforme a composição inimiga",
       "Vulnerável quando fica fora de posição ou sem os feitiços prontos"
     ],
     "spells": [
       "flash",
-      "barreira"
+      "fantasma"
     ],
-    "boots": "botas_mana",
+    "boots": "botas_rapidez",
     "enchantment": "enc_estase",
     "coreItems": [
-      "eco_luden",
-      "orbe_infinito",
-      "rabadon",
+      "cetro_rylai",
       "liandry",
-      "veu_banshee"
+      "jak_sho",
+      "couraca_defunto",
+      "forca_natureza"
     ],
     "situationalItems": [
       {
-        "itemId": "morellonomicon",
-        "reason": "Corta-cura essencial contra sustentação."
+        "itemId": "criafendas",
+        "reason": "Sustain forte se estiver na frente do jogo."
       },
       {
-        "itemId": "cetro_rylai",
-        "reason": "Adiciona lentidão e vida extra."
+        "itemId": "armadura_espinhos",
+        "reason": "Corta-cura contra curandeiros e ADCs."
+      },
+      {
+        "itemId": "armadura_warmog",
+        "reason": "Mais pressão para proxy e lutas longas."
       }
     ],
     "runes": {
-      "keystone": "eletrocutar",
+      "keystone": "impeto_gradual",
       "primary": [
-        "chamuscar",
-        "faixa_mana",
-        "transcendencia"
+        "celeridade",
+        "manto_nimbus",
+        "crescimento_excessivo"
       ],
-      "secondary": "golpe_misericordia"
+      "secondary": "triunfo"
     },
     "skills": [
       {
@@ -17644,10 +17996,10 @@ export const FULL_ROSTER: ChampionGuide[] = [
         "phase": "Fim de jogo",
         "timeRange": "12+ min",
         "title": "Executar sua função na luta",
-        "tip": "Use Poção da Insanidade no momento certo junto da sua equipe e ative o encantamento da bota para sobreviver."
+        "tip": "Use Poção da Insanidade no momento certo junto da sua equipe e use seus itens defensivos e posicionamento para sobreviver."
       }
     ],
-    "patchNote": "Build atualizada para o Patch 7.3 (Wild Rift)."
+    "patchNote": "Build e runas revisadas para máxima sinergia no Patch 7.3 (Wild Rift)."
   },
   {
     "id": "sion",
@@ -17656,7 +18008,7 @@ export const FULL_ROSTER: ChampionGuide[] = [
     "lane": "barao",
     "secondaryLane": "suporte",
     "tier": "A",
-    "roleClass": "Tanque · Linha de frente",
+    "roleClass": "Tanque · Split-push",
     "damageType": "Físico",
     "difficulty": "Média",
     "winRate": 50.4,
@@ -17668,12 +18020,12 @@ export const FULL_ROSTER: ChampionGuide[] = [
     "accentTo": "#34D399",
     "summary": "Sion (O Colosso Morto-Vivo) atua como tanque · linha de frente no Wild Rift. Use a build recomendada abaixo para extrair o máximo do campeão no meta do Patch 7.3.",
     "strengths": [
-      "Boa presença como tanque · linha de frente nas lutas de objetivo",
+      "Boa presença como tanque · split-push nas lutas de objetivo",
       "Build otimizada com foco em dano físico e consistência",
       "Sinergia forte com escolhas S+ do Patch 7.3"
     ],
     "weaknesses": [
-      "Precisa adaptar botas e itens situacionais conforme o time adversário",
+      "Adapte itens situacionais e posicionamento conforme a composição inimiga",
       "Vulnerável quando fica fora de posição ou sem os feitiços prontos"
     ],
     "spells": [
@@ -17683,30 +18035,34 @@ export const FULL_ROSTER: ChampionGuide[] = [
     "boots": "botas_aco",
     "enchantment": "enc_gargolitica",
     "coreItems": [
-      "egide_fogo",
       "coracao_aco",
-      "armadura_espinhos",
-      "forca_natureza",
-      "couraca_defunto"
+      "egide_fogo",
+      "hidra_titanica",
+      "armadura_warmog",
+      "jak_sho"
     ],
     "situationalItems": [
       {
-        "itemId": "pressagio_randuin",
-        "reason": "Contra times com muito dano crítico."
+        "itemId": "armadura_espinhos",
+        "reason": "Corta-cura contra duelistas de sustain."
       },
       {
-        "itemId": "semelhança_espiritual",
-        "reason": "Melhora curas e escudos recebidos."
+        "itemId": "quebracascos",
+        "reason": "Derruba torres em segundos."
+      },
+      {
+        "itemId": "forca_natureza",
+        "reason": "RM contra dano mágico contínuo."
       }
     ],
     "runes": {
-      "keystone": "soberano_gelo",
+      "keystone": "aperto_mortos",
       "primary": [
+        "demolir",
         "ventos_revigorantes",
-        "perseveranca",
         "crescimento_excessivo"
       ],
-      "secondary": "demolir"
+      "secondary": "inabalavel"
     },
     "skills": [
       {
@@ -17817,10 +18173,10 @@ export const FULL_ROSTER: ChampionGuide[] = [
         "phase": "Fim de jogo",
         "timeRange": "12+ min",
         "title": "Executar sua função na luta",
-        "tip": "Use Investida Incontrolável no momento certo junto da sua equipe e ative o encantamento da bota para sobreviver."
+        "tip": "Use Investida Incontrolável no momento certo junto da sua equipe e use seus itens defensivos e posicionamento para sobreviver."
       }
     ],
-    "patchNote": "Build atualizada para o Patch 7.3 (Wild Rift)."
+    "patchNote": "Build e runas revisadas para máxima sinergia no Patch 7.3 (Wild Rift)."
   },
   {
     "id": "sivir",
@@ -17828,7 +18184,7 @@ export const FULL_ROSTER: ChampionGuide[] = [
     "title": "A Mestra da Batalha",
     "lane": "dragao",
     "tier": "A",
-    "roleClass": "Atirador de Crítico",
+    "roleClass": "Atirador · Área / Crítico",
     "damageType": "Físico",
     "difficulty": "Fácil",
     "winRate": 51,
@@ -17840,45 +18196,49 @@ export const FULL_ROSTER: ChampionGuide[] = [
     "accentTo": "#EC4899",
     "summary": "Sivir (A Mestra da Batalha) atua como atirador de crítico no Wild Rift. Use a build recomendada abaixo para extrair o máximo do campeão no meta do Patch 7.3.",
     "strengths": [
-      "Boa presença como atirador de crítico nas lutas de objetivo",
+      "Boa presença como atirador · área / crítico nas lutas de objetivo",
       "Build otimizada com foco em dano físico e consistência",
       "Sinergia forte com escolhas S+ do Patch 7.3"
     ],
     "weaknesses": [
-      "Precisa adaptar botas e itens situacionais conforme o time adversário",
+      "Adapte itens situacionais e posicionamento conforme a composição inimiga",
       "Vulnerável quando fica fora de posição ou sem os feitiços prontos"
     ],
     "spells": [
       "flash",
-      "barreira"
+      "curar"
     ],
     "boots": "grevas_vorazes",
     "enchantment": "enc_estase",
     "coreItems": [
-      "yun_tal",
+      "colhedor_essencia",
+      "laminas_navori",
       "gume_infinito",
-      "canhao_fumegante",
-      "lembrete_mortal",
-      "anjo_guardiao"
+      "dancarino_fantasma",
+      "lembrete_mortal"
     ],
     "situationalItems": [
       {
-        "itemId": "mandibula_malmortius",
-        "reason": "Proteção contra magos fortes."
+        "itemId": "sedenta_sangue",
+        "reason": "Sustentação forte para jogar segura."
       },
       {
-        "itemId": "bencao_mikael",
-        "reason": "Para limpar atordoamentos perigosos."
+        "itemId": "anjo_guardiao",
+        "reason": "Proteção final."
+      },
+      {
+        "itemId": "furacao_runaan",
+        "reason": "Limpeza de ondas ainda mais rápida."
       }
     ],
     "runes": {
       "keystone": "ritmo_fatal",
       "primary": [
-        "brutal",
         "lenda_espontaneidade",
-        "golpe_misericordia"
+        "golpe_misericordia",
+        "faixa_mana"
       ],
-      "secondary": "triunfo"
+      "secondary": "osso_revestido"
     },
     "skills": [
       {
@@ -17989,10 +18349,10 @@ export const FULL_ROSTER: ChampionGuide[] = [
         "phase": "Fim de jogo",
         "timeRange": "12+ min",
         "title": "Executar sua função na luta",
-        "tip": "Use Na Caçada no momento certo junto da sua equipe e ative o encantamento da bota para sobreviver."
+        "tip": "Use Na Caçada no momento certo junto da sua equipe e use seus itens defensivos e posicionamento para sobreviver."
       }
     ],
-    "patchNote": "Build atualizada para o Patch 7.3 (Wild Rift)."
+    "patchNote": "Build e runas revisadas para máxima sinergia no Patch 7.3 (Wild Rift)."
   },
   {
     "id": "skarner",
@@ -18000,8 +18360,8 @@ export const FULL_ROSTER: ChampionGuide[] = [
     "title": "O Soberano Primordial",
     "lane": "selva",
     "tier": "A",
-    "roleClass": "Tanque · Linha de frente",
-    "damageType": "Mágico",
+    "roleClass": "Tanque · Iniciação",
+    "damageType": "Físico",
     "difficulty": "Média",
     "winRate": 50.9,
     "pickRate": 6.7,
@@ -18012,12 +18372,12 @@ export const FULL_ROSTER: ChampionGuide[] = [
     "accentTo": "#34D399",
     "summary": "Skarner (O Soberano Primordial) atua como tanque · linha de frente no Wild Rift. Use a build recomendada abaixo para extrair o máximo do campeão no meta do Patch 7.3.",
     "strengths": [
-      "Boa presença como tanque · linha de frente nas lutas de objetivo",
-      "Build otimizada com foco em dano mágico e consistência",
+      "Boa presença como tanque · iniciação nas lutas de objetivo",
+      "Build otimizada com foco em dano físico e consistência",
       "Sinergia forte com escolhas S+ do Patch 7.3"
     ],
     "weaknesses": [
-      "Precisa adaptar botas e itens situacionais conforme o time adversário",
+      "Adapte itens situacionais e posicionamento conforme a composição inimiga",
       "Vulnerável quando fica fora de posição ou sem os feitiços prontos"
     ],
     "spells": [
@@ -18027,30 +18387,34 @@ export const FULL_ROSTER: ChampionGuide[] = [
     "boots": "botas_aco",
     "enchantment": "enc_gargolitica",
     "coreItems": [
-      "egide_fogo",
       "coracao_aco",
+      "egide_fogo",
       "armadura_espinhos",
       "forca_natureza",
-      "couraca_defunto"
+      "jak_sho"
     ],
     "situationalItems": [
       {
-        "itemId": "pressagio_randuin",
-        "reason": "Contra times com muito dano crítico."
+        "itemId": "manopla_glacinata",
+        "reason": "Mais controle após puxar o alvo."
       },
       {
-        "itemId": "semelhança_espiritual",
-        "reason": "Melhora curas e escudos recebidos."
+        "itemId": "couraca_defunto",
+        "reason": "Velocidade para capturar carregadores."
+      },
+      {
+        "itemId": "armadura_warmog",
+        "reason": "Regeneração entre objetivos."
       }
     ],
     "runes": {
       "keystone": "soberano_gelo",
       "primary": [
-        "ventos_revigorantes",
+        "coragem_colosso",
         "perseveranca",
         "crescimento_excessivo"
       ],
-      "secondary": "demolir"
+      "secondary": "transcendencia"
     },
     "skills": [
       {
@@ -18161,10 +18525,10 @@ export const FULL_ROSTER: ChampionGuide[] = [
         "phase": "Fim de jogo",
         "timeRange": "12+ min",
         "title": "Executar sua função na luta",
-        "tip": "Use Empalar no momento certo junto da sua equipe e ative o encantamento da bota para sobreviver."
+        "tip": "Use Empalar no momento certo junto da sua equipe e use seus itens defensivos e posicionamento para sobreviver."
       }
     ],
-    "patchNote": "Build atualizada para o Patch 7.3 (Wild Rift)."
+    "patchNote": "Build e runas revisadas para máxima sinergia no Patch 7.3 (Wild Rift)."
   },
   {
     "id": "smolder",
@@ -18173,7 +18537,7 @@ export const FULL_ROSTER: ChampionGuide[] = [
     "lane": "dragao",
     "secondaryLane": "meio",
     "tier": "S+",
-    "roleClass": "Atirador de Habilidade",
+    "roleClass": "Atirador · Escalonamento",
     "damageType": "Físico",
     "difficulty": "Média",
     "winRate": 52.7,
@@ -18185,12 +18549,12 @@ export const FULL_ROSTER: ChampionGuide[] = [
     "accentTo": "#E6B34B",
     "summary": "Smolder (O Filhote Flamejante) atua como atirador de habilidade no Wild Rift. Use a build recomendada abaixo para extrair o máximo do campeão no meta do Patch 7.3.",
     "strengths": [
-      "Boa presença como atirador de habilidade nas lutas de objetivo",
+      "Boa presença como atirador · escalonamento nas lutas de objetivo",
       "Build otimizada com foco em dano físico e consistência",
       "Sinergia forte com escolhas S+ do Patch 7.3"
     ],
     "weaknesses": [
-      "Precisa adaptar botas e itens situacionais conforme o time adversário",
+      "Adapte itens situacionais e posicionamento conforme a composição inimiga",
       "Vulnerável quando fica fora de posição ou sem os feitiços prontos"
     ],
     "spells": [
@@ -18201,29 +18565,33 @@ export const FULL_ROSTER: ChampionGuide[] = [
     "enchantment": "enc_estase",
     "coreItems": [
       "colhedor_essencia",
-      "muramana",
-      "forca_trindade",
-      "serracao_serylda",
-      "anjo_guardiao"
+      "laminas_navori",
+      "canhao_fumegante",
+      "sedenta_sangue",
+      "lembrete_mortal"
     ],
     "situationalItems": [
       {
-        "itemId": "lembrete_mortal",
-        "reason": "Contra curas e tanques com armadura."
+        "itemId": "forca_trindade",
+        "reason": "Ótimo combo de poke se preferir mais vida."
       },
       {
-        "itemId": "mandibula_malmortius",
-        "reason": "Contra dano mágico explosivo."
+        "itemId": "serracao_serylda",
+        "reason": "Lentidão e penetração no fim do jogo."
+      },
+      {
+        "itemId": "anjo_guardiao",
+        "reason": "Proteção essencial após escalar."
       }
     ],
     "runes": {
-      "keystone": "primeiro_ataque",
+      "keystone": "agilidade_pes",
       "primary": [
-        "brutal",
-        "lenda_espontaneidade",
-        "golpe_misericordia"
+        "faixa_mana",
+        "transcendencia",
+        "tempestade_crescente"
       ],
-      "secondary": "faixa_mana"
+      "secondary": "golpe_misericordia"
     },
     "skills": [
       {
@@ -18334,10 +18702,10 @@ export const FULL_ROSTER: ChampionGuide[] = [
         "phase": "Fim de jogo",
         "timeRange": "12+ min",
         "title": "Executar sua função na luta",
-        "tip": "Use MANHÊÊÊ! no momento certo junto da sua equipe e ative o encantamento da bota para sobreviver."
+        "tip": "Use MANHÊÊÊ! no momento certo junto da sua equipe e use seus itens defensivos e posicionamento para sobreviver."
       }
     ],
-    "patchNote": "Destaque S+ no meta atual do Patch 7.3."
+    "patchNote": "Build e runas revisadas para máxima sinergia no Patch 7.3 (Wild Rift)."
   },
   {
     "id": "sona",
@@ -18345,7 +18713,7 @@ export const FULL_ROSTER: ChampionGuide[] = [
     "title": "A Mestra das Cordas",
     "lane": "suporte",
     "tier": "B",
-    "roleClass": "Encantador · Proteção",
+    "roleClass": "Suporte · Auras / Escala",
     "damageType": "Mágico",
     "difficulty": "Fácil",
     "winRate": 49.5,
@@ -18357,12 +18725,12 @@ export const FULL_ROSTER: ChampionGuide[] = [
     "accentTo": "#C084FC",
     "summary": "Sona (A Mestra das Cordas) atua como encantador · proteção no Wild Rift. Use a build recomendada abaixo para extrair o máximo do campeão no meta do Patch 7.3.",
     "strengths": [
-      "Boa presença como encantador · proteção nas lutas de objetivo",
+      "Boa presença como suporte · auras / escala nas lutas de objetivo",
       "Build otimizada com foco em dano mágico e consistência",
       "Sinergia forte com escolhas S+ do Patch 7.3"
     ],
     "weaknesses": [
-      "Precisa adaptar botas e itens situacionais conforme o time adversário",
+      "Adapte itens situacionais e posicionamento conforme a composição inimiga",
       "Vulnerável quando fica fora de posição ou sem os feitiços prontos"
     ],
     "spells": [
@@ -18372,30 +18740,34 @@ export const FULL_ROSTER: ChampionGuide[] = [
     "boots": "botas_lucidez",
     "enchantment": "enc_medalhao",
     "coreItems": [
+      "cajado_arcanjo",
       "eco_harmonico",
-      "turibulo_ardente",
       "cajado_agua_fluida",
-      "promessa_protetor",
-      "veu_banshee"
+      "turibulo_ardente",
+      "nucleo_aurora"
     ],
     "situationalItems": [
       {
-        "itemId": "morellonomicon",
-        "reason": "Corta-cura quando o inimigo regenera muita vida."
+        "itemId": "redencao",
+        "reason": "Mais cura e escudo em área no fim do jogo."
       },
       {
-        "itemId": "ampulheta_zhonya",
-        "reason": "Proteção contra assassinos focando você."
+        "itemId": "bencao_mikael",
+        "reason": "Contra controle de grupo pesado."
+      },
+      {
+        "itemId": "hino_belico_shurelya",
+        "reason": "Acelera ainda mais a equipe."
       }
     ],
     "runes": {
       "keystone": "aery",
       "primary": [
-        "chamuscar",
-        "fonte_vida",
-        "transcendencia"
+        "faixa_mana",
+        "transcendencia",
+        "tempestade_crescente"
       ],
-      "secondary": "faixa_mana"
+      "secondary": "revitalizar"
     },
     "skills": [
       {
@@ -18506,10 +18878,10 @@ export const FULL_ROSTER: ChampionGuide[] = [
         "phase": "Fim de jogo",
         "timeRange": "12+ min",
         "title": "Executar sua função na luta",
-        "tip": "Use Crescendo no momento certo junto da sua equipe e ative o encantamento da bota para sobreviver."
+        "tip": "Use Crescendo no momento certo junto da sua equipe e use seus itens defensivos e posicionamento para sobreviver."
       }
     ],
-    "patchNote": "Build atualizada para o Patch 7.3 (Wild Rift)."
+    "patchNote": "Build e runas revisadas para máxima sinergia no Patch 7.3 (Wild Rift)."
   },
   {
     "id": "soraka",
@@ -18517,7 +18889,7 @@ export const FULL_ROSTER: ChampionGuide[] = [
     "title": "A Filha das Estrelas",
     "lane": "suporte",
     "tier": "A",
-    "roleClass": "Encantador · Proteção",
+    "roleClass": "Suporte · Cura Pura",
     "damageType": "Mágico",
     "difficulty": "Fácil",
     "winRate": 50.6,
@@ -18529,12 +18901,12 @@ export const FULL_ROSTER: ChampionGuide[] = [
     "accentTo": "#C084FC",
     "summary": "Soraka (A Filha das Estrelas) atua como encantador · proteção no Wild Rift. Use a build recomendada abaixo para extrair o máximo do campeão no meta do Patch 7.3.",
     "strengths": [
-      "Boa presença como encantador · proteção nas lutas de objetivo",
+      "Boa presença como suporte · cura pura nas lutas de objetivo",
       "Build otimizada com foco em dano mágico e consistência",
       "Sinergia forte com escolhas S+ do Patch 7.3"
     ],
     "weaknesses": [
-      "Precisa adaptar botas e itens situacionais conforme o time adversário",
+      "Adapte itens situacionais e posicionamento conforme a composição inimiga",
       "Vulnerável quando fica fora de posição ou sem os feitiços prontos"
     ],
     "spells": [
@@ -18545,26 +18917,30 @@ export const FULL_ROSTER: ChampionGuide[] = [
     "enchantment": "enc_medalhao",
     "coreItems": [
       "eco_harmonico",
-      "turibulo_ardente",
+      "armadura_warmog",
+      "redencao",
       "cajado_agua_fluida",
-      "promessa_protetor",
-      "veu_banshee"
+      "nucleo_aurora"
     ],
     "situationalItems": [
       {
-        "itemId": "morellonomicon",
-        "reason": "Corta-cura quando o inimigo regenera muita vida."
+        "itemId": "bencao_mikael",
+        "reason": "Salva seu carregador de atordoamentos."
       },
       {
-        "itemId": "ampulheta_zhonya",
-        "reason": "Proteção contra assassinos focando você."
+        "itemId": "turibulo_ardente",
+        "reason": "Excelente com hiper-carrys de ataque básico."
+      },
+      {
+        "itemId": "promessa_protetor",
+        "reason": "Ajuda a não morrer se for focada."
       }
     ],
     "runes": {
       "keystone": "aery",
       "primary": [
-        "chamuscar",
         "fonte_vida",
+        "revitalizar",
         "transcendencia"
       ],
       "secondary": "faixa_mana"
@@ -18678,10 +19054,10 @@ export const FULL_ROSTER: ChampionGuide[] = [
         "phase": "Fim de jogo",
         "timeRange": "12+ min",
         "title": "Executar sua função na luta",
-        "tip": "Use Desejo no momento certo junto da sua equipe e ative o encantamento da bota para sobreviver."
+        "tip": "Use Desejo no momento certo junto da sua equipe e use seus itens defensivos e posicionamento para sobreviver."
       }
     ],
-    "patchNote": "Build atualizada para o Patch 7.3 (Wild Rift)."
+    "patchNote": "Build e runas revisadas para máxima sinergia no Patch 7.3 (Wild Rift)."
   },
   {
     "id": "swain",
@@ -18690,7 +19066,7 @@ export const FULL_ROSTER: ChampionGuide[] = [
     "lane": "meio",
     "secondaryLane": "suporte",
     "tier": "A",
-    "roleClass": "Mago de Controle",
+    "roleClass": "Mago · Dreno / Linha de Frente",
     "damageType": "Mágico",
     "difficulty": "Difícil",
     "winRate": 50.4,
@@ -18702,45 +19078,49 @@ export const FULL_ROSTER: ChampionGuide[] = [
     "accentTo": "#60A5FA",
     "summary": "Swain (O Grande General Noxiano) atua como mago de controle no Wild Rift. Use a build recomendada abaixo para extrair o máximo do campeão no meta do Patch 7.3.",
     "strengths": [
-      "Boa presença como mago de controle nas lutas de objetivo",
+      "Boa presença como mago · dreno / linha de frente nas lutas de objetivo",
       "Build otimizada com foco em dano mágico e consistência",
       "Sinergia forte com escolhas S+ do Patch 7.3"
     ],
     "weaknesses": [
-      "Precisa adaptar botas e itens situacionais conforme o time adversário",
+      "Adapte itens situacionais e posicionamento conforme a composição inimiga",
       "Vulnerável quando fica fora de posição ou sem os feitiços prontos"
     ],
     "spells": [
       "flash",
-      "barreira"
+      "fantasma"
     ],
-    "boots": "botas_mana",
+    "boots": "botas_lucidez",
     "enchantment": "enc_estase",
     "coreItems": [
-      "eco_luden",
-      "orbe_infinito",
-      "rabadon",
+      "bastao_eras",
       "liandry",
-      "veu_banshee"
+      "criafendas",
+      "cetro_rylai",
+      "ampulheta_zhonya"
     ],
     "situationalItems": [
       {
-        "itemId": "morellonomicon",
-        "reason": "Corta-cura essencial contra sustentação."
+        "itemId": "rabadon",
+        "reason": "Mais dano e cura quando estiver à frente."
       },
       {
-        "itemId": "cetro_rylai",
-        "reason": "Adiciona lentidão e vida extra."
+        "itemId": "semelhança_espiritual",
+        "reason": "Amplifica muito a cura da passiva e do R."
+      },
+      {
+        "itemId": "morellonomicon",
+        "reason": "Aplica corta-cura em área durante o Ultimate."
       }
     ],
     "runes": {
-      "keystone": "eletrocutar",
+      "keystone": "conquistador",
       "primary": [
-        "chamuscar",
-        "faixa_mana",
-        "transcendencia"
+        "triunfo",
+        "lenda_aceleracao",
+        "ate_morte"
       ],
-      "secondary": "golpe_misericordia"
+      "secondary": "osso_revestido"
     },
     "skills": [
       {
@@ -18851,10 +19231,10 @@ export const FULL_ROSTER: ChampionGuide[] = [
         "phase": "Fim de jogo",
         "timeRange": "12+ min",
         "title": "Executar sua função na luta",
-        "tip": "Use Ascensão Demoníaca no momento certo junto da sua equipe e ative o encantamento da bota para sobreviver."
+        "tip": "Use Ascensão Demoníaca no momento certo junto da sua equipe e use seus itens defensivos e posicionamento para sobreviver."
       }
     ],
-    "patchNote": "Build atualizada para o Patch 7.3 (Wild Rift)."
+    "patchNote": "Build e runas revisadas para máxima sinergia no Patch 7.3 (Wild Rift)."
   },
   {
     "id": "sylas",
@@ -18863,7 +19243,7 @@ export const FULL_ROSTER: ChampionGuide[] = [
     "lane": "meio",
     "secondaryLane": "selva",
     "tier": "S+",
-    "roleClass": "Lutador Mágico",
+    "roleClass": "Lutador Mágico · Mobilidade",
     "damageType": "Mágico",
     "difficulty": "Média",
     "winRate": 53.4,
@@ -18875,45 +19255,49 @@ export const FULL_ROSTER: ChampionGuide[] = [
     "accentTo": "#14B8A6",
     "summary": "Sylas (O Abjugado) atua como lutador mágico no Wild Rift. Use a build recomendada abaixo para extrair o máximo do campeão no meta do Patch 7.3.",
     "strengths": [
-      "Boa presença como lutador mágico nas lutas de objetivo",
+      "Boa presença como lutador mágico · mobilidade nas lutas de objetivo",
       "Build otimizada com foco em dano mágico e consistência",
       "Sinergia forte com escolhas S+ do Patch 7.3"
     ],
     "weaknesses": [
-      "Precisa adaptar botas e itens situacionais conforme o time adversário",
+      "Adapte itens situacionais e posicionamento conforme a composição inimiga",
       "Vulnerável quando fica fora de posição ou sem os feitiços prontos"
     ],
     "spells": [
       "flash",
       "incendiar"
     ],
-    "boots": "botas_mana",
+    "boots": "botas_lucidez",
     "enchantment": "enc_estase",
     "coreItems": [
+      "perdicao_lich",
       "criafendas",
-      "dente_nashor",
-      "orbe_infinito",
       "rabadon",
-      "cetro_rylai"
+      "ampulheta_zhonya",
+      "cajado_vazio"
     ],
     "situationalItems": [
       {
-        "itemId": "morellonomicon",
-        "reason": "Se o inimigo curar muito."
+        "itemId": "impulso_cosmico",
+        "reason": "Reduz recarga do W para curar sem parar."
       },
       {
-        "itemId": "veu_banshee",
-        "reason": "Mais segurança contra explosões."
+        "itemId": "orbe_infinito",
+        "reason": "Explosão maior contra alvos frágeis."
+      },
+      {
+        "itemId": "morellonomicon",
+        "reason": "Corta-cura essencial em trocas longas."
       }
     ],
     "runes": {
       "keystone": "conquistador",
       "primary": [
         "impacto_repentino",
-        "brutal",
-        "golpe_misericordia"
+        "lenda_aceleracao",
+        "ate_morte"
       ],
-      "secondary": "triunfo"
+      "secondary": "osso_revestido"
     },
     "skills": [
       {
@@ -19024,10 +19408,10 @@ export const FULL_ROSTER: ChampionGuide[] = [
         "phase": "Fim de jogo",
         "timeRange": "12+ min",
         "title": "Executar sua função na luta",
-        "tip": "Use Usurpar no momento certo junto da sua equipe e ative o encantamento da bota para sobreviver."
+        "tip": "Use Usurpar no momento certo junto da sua equipe e use seus itens defensivos e posicionamento para sobreviver."
       }
     ],
-    "patchNote": "Destaque S+ no meta atual do Patch 7.3."
+    "patchNote": "Build e runas revisadas para máxima sinergia no Patch 7.3 (Wild Rift)."
   },
   {
     "id": "syndra",
@@ -19035,7 +19419,7 @@ export const FULL_ROSTER: ChampionGuide[] = [
     "title": "A Soberana Sombria",
     "lane": "meio",
     "tier": "S",
-    "roleClass": "Mago de Controle",
+    "roleClass": "Mago · Explosão",
     "damageType": "Mágico",
     "difficulty": "Difícil",
     "winRate": 53,
@@ -19047,12 +19431,12 @@ export const FULL_ROSTER: ChampionGuide[] = [
     "accentTo": "#60A5FA",
     "summary": "Syndra (A Soberana Sombria) atua como mago de controle no Wild Rift. Use a build recomendada abaixo para extrair o máximo do campeão no meta do Patch 7.3.",
     "strengths": [
-      "Boa presença como mago de controle nas lutas de objetivo",
+      "Boa presença como mago · explosão nas lutas de objetivo",
       "Build otimizada com foco em dano mágico e consistência",
       "Sinergia forte com escolhas S+ do Patch 7.3"
     ],
     "weaknesses": [
-      "Precisa adaptar botas e itens situacionais conforme o time adversário",
+      "Adapte itens situacionais e posicionamento conforme a composição inimiga",
       "Vulnerável quando fica fora de posição ou sem os feitiços prontos"
     ],
     "spells": [
@@ -19065,27 +19449,31 @@ export const FULL_ROSTER: ChampionGuide[] = [
       "eco_luden",
       "orbe_infinito",
       "rabadon",
-      "liandry",
-      "veu_banshee"
+      "tormenta_tempestade",
+      "cajado_vazio"
     ],
     "situationalItems": [
       {
-        "itemId": "morellonomicon",
-        "reason": "Corta-cura essencial contra sustentação."
+        "itemId": "ampulheta_zhonya",
+        "reason": "Proteção contra assassinos."
       },
       {
-        "itemId": "cetro_rylai",
-        "reason": "Adiciona lentidão e vida extra."
+        "itemId": "veu_banshee",
+        "reason": "Impede ser pega fora de posição."
+      },
+      {
+        "itemId": "cajado_arcanjo",
+        "reason": "Mais mana e escudo contra burst."
       }
     ],
     "runes": {
       "keystone": "eletrocutar",
       "primary": [
-        "chamuscar",
         "faixa_mana",
-        "transcendencia"
+        "transcendencia",
+        "golpe_misericordia"
       ],
-      "secondary": "golpe_misericordia"
+      "secondary": "globos_oculares"
     },
     "skills": [
       {
@@ -19196,10 +19584,10 @@ export const FULL_ROSTER: ChampionGuide[] = [
         "phase": "Fim de jogo",
         "timeRange": "12+ min",
         "title": "Executar sua função na luta",
-        "tip": "Use Poder Irrestrito no momento certo junto da sua equipe e ative o encantamento da bota para sobreviver."
+        "tip": "Use Poder Irrestrito no momento certo junto da sua equipe e use seus itens defensivos e posicionamento para sobreviver."
       }
     ],
-    "patchNote": "Build atualizada para o Patch 7.3 (Wild Rift)."
+    "patchNote": "Build e runas revisadas para máxima sinergia no Patch 7.3 (Wild Rift)."
   },
   {
     "id": "taliyah",
@@ -19208,7 +19596,7 @@ export const FULL_ROSTER: ChampionGuide[] = [
     "lane": "meio",
     "secondaryLane": "selva",
     "tier": "S",
-    "roleClass": "Mago de Controle",
+    "roleClass": "Mago · Controle / Roaming",
     "damageType": "Mágico",
     "difficulty": "Média",
     "winRate": 51.2,
@@ -19220,43 +19608,47 @@ export const FULL_ROSTER: ChampionGuide[] = [
     "accentTo": "#60A5FA",
     "summary": "Taliyah (A Tecelã de Pedras) atua como mago de controle no Wild Rift. Use a build recomendada abaixo para extrair o máximo do campeão no meta do Patch 7.3.",
     "strengths": [
-      "Boa presença como mago de controle nas lutas de objetivo",
+      "Boa presença como mago · controle / roaming nas lutas de objetivo",
       "Build otimizada com foco em dano mágico e consistência",
       "Sinergia forte com escolhas S+ do Patch 7.3"
     ],
     "weaknesses": [
-      "Precisa adaptar botas e itens situacionais conforme o time adversário",
+      "Adapte itens situacionais e posicionamento conforme a composição inimiga",
       "Vulnerável quando fica fora de posição ou sem os feitiços prontos"
     ],
     "spells": [
       "flash",
-      "barreira"
+      "incendiar"
     ],
     "boots": "botas_mana",
     "enchantment": "enc_estase",
     "coreItems": [
       "eco_luden",
-      "orbe_infinito",
+      "cajado_arcanjo",
+      "impulso_cosmico",
       "rabadon",
-      "liandry",
-      "veu_banshee"
+      "cajado_vazio"
     ],
     "situationalItems": [
       {
-        "itemId": "morellonomicon",
-        "reason": "Corta-cura essencial contra sustentação."
+        "itemId": "liandry",
+        "reason": "Ótimo contra times tanques."
       },
       {
-        "itemId": "cetro_rylai",
-        "reason": "Adiciona lentidão e vida extra."
+        "itemId": "ampulheta_zhonya",
+        "reason": "Seguro após entrar com o muro (R)."
+      },
+      {
+        "itemId": "morellonomicon",
+        "reason": "Corta-cura fácil com o Q."
       }
     ],
     "runes": {
-      "keystone": "eletrocutar",
+      "keystone": "colheita_sombria",
       "primary": [
-        "chamuscar",
         "faixa_mana",
-        "transcendencia"
+        "transcendencia",
+        "celeridade"
       ],
       "secondary": "golpe_misericordia"
     },
@@ -19369,10 +19761,10 @@ export const FULL_ROSTER: ChampionGuide[] = [
         "phase": "Fim de jogo",
         "timeRange": "12+ min",
         "title": "Executar sua função na luta",
-        "tip": "Use Muro da Tecelã no momento certo junto da sua equipe e ative o encantamento da bota para sobreviver."
+        "tip": "Use Muro da Tecelã no momento certo junto da sua equipe e use seus itens defensivos e posicionamento para sobreviver."
       }
     ],
-    "patchNote": "Build atualizada para o Patch 7.3 (Wild Rift)."
+    "patchNote": "Build e runas revisadas para máxima sinergia no Patch 7.3 (Wild Rift)."
   },
   {
     "id": "talon",
@@ -19381,7 +19773,7 @@ export const FULL_ROSTER: ChampionGuide[] = [
     "lane": "selva",
     "secondaryLane": "meio",
     "tier": "A",
-    "roleClass": "Assassino Físico",
+    "roleClass": "Assassino · Mobilidade",
     "damageType": "Físico",
     "difficulty": "Média",
     "winRate": 50.2,
@@ -19393,12 +19785,12 @@ export const FULL_ROSTER: ChampionGuide[] = [
     "accentTo": "#F59E0B",
     "summary": "Talon (A Sombra da Lâmina) atua como assassino físico no Wild Rift. Use a build recomendada abaixo para extrair o máximo do campeão no meta do Patch 7.3.",
     "strengths": [
-      "Boa presença como assassino físico nas lutas de objetivo",
+      "Boa presença como assassino · mobilidade nas lutas de objetivo",
       "Build otimizada com foco em dano físico e consistência",
       "Sinergia forte com escolhas S+ do Patch 7.3"
     ],
     "weaknesses": [
-      "Precisa adaptar botas e itens situacionais conforme o time adversário",
+      "Adapte itens situacionais e posicionamento conforme a composição inimiga",
       "Vulnerável quando fica fora de posição ou sem os feitiços prontos"
     ],
     "spells": [
@@ -19409,29 +19801,33 @@ export const FULL_ROSTER: ChampionGuide[] = [
     "enchantment": "enc_protobelt",
     "coreItems": [
       "lamina_youmuu",
-      "eclipse",
+      "crepusculo_draktharr",
+      "limiar_noite",
       "serracao_serylda",
-      "danca_morte",
-      "anjo_guardiao"
+      "arco_axioma"
     ],
     "situationalItems": [
       {
-        "itemId": "mandibula_malmortius",
-        "reason": "Contra magos que explodem rápido."
+        "itemId": "presa_serpente",
+        "reason": "Essencial contra times cheios de escudos."
       },
       {
-        "itemId": "lembrete_mortal",
-        "reason": "Contra times com muita cura."
+        "itemId": "anjo_guardiao",
+        "reason": "Garante sobrevivência após assassinar o ADC."
+      },
+      {
+        "itemId": "muramana",
+        "reason": "Dano extra forte no fim de jogo."
       }
     ],
     "runes": {
       "keystone": "eletrocutar",
       "primary": [
         "impacto_repentino",
-        "brutal",
+        "globos_oculares",
         "golpe_misericordia"
       ],
-      "secondary": "triunfo"
+      "secondary": "cacador_incansavel"
     },
     "skills": [
       {
@@ -19542,10 +19938,10 @@ export const FULL_ROSTER: ChampionGuide[] = [
         "phase": "Fim de jogo",
         "timeRange": "12+ min",
         "title": "Executar sua função na luta",
-        "tip": "Use Ataque das Sombras no momento certo junto da sua equipe e ative o encantamento da bota para sobreviver."
+        "tip": "Use Ataque das Sombras no momento certo junto da sua equipe e use seus itens defensivos e posicionamento para sobreviver."
       }
     ],
-    "patchNote": "Build atualizada para o Patch 7.3 (Wild Rift)."
+    "patchNote": "Build e runas revisadas para máxima sinergia no Patch 7.3 (Wild Rift)."
   },
   {
     "id": "teemo",
@@ -19554,8 +19950,8 @@ export const FULL_ROSTER: ChampionGuide[] = [
     "lane": "barao",
     "secondaryLane": "meio",
     "tier": "B",
-    "roleClass": "Atirador de Crítico",
-    "damageType": "Físico",
+    "roleClass": "Atirador Mágico · Armadilhas",
+    "damageType": "Mágico",
     "difficulty": "Média",
     "winRate": 49.8,
     "pickRate": 4.4,
@@ -19566,45 +19962,49 @@ export const FULL_ROSTER: ChampionGuide[] = [
     "accentTo": "#EC4899",
     "summary": "Teemo (O Explorador Veloz) atua como atirador de crítico no Wild Rift. Use a build recomendada abaixo para extrair o máximo do campeão no meta do Patch 7.3.",
     "strengths": [
-      "Boa presença como atirador de crítico nas lutas de objetivo",
-      "Build otimizada com foco em dano físico e consistência",
+      "Boa presença como atirador mágico · armadilhas nas lutas de objetivo",
+      "Build otimizada com foco em dano mágico e consistência",
       "Sinergia forte com escolhas S+ do Patch 7.3"
     ],
     "weaknesses": [
-      "Precisa adaptar botas e itens situacionais conforme o time adversário",
+      "Adapte itens situacionais e posicionamento conforme a composição inimiga",
       "Vulnerável quando fica fora de posição ou sem os feitiços prontos"
     ],
     "spells": [
       "flash",
-      "barreira"
+      "incendiar"
     ],
-    "boots": "grevas_vorazes",
+    "boots": "botas_mana",
     "enchantment": "enc_estase",
     "coreItems": [
-      "yun_tal",
-      "gume_infinito",
-      "canhao_fumegante",
-      "lembrete_mortal",
-      "anjo_guardiao"
+      "dente_nashor",
+      "liandry",
+      "rabadon",
+      "orbe_infinito",
+      "cajado_vazio"
     ],
     "situationalItems": [
       {
-        "itemId": "mandibula_malmortius",
-        "reason": "Proteção contra magos fortes."
+        "itemId": "criafendas",
+        "reason": "Melhor contra tanques na rota do Barão."
       },
       {
-        "itemId": "bencao_mikael",
-        "reason": "Para limpar atordoamentos perigosos."
+        "itemId": "morellonomicon",
+        "reason": "Faz os cogumelos cortarem cura."
+      },
+      {
+        "itemId": "maleficencia",
+        "reason": "Recarga menor nos cogumelos e mais queima."
       }
     ],
     "runes": {
-      "keystone": "ritmo_fatal",
+      "keystone": "eletrocutar",
       "primary": [
-        "brutal",
-        "lenda_espontaneidade",
-        "golpe_misericordia"
+        "golpe_baixo",
+        "chamuscar",
+        "globos_oculares"
       ],
-      "secondary": "triunfo"
+      "secondary": "transcendencia"
     },
     "skills": [
       {
@@ -19715,10 +20115,10 @@ export const FULL_ROSTER: ChampionGuide[] = [
         "phase": "Fim de jogo",
         "timeRange": "12+ min",
         "title": "Executar sua função na luta",
-        "tip": "Use Armadilha Venenosa no momento certo junto da sua equipe e ative o encantamento da bota para sobreviver."
+        "tip": "Use Armadilha Venenosa no momento certo junto da sua equipe e use seus itens defensivos e posicionamento para sobreviver."
       }
     ],
-    "patchNote": "Build atualizada para o Patch 7.3 (Wild Rift)."
+    "patchNote": "Build e runas revisadas para máxima sinergia no Patch 7.3 (Wild Rift)."
   },
   {
     "id": "thresh",
@@ -19726,7 +20126,7 @@ export const FULL_ROSTER: ChampionGuide[] = [
     "title": "O Guardião das Correntes",
     "lane": "suporte",
     "tier": "S",
-    "roleClass": "Tanque · Iniciação",
+    "roleClass": "Tanque · Utilidade / Puxão",
     "damageType": "Mágico",
     "difficulty": "Média",
     "winRate": 51.4,
@@ -19738,17 +20138,17 @@ export const FULL_ROSTER: ChampionGuide[] = [
     "accentTo": "#60A5FA",
     "summary": "Thresh (O Guardião das Correntes) atua como tanque · iniciação no Wild Rift. Use a build recomendada abaixo para extrair o máximo do campeão no meta do Patch 7.3.",
     "strengths": [
-      "Boa presença como tanque · iniciação nas lutas de objetivo",
+      "Boa presença como tanque · utilidade / puxão nas lutas de objetivo",
       "Build otimizada com foco em dano mágico e consistência",
       "Sinergia forte com escolhas S+ do Patch 7.3"
     ],
     "weaknesses": [
-      "Precisa adaptar botas e itens situacionais conforme o time adversário",
+      "Adapte itens situacionais e posicionamento conforme a composição inimiga",
       "Vulnerável quando fica fora de posição ou sem os feitiços prontos"
     ],
     "spells": [
       "flash",
-      "incendiar"
+      "exaustao"
     ],
     "boots": "botas_lucidez",
     "enchantment": "enc_gargolitica",
@@ -19761,22 +20161,26 @@ export const FULL_ROSTER: ChampionGuide[] = [
     ],
     "situationalItems": [
       {
-        "itemId": "pressagio_randuin",
-        "reason": "Reduz dano de atiradores críticos."
+        "itemId": "redencao",
+        "reason": "Ajuda o time após um bom gancho."
       },
       {
-        "itemId": "coracao_aco",
-        "reason": "Se quiser escalar muita vida máxima."
+        "itemId": "coracao_congelado",
+        "reason": "Segura atiradores rápidos."
+      },
+      {
+        "itemId": "pressagio_randuin",
+        "reason": "Ótimo contra atiradores críticos."
       }
     ],
     "runes": {
       "keystone": "soberano_gelo",
       "primary": [
-        "ataque_sequencia",
+        "hexflash",
         "fonte_vida",
-        "perseveranca"
+        "coragem_colosso"
       ],
-      "secondary": "hexflash"
+      "secondary": "osso_revestido"
     },
     "skills": [
       {
@@ -19887,10 +20291,10 @@ export const FULL_ROSTER: ChampionGuide[] = [
         "phase": "Fim de jogo",
         "timeRange": "12+ min",
         "title": "Executar sua função na luta",
-        "tip": "Use A Caixa no momento certo junto da sua equipe e ative o encantamento da bota para sobreviver."
+        "tip": "Use A Caixa no momento certo junto da sua equipe e use seus itens defensivos e posicionamento para sobreviver."
       }
     ],
-    "patchNote": "Build atualizada para o Patch 7.3 (Wild Rift)."
+    "patchNote": "Build e runas revisadas para máxima sinergia no Patch 7.3 (Wild Rift)."
   },
   {
     "id": "tristana",
@@ -19899,7 +20303,7 @@ export const FULL_ROSTER: ChampionGuide[] = [
     "lane": "dragao",
     "secondaryLane": "meio",
     "tier": "S",
-    "roleClass": "Atirador de Crítico",
+    "roleClass": "Atirador · Explosão / Torres",
     "damageType": "Físico",
     "difficulty": "Fácil",
     "winRate": 52.4,
@@ -19911,35 +20315,39 @@ export const FULL_ROSTER: ChampionGuide[] = [
     "accentTo": "#EC4899",
     "summary": "Tristana (A Artilheira Yordle) atua como atirador de crítico no Wild Rift. Use a build recomendada abaixo para extrair o máximo do campeão no meta do Patch 7.3.",
     "strengths": [
-      "Boa presença como atirador de crítico nas lutas de objetivo",
+      "Boa presença como atirador · explosão / torres nas lutas de objetivo",
       "Build otimizada com foco em dano físico e consistência",
       "Sinergia forte com escolhas S+ do Patch 7.3"
     ],
     "weaknesses": [
-      "Precisa adaptar botas e itens situacionais conforme o time adversário",
+      "Adapte itens situacionais e posicionamento conforme a composição inimiga",
       "Vulnerável quando fica fora de posição ou sem os feitiços prontos"
     ],
     "spells": [
       "flash",
-      "barreira"
+      "curar"
     ],
     "boots": "grevas_vorazes",
     "enchantment": "enc_estase",
     "coreItems": [
-      "yun_tal",
+      "sedenta_sangue",
       "gume_infinito",
-      "canhao_fumegante",
-      "lembrete_mortal",
-      "anjo_guardiao"
+      "laminas_navori",
+      "furacao_runaan",
+      "lembrete_mortal"
     ],
     "situationalItems": [
       {
-        "itemId": "mandibula_malmortius",
-        "reason": "Proteção contra magos fortes."
+        "itemId": "canhao_fumegante",
+        "reason": "Alcance extra para explodir a bomba (E)."
       },
       {
-        "itemId": "bencao_mikael",
-        "reason": "Para limpar atordoamentos perigosos."
+        "itemId": "anjo_guardiao",
+        "reason": "Permite pular com mais segurança."
+      },
+      {
+        "itemId": "arco_escudo_imortal",
+        "reason": "Escudo contra mergulhos."
       }
     ],
     "runes": {
@@ -19949,7 +20357,7 @@ export const FULL_ROSTER: ChampionGuide[] = [
         "lenda_espontaneidade",
         "golpe_misericordia"
       ],
-      "secondary": "triunfo"
+      "secondary": "osso_revestido"
     },
     "skills": [
       {
@@ -20060,10 +20468,10 @@ export const FULL_ROSTER: ChampionGuide[] = [
         "phase": "Fim de jogo",
         "timeRange": "12+ min",
         "title": "Executar sua função na luta",
-        "tip": "Use Tiro Destruidor no momento certo junto da sua equipe e ative o encantamento da bota para sobreviver."
+        "tip": "Use Tiro Destruidor no momento certo junto da sua equipe e use seus itens defensivos e posicionamento para sobreviver."
       }
     ],
-    "patchNote": "Build atualizada para o Patch 7.3 (Wild Rift)."
+    "patchNote": "Build e runas revisadas para máxima sinergia no Patch 7.3 (Wild Rift)."
   },
   {
     "id": "tryndamere",
@@ -20072,7 +20480,7 @@ export const FULL_ROSTER: ChampionGuide[] = [
     "lane": "barao",
     "secondaryLane": "selva",
     "tier": "B",
-    "roleClass": "Lutador · Duelo",
+    "roleClass": "Duelista · Crítico",
     "damageType": "Físico",
     "difficulty": "Média",
     "winRate": 48.7,
@@ -20084,49 +20492,49 @@ export const FULL_ROSTER: ChampionGuide[] = [
     "accentTo": "#E6B34B",
     "summary": "Tryndamere (O Rei Bárbaro) atua como lutador · duelo no Wild Rift. Use a build recomendada abaixo para extrair o máximo do campeão no meta do Patch 7.3.",
     "strengths": [
-      "Boa presença como lutador · duelo nas lutas de objetivo",
+      "Boa presença como duelista · crítico nas lutas de objetivo",
       "Build otimizada com foco em dano físico e consistência",
       "Sinergia forte com escolhas S+ do Patch 7.3"
     ],
     "weaknesses": [
-      "Precisa adaptar botas e itens situacionais conforme o time adversário",
+      "Adapte itens situacionais e posicionamento conforme a composição inimiga",
       "Vulnerável quando fica fora de posição ou sem os feitiços prontos"
     ],
     "spells": [
       "flash",
-      "incendiar"
+      "fantasma"
     ],
-    "boots": "botas_aco",
+    "boots": "grevas_vorazes",
     "enchantment": "enc_gargolitica",
     "coreItems": [
-      "forca_trindade",
-      "cutelo_negro",
-      "sinal_sterak",
-      "danca_morte",
-      "anjo_guardiao"
+      "laminas_navori",
+      "gume_infinito",
+      "espada_rei_destruido",
+      "lembrete_mortal",
+      "dancarino_fantasma"
     ],
     "situationalItems": [
       {
-        "itemId": "ruptor_divino",
-        "reason": "Melhor opção contra times com 2+ tanques."
+        "itemId": "quebracascos",
+        "reason": "Excelente para split-push implacável."
       },
       {
-        "itemId": "forca_natureza",
-        "reason": "Defesa essencial contra dano mágico alto."
+        "itemId": "danca_morte",
+        "reason": "Mais sobrevivência após acabar o Ultimate."
       },
       {
-        "itemId": "armadura_espinhos",
-        "reason": "Contra atiradores rápidos e cura forte."
+        "itemId": "anjo_guardiao",
+        "reason": "Pressão extra nas lutas finais."
       }
     ],
     "runes": {
-      "keystone": "conquistador",
+      "keystone": "ritmo_fatal",
       "primary": [
-        "demolir",
-        "ventos_revigorantes",
-        "perseveranca"
+        "triunfo",
+        "lenda_espontaneidade",
+        "ate_morte"
       ],
-      "secondary": "triunfo"
+      "secondary": "ventos_revigorantes"
     },
     "skills": [
       {
@@ -20237,10 +20645,10 @@ export const FULL_ROSTER: ChampionGuide[] = [
         "phase": "Fim de jogo",
         "timeRange": "12+ min",
         "title": "Executar sua função na luta",
-        "tip": "Use Fúria Sem Fim no momento certo junto da sua equipe e ative o encantamento da bota para sobreviver."
+        "tip": "Use Fúria Sem Fim no momento certo junto da sua equipe e use seus itens defensivos e posicionamento para sobreviver."
       }
     ],
-    "patchNote": "Build atualizada para o Patch 7.3 (Wild Rift)."
+    "patchNote": "Build e runas revisadas para máxima sinergia no Patch 7.3 (Wild Rift)."
   },
   {
     "id": "twisted_fate",
@@ -20248,8 +20656,8 @@ export const FULL_ROSTER: ChampionGuide[] = [
     "title": "O Mestre das Cartas",
     "lane": "meio",
     "tier": "A",
-    "roleClass": "Atirador de Crítico",
-    "damageType": "Físico",
+    "roleClass": "Mago · Controle Global",
+    "damageType": "Mágico",
     "difficulty": "Difícil",
     "winRate": 50,
     "pickRate": 4.1,
@@ -20260,45 +20668,49 @@ export const FULL_ROSTER: ChampionGuide[] = [
     "accentTo": "#EC4899",
     "summary": "Twisted Fate (O Mestre das Cartas) atua como atirador de crítico no Wild Rift. Use a build recomendada abaixo para extrair o máximo do campeão no meta do Patch 7.3.",
     "strengths": [
-      "Boa presença como atirador de crítico nas lutas de objetivo",
-      "Build otimizada com foco em dano físico e consistência",
+      "Boa presença como mago · controle global nas lutas de objetivo",
+      "Build otimizada com foco em dano mágico e consistência",
       "Sinergia forte com escolhas S+ do Patch 7.3"
     ],
     "weaknesses": [
-      "Precisa adaptar botas e itens situacionais conforme o time adversário",
+      "Adapte itens situacionais e posicionamento conforme a composição inimiga",
       "Vulnerável quando fica fora de posição ou sem os feitiços prontos"
     ],
     "spells": [
       "flash",
-      "barreira"
+      "fantasma"
     ],
-    "boots": "grevas_vorazes",
+    "boots": "botas_lucidez",
     "enchantment": "enc_estase",
     "coreItems": [
-      "yun_tal",
-      "gume_infinito",
+      "bastao_eras",
+      "perdicao_lich",
       "canhao_fumegante",
-      "lembrete_mortal",
-      "anjo_guardiao"
+      "rabadon",
+      "cajado_vazio"
     ],
     "situationalItems": [
       {
-        "itemId": "mandibula_malmortius",
-        "reason": "Proteção contra magos fortes."
+        "itemId": "eco_luden",
+        "reason": "Mais burst imediato em vez de Bastão das Eras."
       },
       {
-        "itemId": "bencao_mikael",
-        "reason": "Para limpar atordoamentos perigosos."
+        "itemId": "ampulheta_zhonya",
+        "reason": "Essencial após chegar de Ultimate."
+      },
+      {
+        "itemId": "impulso_cosmico",
+        "reason": "Mais cartas douradas nas lutas."
       }
     ],
     "runes": {
-      "keystone": "ritmo_fatal",
+      "keystone": "primeiro_ataque",
       "primary": [
-        "brutal",
-        "lenda_espontaneidade",
-        "golpe_misericordia"
+        "faixa_mana",
+        "transcendencia",
+        "manto_nimbus"
       ],
-      "secondary": "triunfo"
+      "secondary": "celeridade"
     },
     "skills": [
       {
@@ -20409,10 +20821,10 @@ export const FULL_ROSTER: ChampionGuide[] = [
         "phase": "Fim de jogo",
         "timeRange": "12+ min",
         "title": "Executar sua função na luta",
-        "tip": "Use Destino no momento certo junto da sua equipe e ative o encantamento da bota para sobreviver."
+        "tip": "Use Destino no momento certo junto da sua equipe e use seus itens defensivos e posicionamento para sobreviver."
       }
     ],
-    "patchNote": "Build atualizada para o Patch 7.3 (Wild Rift)."
+    "patchNote": "Build e runas revisadas para máxima sinergia no Patch 7.3 (Wild Rift)."
   },
   {
     "id": "twitch",
@@ -20421,7 +20833,7 @@ export const FULL_ROSTER: ChampionGuide[] = [
     "lane": "dragao",
     "secondaryLane": "selva",
     "tier": "B",
-    "roleClass": "Atirador de Crítico",
+    "roleClass": "Atirador · Emboscada",
     "damageType": "Físico",
     "difficulty": "Média",
     "winRate": 49.3,
@@ -20433,35 +20845,39 @@ export const FULL_ROSTER: ChampionGuide[] = [
     "accentTo": "#EC4899",
     "summary": "Twitch (O Semeador da Peste) atua como atirador de crítico no Wild Rift. Use a build recomendada abaixo para extrair o máximo do campeão no meta do Patch 7.3.",
     "strengths": [
-      "Boa presença como atirador de crítico nas lutas de objetivo",
+      "Boa presença como atirador · emboscada nas lutas de objetivo",
       "Build otimizada com foco em dano físico e consistência",
       "Sinergia forte com escolhas S+ do Patch 7.3"
     ],
     "weaknesses": [
-      "Precisa adaptar botas e itens situacionais conforme o time adversário",
+      "Adapte itens situacionais e posicionamento conforme a composição inimiga",
       "Vulnerável quando fica fora de posição ou sem os feitiços prontos"
     ],
     "spells": [
       "flash",
-      "barreira"
+      "curar"
     ],
     "boots": "grevas_vorazes",
     "enchantment": "enc_estase",
     "coreItems": [
-      "yun_tal",
+      "espada_rei_destruido",
+      "furacao_runaan",
       "gume_infinito",
-      "canhao_fumegante",
       "lembrete_mortal",
       "anjo_guardiao"
     ],
     "situationalItems": [
       {
-        "itemId": "mandibula_malmortius",
-        "reason": "Proteção contra magos fortes."
+        "itemId": "dente_nashor",
+        "reason": "Para jogar build AP de veneno explosivo."
       },
       {
-        "itemId": "bencao_mikael",
-        "reason": "Para limpar atordoamentos perigosos."
+        "itemId": "sedenta_sangue",
+        "reason": "Mais sustain em lutas abertas."
+      },
+      {
+        "itemId": "limite_razao",
+        "reason": "RM contra dano mágico."
       }
     ],
     "runes": {
@@ -20471,7 +20887,7 @@ export const FULL_ROSTER: ChampionGuide[] = [
         "lenda_espontaneidade",
         "golpe_misericordia"
       ],
-      "secondary": "triunfo"
+      "secondary": "osso_revestido"
     },
     "skills": [
       {
@@ -20582,10 +20998,10 @@ export const FULL_ROSTER: ChampionGuide[] = [
         "phase": "Fim de jogo",
         "timeRange": "12+ min",
         "title": "Executar sua função na luta",
-        "tip": "Use Passando Fogo no momento certo junto da sua equipe e ative o encantamento da bota para sobreviver."
+        "tip": "Use Passando Fogo no momento certo junto da sua equipe e use seus itens defensivos e posicionamento para sobreviver."
       }
     ],
-    "patchNote": "Build atualizada para o Patch 7.3 (Wild Rift)."
+    "patchNote": "Build e runas revisadas para máxima sinergia no Patch 7.3 (Wild Rift)."
   },
   {
     "id": "urgot",
@@ -20593,8 +21009,8 @@ export const FULL_ROSTER: ChampionGuide[] = [
     "title": "O Encouraçado",
     "lane": "barao",
     "tier": "A",
-    "roleClass": "Tanque · Linha de frente",
-    "damageType": "Mágico",
+    "roleClass": "Colosso · Dano Contínuo",
+    "damageType": "Físico",
     "difficulty": "Difícil",
     "winRate": 51.4,
     "pickRate": 8.2,
@@ -20605,12 +21021,12 @@ export const FULL_ROSTER: ChampionGuide[] = [
     "accentTo": "#34D399",
     "summary": "Urgot (O Encouraçado) atua como tanque · linha de frente no Wild Rift. Use a build recomendada abaixo para extrair o máximo do campeão no meta do Patch 7.3.",
     "strengths": [
-      "Boa presença como tanque · linha de frente nas lutas de objetivo",
-      "Build otimizada com foco em dano mágico e consistência",
+      "Boa presença como colosso · dano contínuo nas lutas de objetivo",
+      "Build otimizada com foco em dano físico e consistência",
       "Sinergia forte com escolhas S+ do Patch 7.3"
     ],
     "weaknesses": [
-      "Precisa adaptar botas e itens situacionais conforme o time adversário",
+      "Adapte itens situacionais e posicionamento conforme a composição inimiga",
       "Vulnerável quando fica fora de posição ou sem os feitiços prontos"
     ],
     "spells": [
@@ -20620,30 +21036,34 @@ export const FULL_ROSTER: ChampionGuide[] = [
     "boots": "botas_aco",
     "enchantment": "enc_gargolitica",
     "coreItems": [
-      "egide_fogo",
-      "coracao_aco",
+      "cutelo_negro",
+      "sinal_sterak",
+      "danca_morte",
       "armadura_espinhos",
-      "forca_natureza",
-      "couraca_defunto"
+      "forca_natureza"
     ],
     "situationalItems": [
       {
-        "itemId": "pressagio_randuin",
-        "reason": "Contra times com muito dano crítico."
+        "itemId": "hidra_titanica",
+        "reason": "Sinergia absurda com os tiros rápidos do W."
       },
       {
-        "itemId": "semelhança_espiritual",
-        "reason": "Melhora curas e escudos recebidos."
+        "itemId": "jak_sho",
+        "reason": "Resistências para segurar a linha de frente."
+      },
+      {
+        "itemId": "pressagio_randuin",
+        "reason": "Reduz dano crítico inimigo."
       }
     ],
     "runes": {
-      "keystone": "soberano_gelo",
+      "keystone": "fortalecimento",
       "primary": [
-        "ventos_revigorantes",
-        "perseveranca",
-        "crescimento_excessivo"
+        "triunfo",
+        "lenda_espontaneidade",
+        "ate_morte"
       ],
-      "secondary": "demolir"
+      "secondary": "crescimento_excessivo"
     },
     "skills": [
       {
@@ -20754,10 +21174,10 @@ export const FULL_ROSTER: ChampionGuide[] = [
         "phase": "Fim de jogo",
         "timeRange": "12+ min",
         "title": "Executar sua função na luta",
-        "tip": "Use Pior que a Morte no momento certo junto da sua equipe e ative o encantamento da bota para sobreviver."
+        "tip": "Use Pior que a Morte no momento certo junto da sua equipe e use seus itens defensivos e posicionamento para sobreviver."
       }
     ],
-    "patchNote": "Build atualizada para o Patch 7.3 (Wild Rift)."
+    "patchNote": "Build e runas revisadas para máxima sinergia no Patch 7.3 (Wild Rift)."
   },
   {
     "id": "varus",
@@ -20766,7 +21186,7 @@ export const FULL_ROSTER: ChampionGuide[] = [
     "lane": "dragao",
     "secondaryLane": "meio",
     "tier": "A",
-    "roleClass": "Atirador de Habilidade",
+    "roleClass": "Atirador · Híbrido / Poke",
     "damageType": "Físico",
     "difficulty": "Fácil",
     "winRate": 50.4,
@@ -20778,45 +21198,49 @@ export const FULL_ROSTER: ChampionGuide[] = [
     "accentTo": "#E6B34B",
     "summary": "Varus (A Flecha da Vingança) atua como atirador de habilidade no Wild Rift. Use a build recomendada abaixo para extrair o máximo do campeão no meta do Patch 7.3.",
     "strengths": [
-      "Boa presença como atirador de habilidade nas lutas de objetivo",
+      "Boa presença como atirador · híbrido / poke nas lutas de objetivo",
       "Build otimizada com foco em dano físico e consistência",
       "Sinergia forte com escolhas S+ do Patch 7.3"
     ],
     "weaknesses": [
-      "Precisa adaptar botas e itens situacionais conforme o time adversário",
+      "Adapte itens situacionais e posicionamento conforme a composição inimiga",
       "Vulnerável quando fica fora de posição ou sem os feitiços prontos"
     ],
     "spells": [
       "flash",
-      "barreira"
+      "curar"
     ],
-    "boots": "botas_lucidez",
+    "boots": "grevas_vorazes",
     "enchantment": "enc_estase",
     "coreItems": [
-      "colhedor_essencia",
-      "muramana",
-      "forca_trindade",
-      "serracao_serylda",
-      "anjo_guardiao"
+      "espada_rei_destruido",
+      "lamina_guinsoo",
+      "furacao_runaan",
+      "terminus",
+      "limite_razao"
     ],
     "situationalItems": [
       {
-        "itemId": "lembrete_mortal",
-        "reason": "Contra curas e tanques com armadura."
+        "itemId": "muramana",
+        "reason": "Para build de poke/letalidade com Q."
       },
       {
-        "itemId": "mandibula_malmortius",
-        "reason": "Contra dano mágico explosivo."
+        "itemId": "lamina_youmuu",
+        "reason": "Mobilidade e letalidade no poke."
+      },
+      {
+        "itemId": "serracao_serylda",
+        "reason": "Lentidão no Q à distância."
       }
     ],
     "runes": {
-      "keystone": "primeiro_ataque",
+      "keystone": "ritmo_fatal",
       "primary": [
         "brutal",
         "lenda_espontaneidade",
-        "golpe_misericordia"
+        "dilacerar"
       ],
-      "secondary": "faixa_mana"
+      "secondary": "osso_revestido"
     },
     "skills": [
       {
@@ -20927,10 +21351,10 @@ export const FULL_ROSTER: ChampionGuide[] = [
         "phase": "Fim de jogo",
         "timeRange": "12+ min",
         "title": "Executar sua função na luta",
-        "tip": "Use Corrente da Corrupção no momento certo junto da sua equipe e ative o encantamento da bota para sobreviver."
+        "tip": "Use Corrente da Corrupção no momento certo junto da sua equipe e use seus itens defensivos e posicionamento para sobreviver."
       }
     ],
-    "patchNote": "Build atualizada para o Patch 7.3 (Wild Rift)."
+    "patchNote": "Build e runas revisadas para máxima sinergia no Patch 7.3 (Wild Rift)."
   },
   {
     "id": "vayne",
@@ -20939,7 +21363,7 @@ export const FULL_ROSTER: ChampionGuide[] = [
     "lane": "dragao",
     "secondaryLane": "barao",
     "tier": "S",
-    "roleClass": "Atirador de Crítico",
+    "roleClass": "Atirador · Anti-tanque",
     "damageType": "Físico",
     "difficulty": "Difícil",
     "winRate": 51.8,
@@ -20951,45 +21375,49 @@ export const FULL_ROSTER: ChampionGuide[] = [
     "accentTo": "#EC4899",
     "summary": "Vayne (A Caçadora Noturna) atua como atirador de crítico no Wild Rift. Use a build recomendada abaixo para extrair o máximo do campeão no meta do Patch 7.3.",
     "strengths": [
-      "Boa presença como atirador de crítico nas lutas de objetivo",
+      "Boa presença como atirador · anti-tanque nas lutas de objetivo",
       "Build otimizada com foco em dano físico e consistência",
       "Sinergia forte com escolhas S+ do Patch 7.3"
     ],
     "weaknesses": [
-      "Precisa adaptar botas e itens situacionais conforme o time adversário",
+      "Adapte itens situacionais e posicionamento conforme a composição inimiga",
       "Vulnerável quando fica fora de posição ou sem os feitiços prontos"
     ],
     "spells": [
       "flash",
-      "barreira"
+      "fantasma"
     ],
     "boots": "grevas_vorazes",
     "enchantment": "enc_estase",
     "coreItems": [
-      "yun_tal",
-      "gume_infinito",
-      "canhao_fumegante",
-      "lembrete_mortal",
+      "espada_rei_destruido",
+      "lamina_guinsoo",
+      "limite_razao",
+      "dancarino_fantasma",
       "anjo_guardiao"
     ],
     "situationalItems": [
       {
-        "itemId": "mandibula_malmortius",
-        "reason": "Proteção contra magos fortes."
+        "itemId": "terminus",
+        "reason": "Penetração dupla e resistências extras."
       },
       {
-        "itemId": "bencao_mikael",
-        "reason": "Para limpar atordoamentos perigosos."
+        "itemId": "arco_escudo_imortal",
+        "reason": "Segura explosão de assassinos."
+      },
+      {
+        "itemId": "pressagio_randuin",
+        "reason": "Ótimo item defensivo se já tiver dano de sobra."
       }
     ],
     "runes": {
       "keystone": "ritmo_fatal",
       "primary": [
-        "brutal",
+        "triunfo",
         "lenda_espontaneidade",
-        "golpe_misericordia"
+        "dilacerar"
       ],
-      "secondary": "triunfo"
+      "secondary": "osso_revestido"
     },
     "skills": [
       {
@@ -21100,10 +21528,10 @@ export const FULL_ROSTER: ChampionGuide[] = [
         "phase": "Fim de jogo",
         "timeRange": "12+ min",
         "title": "Executar sua função na luta",
-        "tip": "Use Hora Final no momento certo junto da sua equipe e ative o encantamento da bota para sobreviver."
+        "tip": "Use Hora Final no momento certo junto da sua equipe e use seus itens defensivos e posicionamento para sobreviver."
       }
     ],
-    "patchNote": "Build atualizada para o Patch 7.3 (Wild Rift)."
+    "patchNote": "Build e runas revisadas para máxima sinergia no Patch 7.3 (Wild Rift)."
   },
   {
     "id": "veigar",
@@ -21111,7 +21539,7 @@ export const FULL_ROSTER: ChampionGuide[] = [
     "title": "O Pequeno Mestre do Mal",
     "lane": "meio",
     "tier": "A",
-    "roleClass": "Mago de Controle",
+    "roleClass": "Mago · Escalonamento",
     "damageType": "Mágico",
     "difficulty": "Média",
     "winRate": 49.9,
@@ -21123,45 +21551,49 @@ export const FULL_ROSTER: ChampionGuide[] = [
     "accentTo": "#60A5FA",
     "summary": "Veigar (O Pequeno Mestre do Mal) atua como mago de controle no Wild Rift. Use a build recomendada abaixo para extrair o máximo do campeão no meta do Patch 7.3.",
     "strengths": [
-      "Boa presença como mago de controle nas lutas de objetivo",
+      "Boa presença como mago · escalonamento nas lutas de objetivo",
       "Build otimizada com foco em dano mágico e consistência",
       "Sinergia forte com escolhas S+ do Patch 7.3"
     ],
     "weaknesses": [
-      "Precisa adaptar botas e itens situacionais conforme o time adversário",
+      "Adapte itens situacionais e posicionamento conforme a composição inimiga",
       "Vulnerável quando fica fora de posição ou sem os feitiços prontos"
     ],
     "spells": [
       "flash",
       "barreira"
     ],
-    "boots": "botas_mana",
+    "boots": "botas_lucidez",
     "enchantment": "enc_estase",
     "coreItems": [
+      "cajado_arcanjo",
       "eco_luden",
-      "orbe_infinito",
       "rabadon",
-      "liandry",
-      "veu_banshee"
+      "orbe_infinito",
+      "cajado_vazio"
     ],
     "situationalItems": [
       {
-        "itemId": "morellonomicon",
-        "reason": "Corta-cura essencial contra sustentação."
+        "itemId": "ampulheta_zhonya",
+        "reason": "Segurança máxima no fim de jogo."
       },
       {
-        "itemId": "cetro_rylai",
-        "reason": "Adiciona lentidão e vida extra."
+        "itemId": "veu_banshee",
+        "reason": "Evita pick-off enquanto carrega AP."
+      },
+      {
+        "itemId": "impulso_cosmico",
+        "reason": "Mais gaiolas (E) por luta."
       }
     ],
     "runes": {
-      "keystone": "eletrocutar",
+      "keystone": "primeiro_ataque",
       "primary": [
-        "chamuscar",
         "faixa_mana",
-        "transcendencia"
+        "transcendencia",
+        "tempestade_crescente"
       ],
-      "secondary": "golpe_misericordia"
+      "secondary": "biscoitos"
     },
     "skills": [
       {
@@ -21272,10 +21704,10 @@ export const FULL_ROSTER: ChampionGuide[] = [
         "phase": "Fim de jogo",
         "timeRange": "12+ min",
         "title": "Executar sua função na luta",
-        "tip": "Use Explosão Primordial no momento certo junto da sua equipe e ative o encantamento da bota para sobreviver."
+        "tip": "Use Explosão Primordial no momento certo junto da sua equipe e use seus itens defensivos e posicionamento para sobreviver."
       }
     ],
-    "patchNote": "Build atualizada para o Patch 7.3 (Wild Rift)."
+    "patchNote": "Build e runas revisadas para máxima sinergia no Patch 7.3 (Wild Rift)."
   },
   {
     "id": "vel_koz",
@@ -21284,7 +21716,7 @@ export const FULL_ROSTER: ChampionGuide[] = [
     "lane": "meio",
     "secondaryLane": "suporte",
     "tier": "A",
-    "roleClass": "Mago de Controle",
+    "roleClass": "Mago · Artilharia",
     "damageType": "Mágico",
     "difficulty": "Difícil",
     "winRate": 51.4,
@@ -21296,12 +21728,12 @@ export const FULL_ROSTER: ChampionGuide[] = [
     "accentTo": "#60A5FA",
     "summary": "Vel'Koz (O Olho do Vazio) atua como mago de controle no Wild Rift. Use a build recomendada abaixo para extrair o máximo do campeão no meta do Patch 7.3.",
     "strengths": [
-      "Boa presença como mago de controle nas lutas de objetivo",
+      "Boa presença como mago · artilharia nas lutas de objetivo",
       "Build otimizada com foco em dano mágico e consistência",
       "Sinergia forte com escolhas S+ do Patch 7.3"
     ],
     "weaknesses": [
-      "Precisa adaptar botas e itens situacionais conforme o time adversário",
+      "Adapte itens situacionais e posicionamento conforme a composição inimiga",
       "Vulnerável quando fica fora de posição ou sem os feitiços prontos"
     ],
     "spells": [
@@ -21312,27 +21744,31 @@ export const FULL_ROSTER: ChampionGuide[] = [
     "enchantment": "enc_estase",
     "coreItems": [
       "eco_luden",
-      "orbe_infinito",
-      "rabadon",
+      "foco_horizonte",
       "liandry",
-      "veu_banshee"
+      "rabadon",
+      "cajado_vazio"
     ],
     "situationalItems": [
       {
-        "itemId": "morellonomicon",
-        "reason": "Corta-cura essencial contra sustentação."
+        "itemId": "ampulheta_zhonya",
+        "reason": "Proteção enquanto joga recuado."
       },
       {
-        "itemId": "cetro_rylai",
-        "reason": "Adiciona lentidão e vida extra."
+        "itemId": "morellonomicon",
+        "reason": "Corta-cura em área no W e R."
+      },
+      {
+        "itemId": "veu_banshee",
+        "reason": "Evita ser puxado ou atordoado."
       }
     ],
     "runes": {
-      "keystone": "eletrocutar",
+      "keystone": "cometa_arcano",
       "primary": [
-        "chamuscar",
         "faixa_mana",
-        "transcendencia"
+        "transcendencia",
+        "chamuscar"
       ],
       "secondary": "golpe_misericordia"
     },
@@ -21445,10 +21881,10 @@ export const FULL_ROSTER: ChampionGuide[] = [
         "phase": "Fim de jogo",
         "timeRange": "12+ min",
         "title": "Executar sua função na luta",
-        "tip": "Use Raio Desintegrador de Formas de Vida no momento certo junto da sua equipe e ative o encantamento da bota para sobreviver."
+        "tip": "Use Raio Desintegrador de Formas de Vida no momento certo junto da sua equipe e use seus itens defensivos e posicionamento para sobreviver."
       }
     ],
-    "patchNote": "Build atualizada para o Patch 7.3 (Wild Rift)."
+    "patchNote": "Build e runas revisadas para máxima sinergia no Patch 7.3 (Wild Rift)."
   },
   {
     "id": "vex",
@@ -21456,7 +21892,7 @@ export const FULL_ROSTER: ChampionGuide[] = [
     "title": "A Melancolista",
     "lane": "meio",
     "tier": "A",
-    "roleClass": "Mago de Controle",
+    "roleClass": "Mago · Anti-mobilidade",
     "damageType": "Mágico",
     "difficulty": "Fácil",
     "winRate": 51.3,
@@ -21468,17 +21904,17 @@ export const FULL_ROSTER: ChampionGuide[] = [
     "accentTo": "#60A5FA",
     "summary": "Vex (A Melancolista) atua como mago de controle no Wild Rift. Use a build recomendada abaixo para extrair o máximo do campeão no meta do Patch 7.3.",
     "strengths": [
-      "Boa presença como mago de controle nas lutas de objetivo",
+      "Boa presença como mago · anti-mobilidade nas lutas de objetivo",
       "Build otimizada com foco em dano mágico e consistência",
       "Sinergia forte com escolhas S+ do Patch 7.3"
     ],
     "weaknesses": [
-      "Precisa adaptar botas e itens situacionais conforme o time adversário",
+      "Adapte itens situacionais e posicionamento conforme a composição inimiga",
       "Vulnerável quando fica fora de posição ou sem os feitiços prontos"
     ],
     "spells": [
       "flash",
-      "barreira"
+      "incendiar"
     ],
     "boots": "botas_mana",
     "enchantment": "enc_estase",
@@ -21486,27 +21922,31 @@ export const FULL_ROSTER: ChampionGuide[] = [
       "eco_luden",
       "orbe_infinito",
       "rabadon",
-      "liandry",
-      "veu_banshee"
+      "cajado_vazio",
+      "ampulheta_zhonya"
     ],
     "situationalItems": [
       {
-        "itemId": "morellonomicon",
-        "reason": "Corta-cura essencial contra sustentação."
+        "itemId": "veu_banshee",
+        "reason": "Excelente para voar no R sem tomar CC."
       },
       {
-        "itemId": "cetro_rylai",
-        "reason": "Adiciona lentidão e vida extra."
+        "itemId": "maleficencia",
+        "reason": "Mais ultimates e resets."
+      },
+      {
+        "itemId": "morellonomicon",
+        "reason": "Corta-cura situacional."
       }
     ],
     "runes": {
       "keystone": "eletrocutar",
       "primary": [
-        "chamuscar",
-        "faixa_mana",
-        "transcendencia"
+        "impacto_repentino",
+        "globos_oculares",
+        "golpe_misericordia"
       ],
-      "secondary": "golpe_misericordia"
+      "secondary": "faixa_mana"
     },
     "skills": [
       {
@@ -21617,10 +22057,10 @@ export const FULL_ROSTER: ChampionGuide[] = [
         "phase": "Fim de jogo",
         "timeRange": "12+ min",
         "title": "Executar sua função na luta",
-        "tip": "Use Onda Sombria no momento certo junto da sua equipe e ative o encantamento da bota para sobreviver."
+        "tip": "Use Onda Sombria no momento certo junto da sua equipe e use seus itens defensivos e posicionamento para sobreviver."
       }
     ],
-    "patchNote": "Build atualizada para o Patch 7.3 (Wild Rift)."
+    "patchNote": "Build e runas revisadas para máxima sinergia no Patch 7.3 (Wild Rift)."
   },
   {
     "id": "vi",
@@ -21628,7 +22068,7 @@ export const FULL_ROSTER: ChampionGuide[] = [
     "title": "A Defensora de Piltover",
     "lane": "selva",
     "tier": "S",
-    "roleClass": "Lutador · Duelo",
+    "roleClass": "Lutador · Iniciação",
     "damageType": "Físico",
     "difficulty": "Fácil",
     "winRate": 52.1,
@@ -21640,12 +22080,12 @@ export const FULL_ROSTER: ChampionGuide[] = [
     "accentTo": "#E6B34B",
     "summary": "Vi (A Defensora de Piltover) atua como lutador · duelo no Wild Rift. Use a build recomendada abaixo para extrair o máximo do campeão no meta do Patch 7.3.",
     "strengths": [
-      "Boa presença como lutador · duelo nas lutas de objetivo",
+      "Boa presença como lutador · iniciação nas lutas de objetivo",
       "Build otimizada com foco em dano físico e consistência",
       "Sinergia forte com escolhas S+ do Patch 7.3"
     ],
     "weaknesses": [
-      "Precisa adaptar botas e itens situacionais conforme o time adversário",
+      "Adapte itens situacionais e posicionamento conforme a composição inimiga",
       "Vulnerável quando fica fora de posição ou sem os feitiços prontos"
     ],
     "spells": [
@@ -21656,33 +22096,33 @@ export const FULL_ROSTER: ChampionGuide[] = [
     "enchantment": "enc_gargolitica",
     "coreItems": [
       "forca_trindade",
-      "cutelo_negro",
+      "ceu_dividido",
       "sinal_sterak",
       "danca_morte",
       "anjo_guardiao"
     ],
     "situationalItems": [
       {
-        "itemId": "ruptor_divino",
-        "reason": "Melhor opção contra times com 2+ tanques."
+        "itemId": "cutelo_negro",
+        "reason": "Excelente contra 2+ tanques inimigos."
       },
       {
         "itemId": "forca_natureza",
-        "reason": "Defesa essencial contra dano mágico alto."
+        "reason": "Sobrevive após ultar na backline."
       },
       {
-        "itemId": "armadura_espinhos",
-        "reason": "Contra atiradores rápidos e cura forte."
+        "itemId": "placa_hex_experimental",
+        "reason": "Aceleração extra no Ultimate."
       }
     ],
     "runes": {
       "keystone": "conquistador",
       "primary": [
-        "demolir",
-        "ventos_revigorantes",
-        "perseveranca"
+        "impacto_repentino",
+        "triunfo",
+        "ate_morte"
       ],
-      "secondary": "triunfo"
+      "secondary": "lenda_aceleracao"
     },
     "skills": [
       {
@@ -21793,10 +22233,10 @@ export const FULL_ROSTER: ChampionGuide[] = [
         "phase": "Fim de jogo",
         "timeRange": "12+ min",
         "title": "Executar sua função na luta",
-        "tip": "Use Saque e Enterrada no momento certo junto da sua equipe e ative o encantamento da bota para sobreviver."
+        "tip": "Use Saque e Enterrada no momento certo junto da sua equipe e use seus itens defensivos e posicionamento para sobreviver."
       }
     ],
-    "patchNote": "Build atualizada para o Patch 7.3 (Wild Rift)."
+    "patchNote": "Build e runas revisadas para máxima sinergia no Patch 7.3 (Wild Rift)."
   },
   {
     "id": "viego",
@@ -21804,7 +22244,7 @@ export const FULL_ROSTER: ChampionGuide[] = [
     "title": "O Rei Destruído",
     "lane": "selva",
     "tier": "S",
-    "roleClass": "Lutador · Duelo",
+    "roleClass": "Escaramuçador · Resets",
     "damageType": "Físico",
     "difficulty": "Média",
     "winRate": 52.8,
@@ -21816,49 +22256,49 @@ export const FULL_ROSTER: ChampionGuide[] = [
     "accentTo": "#E6B34B",
     "summary": "Viego (O Rei Destruído) atua como lutador · duelo no Wild Rift. Use a build recomendada abaixo para extrair o máximo do campeão no meta do Patch 7.3.",
     "strengths": [
-      "Boa presença como lutador · duelo nas lutas de objetivo",
+      "Boa presença como escaramuçador · resets nas lutas de objetivo",
       "Build otimizada com foco em dano físico e consistência",
       "Sinergia forte com escolhas S+ do Patch 7.3"
     ],
     "weaknesses": [
-      "Precisa adaptar botas e itens situacionais conforme o time adversário",
+      "Adapte itens situacionais e posicionamento conforme a composição inimiga",
       "Vulnerável quando fica fora de posição ou sem os feitiços prontos"
     ],
     "spells": [
       "flash",
       "golpear"
     ],
-    "boots": "botas_aco",
+    "boots": "grevas_vorazes",
     "enchantment": "enc_gargolitica",
     "coreItems": [
+      "espada_rei_destruido",
       "forca_trindade",
-      "cutelo_negro",
-      "sinal_sterak",
+      "ceu_dividido",
       "danca_morte",
       "anjo_guardiao"
     ],
     "situationalItems": [
       {
-        "itemId": "ruptor_divino",
-        "reason": "Melhor opção contra times com 2+ tanques."
+        "itemId": "limite_razao",
+        "reason": "Ótimo contra times com muito dano mágico."
       },
       {
-        "itemId": "forca_natureza",
-        "reason": "Defesa essencial contra dano mágico alto."
+        "itemId": "sinal_sterak",
+        "reason": "Segura explosão até conseguir o primeiro reset."
       },
       {
-        "itemId": "armadura_espinhos",
-        "reason": "Contra atiradores rápidos e cura forte."
+        "itemId": "lembrete_mortal",
+        "reason": "Corta-cura essencial contra sustain."
       }
     ],
     "runes": {
       "keystone": "conquistador",
       "primary": [
-        "demolir",
-        "ventos_revigorantes",
-        "perseveranca"
+        "triunfo",
+        "lenda_espontaneidade",
+        "ate_morte"
       ],
-      "secondary": "triunfo"
+      "secondary": "globos_oculares"
     },
     "skills": [
       {
@@ -21969,10 +22409,10 @@ export const FULL_ROSTER: ChampionGuide[] = [
         "phase": "Fim de jogo",
         "timeRange": "12+ min",
         "title": "Executar sua função na luta",
-        "tip": "Use Destruidor de Corações no momento certo junto da sua equipe e ative o encantamento da bota para sobreviver."
+        "tip": "Use Destruidor de Corações no momento certo junto da sua equipe e use seus itens defensivos e posicionamento para sobreviver."
       }
     ],
-    "patchNote": "Build atualizada para o Patch 7.3 (Wild Rift)."
+    "patchNote": "Build e runas revisadas para máxima sinergia no Patch 7.3 (Wild Rift)."
   },
   {
     "id": "viktor",
@@ -21980,7 +22420,7 @@ export const FULL_ROSTER: ChampionGuide[] = [
     "title": "O Arauto do Arcano",
     "lane": "meio",
     "tier": "S",
-    "roleClass": "Mago de Controle",
+    "roleClass": "Mago · Controle / Área",
     "damageType": "Mágico",
     "difficulty": "Difícil",
     "winRate": 52.9,
@@ -21992,45 +22432,49 @@ export const FULL_ROSTER: ChampionGuide[] = [
     "accentTo": "#60A5FA",
     "summary": "Viktor (O Arauto do Arcano) atua como mago de controle no Wild Rift. Use a build recomendada abaixo para extrair o máximo do campeão no meta do Patch 7.3.",
     "strengths": [
-      "Boa presença como mago de controle nas lutas de objetivo",
+      "Boa presença como mago · controle / área nas lutas de objetivo",
       "Build otimizada com foco em dano mágico e consistência",
       "Sinergia forte com escolhas S+ do Patch 7.3"
     ],
     "weaknesses": [
-      "Precisa adaptar botas e itens situacionais conforme o time adversário",
+      "Adapte itens situacionais e posicionamento conforme a composição inimiga",
       "Vulnerável quando fica fora de posição ou sem os feitiços prontos"
     ],
     "spells": [
       "flash",
       "barreira"
     ],
-    "boots": "botas_mana",
+    "boots": "botas_lucidez",
     "enchantment": "enc_estase",
     "coreItems": [
       "eco_luden",
-      "orbe_infinito",
+      "cajado_arcanjo",
+      "perdicao_lich",
       "rabadon",
-      "liandry",
-      "veu_banshee"
+      "cajado_vazio"
     ],
     "situationalItems": [
       {
-        "itemId": "morellonomicon",
-        "reason": "Corta-cura essencial contra sustentação."
+        "itemId": "liandry",
+        "reason": "Excelente contra times com muita vida."
       },
       {
-        "itemId": "cetro_rylai",
-        "reason": "Adiciona lentidão e vida extra."
+        "itemId": "impulso_cosmico",
+        "reason": "Mais velocidade para caitar no R."
+      },
+      {
+        "itemId": "ampulheta_zhonya",
+        "reason": "Segurança contra mergulhos."
       }
     ],
     "runes": {
-      "keystone": "eletrocutar",
+      "keystone": "primeiro_ataque",
       "primary": [
-        "chamuscar",
         "faixa_mana",
-        "transcendencia"
+        "transcendencia",
+        "tempestade_crescente"
       ],
-      "secondary": "golpe_misericordia"
+      "secondary": "chamuscar"
     },
     "skills": [
       {
@@ -22141,10 +22585,10 @@ export const FULL_ROSTER: ChampionGuide[] = [
         "phase": "Fim de jogo",
         "timeRange": "12+ min",
         "title": "Executar sua função na luta",
-        "tip": "Use Tempestade Arcana no momento certo junto da sua equipe e ative o encantamento da bota para sobreviver."
+        "tip": "Use Tempestade Arcana no momento certo junto da sua equipe e use seus itens defensivos e posicionamento para sobreviver."
       }
     ],
-    "patchNote": "Build atualizada para o Patch 7.3 (Wild Rift)."
+    "patchNote": "Build e runas revisadas para máxima sinergia no Patch 7.3 (Wild Rift)."
   },
   {
     "id": "vladimir",
@@ -22153,7 +22597,7 @@ export const FULL_ROSTER: ChampionGuide[] = [
     "lane": "meio",
     "secondaryLane": "barao",
     "tier": "A",
-    "roleClass": "Mago de Controle",
+    "roleClass": "Mago de Batalha · Dreno",
     "damageType": "Mágico",
     "difficulty": "Média",
     "winRate": 51.2,
@@ -22165,45 +22609,49 @@ export const FULL_ROSTER: ChampionGuide[] = [
     "accentTo": "#60A5FA",
     "summary": "Vladimir (O Sanguinário Escarlate) atua como mago de controle no Wild Rift. Use a build recomendada abaixo para extrair o máximo do campeão no meta do Patch 7.3.",
     "strengths": [
-      "Boa presença como mago de controle nas lutas de objetivo",
+      "Boa presença como mago de batalha · dreno nas lutas de objetivo",
       "Build otimizada com foco em dano mágico e consistência",
       "Sinergia forte com escolhas S+ do Patch 7.3"
     ],
     "weaknesses": [
-      "Precisa adaptar botas e itens situacionais conforme o time adversário",
+      "Adapte itens situacionais e posicionamento conforme a composição inimiga",
       "Vulnerável quando fica fora de posição ou sem os feitiços prontos"
     ],
     "spells": [
       "flash",
-      "barreira"
+      "fantasma"
     ],
-    "boots": "botas_mana",
+    "boots": "botas_lucidez",
     "enchantment": "enc_estase",
     "coreItems": [
-      "eco_luden",
-      "orbe_infinito",
+      "tormenta_tempestade",
+      "impulso_cosmico",
       "rabadon",
-      "liandry",
-      "veu_banshee"
+      "orbe_infinito",
+      "cajado_vazio"
     ],
     "situationalItems": [
       {
-        "itemId": "morellonomicon",
-        "reason": "Corta-cura essencial contra sustentação."
+        "itemId": "criafendas",
+        "reason": "Sustentação extra contra composições de muita vida."
       },
       {
-        "itemId": "cetro_rylai",
-        "reason": "Adiciona lentidão e vida extra."
+        "itemId": "ampulheta_zhonya",
+        "reason": "Combina perfeitamente com a Poça de Sangue (W)."
+      },
+      {
+        "itemId": "morellonomicon",
+        "reason": "Corta-cura em área no combo E+R."
       }
     ],
     "runes": {
-      "keystone": "eletrocutar",
+      "keystone": "impeto_gradual",
       "primary": [
-        "chamuscar",
-        "faixa_mana",
-        "transcendencia"
+        "manto_nimbus",
+        "transcendencia",
+        "tempestade_crescente"
       ],
-      "secondary": "golpe_misericordia"
+      "secondary": "ate_morte"
     },
     "skills": [
       {
@@ -22314,10 +22762,10 @@ export const FULL_ROSTER: ChampionGuide[] = [
         "phase": "Fim de jogo",
         "timeRange": "12+ min",
         "title": "Executar sua função na luta",
-        "tip": "Use Hemopraga no momento certo junto da sua equipe e ative o encantamento da bota para sobreviver."
+        "tip": "Use Hemopraga no momento certo junto da sua equipe e use seus itens defensivos e posicionamento para sobreviver."
       }
     ],
-    "patchNote": "Build atualizada para o Patch 7.3 (Wild Rift)."
+    "patchNote": "Build e runas revisadas para máxima sinergia no Patch 7.3 (Wild Rift)."
   },
   {
     "id": "volibear",
@@ -22326,8 +22774,8 @@ export const FULL_ROSTER: ChampionGuide[] = [
     "lane": "barao",
     "secondaryLane": "selva",
     "tier": "A",
-    "roleClass": "Tanque · Linha de frente",
-    "damageType": "Mágico",
+    "roleClass": "Lutador · Tanque",
+    "damageType": "Misto",
     "difficulty": "Fácil",
     "winRate": 50.9,
     "pickRate": 6.8,
@@ -22338,12 +22786,12 @@ export const FULL_ROSTER: ChampionGuide[] = [
     "accentTo": "#34D399",
     "summary": "Volibear (A Tempestade Implacável) atua como tanque · linha de frente no Wild Rift. Use a build recomendada abaixo para extrair o máximo do campeão no meta do Patch 7.3.",
     "strengths": [
-      "Boa presença como tanque · linha de frente nas lutas de objetivo",
-      "Build otimizada com foco em dano mágico e consistência",
+      "Boa presença como lutador · tanque nas lutas de objetivo",
+      "Build otimizada com foco em dano misto e consistência",
       "Sinergia forte com escolhas S+ do Patch 7.3"
     ],
     "weaknesses": [
-      "Precisa adaptar botas e itens situacionais conforme o time adversário",
+      "Adapte itens situacionais e posicionamento conforme a composição inimiga",
       "Vulnerável quando fica fora de posição ou sem os feitiços prontos"
     ],
     "spells": [
@@ -22353,30 +22801,34 @@ export const FULL_ROSTER: ChampionGuide[] = [
     "boots": "botas_aco",
     "enchantment": "enc_gargolitica",
     "coreItems": [
-      "egide_fogo",
-      "coracao_aco",
+      "ruptor_divino",
+      "dente_nashor",
+      "semelhança_espiritual",
       "armadura_espinhos",
-      "forca_natureza",
-      "couraca_defunto"
+      "jak_sho"
     ],
     "situationalItems": [
       {
-        "itemId": "pressagio_randuin",
-        "reason": "Contra times com muito dano crítico."
+        "itemId": "manopla_glacinata",
+        "reason": "Opção mais tanque contra times de dano físico."
       },
       {
-        "itemId": "semelhança_espiritual",
-        "reason": "Melhora curas e escudos recebidos."
+        "itemId": "criafendas",
+        "reason": "Forte para duelos prolongados."
+      },
+      {
+        "itemId": "forca_natureza",
+        "reason": "RM e velocidade para alcançar alvos."
       }
     ],
     "runes": {
-      "keystone": "soberano_gelo",
+      "keystone": "ritmo_fatal",
       "primary": [
-        "ventos_revigorantes",
-        "perseveranca",
-        "crescimento_excessivo"
+        "triunfo",
+        "lenda_espontaneidade",
+        "ate_morte"
       ],
-      "secondary": "demolir"
+      "secondary": "crescimento_excessivo"
     },
     "skills": [
       {
@@ -22487,10 +22939,10 @@ export const FULL_ROSTER: ChampionGuide[] = [
         "phase": "Fim de jogo",
         "timeRange": "12+ min",
         "title": "Executar sua função na luta",
-        "tip": "Use Emissário da Tempestade no momento certo junto da sua equipe e ative o encantamento da bota para sobreviver."
+        "tip": "Use Emissário da Tempestade no momento certo junto da sua equipe e use seus itens defensivos e posicionamento para sobreviver."
       }
     ],
-    "patchNote": "Build atualizada para o Patch 7.3 (Wild Rift)."
+    "patchNote": "Build e runas revisadas para máxima sinergia no Patch 7.3 (Wild Rift)."
   },
   {
     "id": "warwick",
@@ -22499,8 +22951,8 @@ export const FULL_ROSTER: ChampionGuide[] = [
     "lane": "selva",
     "secondaryLane": "barao",
     "tier": "A",
-    "roleClass": "Tanque · Linha de frente",
-    "damageType": "Mágico",
+    "roleClass": "Lutador · Sustentação",
+    "damageType": "Misto",
     "difficulty": "Fácil",
     "winRate": 51.4,
     "pickRate": 8.2,
@@ -22511,12 +22963,12 @@ export const FULL_ROSTER: ChampionGuide[] = [
     "accentTo": "#34D399",
     "summary": "Warwick (A Ira Desimpedida de Zaun) atua como tanque · linha de frente no Wild Rift. Use a build recomendada abaixo para extrair o máximo do campeão no meta do Patch 7.3.",
     "strengths": [
-      "Boa presença como tanque · linha de frente nas lutas de objetivo",
-      "Build otimizada com foco em dano mágico e consistência",
+      "Boa presença como lutador · sustentação nas lutas de objetivo",
+      "Build otimizada com foco em dano misto e consistência",
       "Sinergia forte com escolhas S+ do Patch 7.3"
     ],
     "weaknesses": [
-      "Precisa adaptar botas e itens situacionais conforme o time adversário",
+      "Adapte itens situacionais e posicionamento conforme a composição inimiga",
       "Vulnerável quando fica fora de posição ou sem os feitiços prontos"
     ],
     "spells": [
@@ -22526,30 +22978,34 @@ export const FULL_ROSTER: ChampionGuide[] = [
     "boots": "botas_aco",
     "enchantment": "enc_gargolitica",
     "coreItems": [
-      "egide_fogo",
-      "coracao_aco",
-      "armadura_espinhos",
-      "forca_natureza",
-      "couraca_defunto"
+      "espada_rei_destruido",
+      "ruptor_divino",
+      "hidra_titanica",
+      "semelhança_espiritual",
+      "armadura_espinhos"
     ],
     "situationalItems": [
       {
-        "itemId": "pressagio_randuin",
-        "reason": "Contra times com muito dano crítico."
+        "itemId": "danca_morte",
+        "reason": "Aumenta muito a sobrevivência em pouca vida."
       },
       {
-        "itemId": "semelhança_espiritual",
-        "reason": "Melhora curas e escudos recebidos."
+        "itemId": "limite_razao",
+        "reason": "Combina com o dano mágico da passiva e Q."
+      },
+      {
+        "itemId": "jak_sho",
+        "reason": "Resistências altas para lutar na frente."
       }
     ],
     "runes": {
-      "keystone": "soberano_gelo",
+      "keystone": "fortalecimento",
       "primary": [
-        "ventos_revigorantes",
-        "perseveranca",
-        "crescimento_excessivo"
+        "triunfo",
+        "lenda_espontaneidade",
+        "ate_morte"
       ],
-      "secondary": "demolir"
+      "secondary": "revitalizar"
     },
     "skills": [
       {
@@ -22660,10 +23116,10 @@ export const FULL_ROSTER: ChampionGuide[] = [
         "phase": "Fim de jogo",
         "timeRange": "12+ min",
         "title": "Executar sua função na luta",
-        "tip": "Use Coerção Infinita no momento certo junto da sua equipe e ative o encantamento da bota para sobreviver."
+        "tip": "Use Coerção Infinita no momento certo junto da sua equipe e use seus itens defensivos e posicionamento para sobreviver."
       }
     ],
-    "patchNote": "Build atualizada para o Patch 7.3 (Wild Rift)."
+    "patchNote": "Build e runas revisadas para máxima sinergia no Patch 7.3 (Wild Rift)."
   },
   {
     "id": "wukong",
@@ -22672,8 +23128,8 @@ export const FULL_ROSTER: ChampionGuide[] = [
     "lane": "barao",
     "secondaryLane": "selva",
     "tier": "A",
-    "roleClass": "Tanque · Linha de frente",
-    "damageType": "Mágico",
+    "roleClass": "Lutador · Teamfight",
+    "damageType": "Físico",
     "difficulty": "Fácil",
     "winRate": 51.3,
     "pickRate": 7.8,
@@ -22684,12 +23140,12 @@ export const FULL_ROSTER: ChampionGuide[] = [
     "accentTo": "#34D399",
     "summary": "Wukong (O Macaco Rei) atua como tanque · linha de frente no Wild Rift. Use a build recomendada abaixo para extrair o máximo do campeão no meta do Patch 7.3.",
     "strengths": [
-      "Boa presença como tanque · linha de frente nas lutas de objetivo",
-      "Build otimizada com foco em dano mágico e consistência",
+      "Boa presença como lutador · teamfight nas lutas de objetivo",
+      "Build otimizada com foco em dano físico e consistência",
       "Sinergia forte com escolhas S+ do Patch 7.3"
     ],
     "weaknesses": [
-      "Precisa adaptar botas e itens situacionais conforme o time adversário",
+      "Adapte itens situacionais e posicionamento conforme a composição inimiga",
       "Vulnerável quando fica fora de posição ou sem os feitiços prontos"
     ],
     "spells": [
@@ -22699,30 +23155,34 @@ export const FULL_ROSTER: ChampionGuide[] = [
     "boots": "botas_aco",
     "enchantment": "enc_gargolitica",
     "coreItems": [
-      "egide_fogo",
-      "coracao_aco",
-      "armadura_espinhos",
-      "forca_natureza",
-      "couraca_defunto"
+      "ruptor_divino",
+      "cutelo_negro",
+      "sinal_sterak",
+      "danca_morte",
+      "anjo_guardiao"
     ],
     "situationalItems": [
       {
-        "itemId": "pressagio_randuin",
-        "reason": "Contra times com muito dano crítico."
+        "itemId": "eclipse",
+        "reason": "Burst forte em rotas mais frágeis."
       },
       {
-        "itemId": "semelhança_espiritual",
-        "reason": "Melhora curas e escudos recebidos."
+        "itemId": "forca_natureza",
+        "reason": "Protege contra magos no meio do Ultimate."
+      },
+      {
+        "itemId": "armadura_espinhos",
+        "reason": "Corta-cura contra composições de sustain."
       }
     ],
     "runes": {
-      "keystone": "soberano_gelo",
+      "keystone": "conquistador",
       "primary": [
-        "ventos_revigorantes",
-        "perseveranca",
-        "crescimento_excessivo"
+        "impacto_repentino",
+        "triunfo",
+        "ate_morte"
       ],
-      "secondary": "demolir"
+      "secondary": "osso_revestido"
     },
     "skills": [
       {
@@ -22833,10 +23293,10 @@ export const FULL_ROSTER: ChampionGuide[] = [
         "phase": "Fim de jogo",
         "timeRange": "12+ min",
         "title": "Executar sua função na luta",
-        "tip": "Use Ciclone no momento certo junto da sua equipe e ative o encantamento da bota para sobreviver."
+        "tip": "Use Ciclone no momento certo junto da sua equipe e use seus itens defensivos e posicionamento para sobreviver."
       }
     ],
-    "patchNote": "Build atualizada para o Patch 7.3 (Wild Rift)."
+    "patchNote": "Build e runas revisadas para máxima sinergia no Patch 7.3 (Wild Rift)."
   },
   {
     "id": "xayah",
@@ -22844,7 +23304,7 @@ export const FULL_ROSTER: ChampionGuide[] = [
     "title": "A Rebelde",
     "lane": "dragao",
     "tier": "S",
-    "roleClass": "Atirador de Crítico",
+    "roleClass": "Atirador · Crítico / Controle",
     "damageType": "Físico",
     "difficulty": "Média",
     "winRate": 51.7,
@@ -22856,35 +23316,39 @@ export const FULL_ROSTER: ChampionGuide[] = [
     "accentTo": "#EC4899",
     "summary": "Xayah (A Rebelde) atua como atirador de crítico no Wild Rift. Use a build recomendada abaixo para extrair o máximo do campeão no meta do Patch 7.3.",
     "strengths": [
-      "Boa presença como atirador de crítico nas lutas de objetivo",
+      "Boa presença como atirador · crítico / controle nas lutas de objetivo",
       "Build otimizada com foco em dano físico e consistência",
       "Sinergia forte com escolhas S+ do Patch 7.3"
     ],
     "weaknesses": [
-      "Precisa adaptar botas e itens situacionais conforme o time adversário",
+      "Adapte itens situacionais e posicionamento conforme a composição inimiga",
       "Vulnerável quando fica fora de posição ou sem os feitiços prontos"
     ],
     "spells": [
       "flash",
-      "barreira"
+      "curar"
     ],
     "boots": "grevas_vorazes",
     "enchantment": "enc_estase",
     "coreItems": [
-      "yun_tal",
+      "sedenta_sangue",
+      "laminas_navori",
       "gume_infinito",
-      "canhao_fumegante",
       "lembrete_mortal",
       "anjo_guardiao"
     ],
     "situationalItems": [
       {
-        "itemId": "mandibula_malmortius",
-        "reason": "Proteção contra magos fortes."
+        "itemId": "dancarino_fantasma",
+        "reason": "Velocidade de ataque e kiting extra."
       },
       {
-        "itemId": "bencao_mikael",
-        "reason": "Para limpar atordoamentos perigosos."
+        "itemId": "arco_escudo_imortal",
+        "reason": "Proteção extra além do R."
+      },
+      {
+        "itemId": "canhao_fumegante",
+        "reason": "Alcance para enraizar mais fácil."
       }
     ],
     "runes": {
@@ -22894,7 +23358,7 @@ export const FULL_ROSTER: ChampionGuide[] = [
         "lenda_espontaneidade",
         "golpe_misericordia"
       ],
-      "secondary": "triunfo"
+      "secondary": "osso_revestido"
     },
     "skills": [
       {
@@ -23005,10 +23469,10 @@ export const FULL_ROSTER: ChampionGuide[] = [
         "phase": "Fim de jogo",
         "timeRange": "12+ min",
         "title": "Executar sua função na luta",
-        "tip": "Use Tempestade de Plumas no momento certo junto da sua equipe e ative o encantamento da bota para sobreviver."
+        "tip": "Use Tempestade de Plumas no momento certo junto da sua equipe e use seus itens defensivos e posicionamento para sobreviver."
       }
     ],
-    "patchNote": "Build atualizada para o Patch 7.3 (Wild Rift)."
+    "patchNote": "Build e runas revisadas para máxima sinergia no Patch 7.3 (Wild Rift)."
   },
   {
     "id": "xin_zhao",
@@ -23016,8 +23480,8 @@ export const FULL_ROSTER: ChampionGuide[] = [
     "title": "O Senescal de Demacia",
     "lane": "selva",
     "tier": "A",
-    "roleClass": "Tanque · Linha de frente",
-    "damageType": "Mágico",
+    "roleClass": "Lutador · Duelo Inicial",
+    "damageType": "Físico",
     "difficulty": "Fácil",
     "winRate": 50,
     "pickRate": 4.1,
@@ -23028,12 +23492,12 @@ export const FULL_ROSTER: ChampionGuide[] = [
     "accentTo": "#34D399",
     "summary": "Xin Zhao (O Senescal de Demacia) atua como tanque · linha de frente no Wild Rift. Use a build recomendada abaixo para extrair o máximo do campeão no meta do Patch 7.3.",
     "strengths": [
-      "Boa presença como tanque · linha de frente nas lutas de objetivo",
-      "Build otimizada com foco em dano mágico e consistência",
+      "Boa presença como lutador · duelo inicial nas lutas de objetivo",
+      "Build otimizada com foco em dano físico e consistência",
       "Sinergia forte com escolhas S+ do Patch 7.3"
     ],
     "weaknesses": [
-      "Precisa adaptar botas e itens situacionais conforme o time adversário",
+      "Adapte itens situacionais e posicionamento conforme a composição inimiga",
       "Vulnerável quando fica fora de posição ou sem os feitiços prontos"
     ],
     "spells": [
@@ -23043,30 +23507,34 @@ export const FULL_ROSTER: ChampionGuide[] = [
     "boots": "botas_aco",
     "enchantment": "enc_gargolitica",
     "coreItems": [
-      "egide_fogo",
-      "coracao_aco",
-      "armadura_espinhos",
-      "forca_natureza",
-      "couraca_defunto"
+      "forca_trindade",
+      "ceu_dividido",
+      "sinal_sterak",
+      "danca_morte",
+      "anjo_guardiao"
     ],
     "situationalItems": [
       {
-        "itemId": "pressagio_randuin",
-        "reason": "Contra times com muito dano crítico."
+        "itemId": "eclipse",
+        "reason": "Mais burst e escudo em ganks rápidos."
       },
       {
-        "itemId": "semelhança_espiritual",
-        "reason": "Melhora curas e escudos recebidos."
+        "itemId": "cutelo_negro",
+        "reason": "Ajuda o time contra tanques."
+      },
+      {
+        "itemId": "forca_natureza",
+        "reason": "RM contra dano mágico pesado."
       }
     ],
     "runes": {
-      "keystone": "soberano_gelo",
+      "keystone": "conquistador",
       "primary": [
-        "ventos_revigorantes",
-        "perseveranca",
-        "crescimento_excessivo"
+        "impacto_repentino",
+        "triunfo",
+        "ate_morte"
       ],
-      "secondary": "demolir"
+      "secondary": "lenda_espontaneidade"
     },
     "skills": [
       {
@@ -23177,10 +23645,10 @@ export const FULL_ROSTER: ChampionGuide[] = [
         "phase": "Fim de jogo",
         "timeRange": "12+ min",
         "title": "Executar sua função na luta",
-        "tip": "Use Guarda Crescente no momento certo junto da sua equipe e ative o encantamento da bota para sobreviver."
+        "tip": "Use Guarda Crescente no momento certo junto da sua equipe e use seus itens defensivos e posicionamento para sobreviver."
       }
     ],
-    "patchNote": "Build atualizada para o Patch 7.3 (Wild Rift)."
+    "patchNote": "Build e runas revisadas para máxima sinergia no Patch 7.3 (Wild Rift)."
   },
   {
     "id": "yasuo",
@@ -23189,7 +23657,7 @@ export const FULL_ROSTER: ChampionGuide[] = [
     "lane": "meio",
     "secondaryLane": "barao",
     "tier": "A",
-    "roleClass": "Lutador · Duelo",
+    "roleClass": "Escaramuçador · Crítico",
     "damageType": "Físico",
     "difficulty": "Difícil",
     "winRate": 51.3,
@@ -23201,49 +23669,49 @@ export const FULL_ROSTER: ChampionGuide[] = [
     "accentTo": "#E6B34B",
     "summary": "Yasuo (O Imperdoável) atua como lutador · duelo no Wild Rift. Use a build recomendada abaixo para extrair o máximo do campeão no meta do Patch 7.3.",
     "strengths": [
-      "Boa presença como lutador · duelo nas lutas de objetivo",
+      "Boa presença como escaramuçador · crítico nas lutas de objetivo",
       "Build otimizada com foco em dano físico e consistência",
       "Sinergia forte com escolhas S+ do Patch 7.3"
     ],
     "weaknesses": [
-      "Precisa adaptar botas e itens situacionais conforme o time adversário",
+      "Adapte itens situacionais e posicionamento conforme a composição inimiga",
       "Vulnerável quando fica fora de posição ou sem os feitiços prontos"
     ],
     "spells": [
       "flash",
       "incendiar"
     ],
-    "boots": "botas_aco",
+    "boots": "grevas_vorazes",
     "enchantment": "enc_gargolitica",
     "coreItems": [
-      "forca_trindade",
-      "cutelo_negro",
-      "sinal_sterak",
+      "dancarino_fantasma",
+      "gume_infinito",
+      "arco_escudo_imortal",
       "danca_morte",
       "anjo_guardiao"
     ],
     "situationalItems": [
       {
-        "itemId": "ruptor_divino",
-        "reason": "Melhor opção contra times com 2+ tanques."
+        "itemId": "espada_rei_destruido",
+        "reason": "Excelente contra lutadores/tanques com muita vida."
       },
       {
-        "itemId": "forca_natureza",
-        "reason": "Defesa essencial contra dano mágico alto."
+        "itemId": "limite_razao",
+        "reason": "RM e velocidade de ataque contra magos."
       },
       {
-        "itemId": "armadura_espinhos",
-        "reason": "Contra atiradores rápidos e cura forte."
+        "itemId": "lembrete_mortal",
+        "reason": "Corta-cura sem perder crítico."
       }
     ],
     "runes": {
-      "keystone": "conquistador",
+      "keystone": "ritmo_fatal",
       "primary": [
-        "demolir",
-        "ventos_revigorantes",
-        "perseveranca"
+        "triunfo",
+        "lenda_espontaneidade",
+        "ate_morte"
       ],
-      "secondary": "triunfo"
+      "secondary": "ventos_revigorantes"
     },
     "skills": [
       {
@@ -23354,10 +23822,10 @@ export const FULL_ROSTER: ChampionGuide[] = [
         "phase": "Fim de jogo",
         "timeRange": "12+ min",
         "title": "Executar sua função na luta",
-        "tip": "Use Último Suspiro no momento certo junto da sua equipe e ative o encantamento da bota para sobreviver."
+        "tip": "Use Último Suspiro no momento certo junto da sua equipe e use seus itens defensivos e posicionamento para sobreviver."
       }
     ],
-    "patchNote": "Build atualizada para o Patch 7.3 (Wild Rift)."
+    "patchNote": "Build e runas revisadas para máxima sinergia no Patch 7.3 (Wild Rift)."
   },
   {
     "id": "yone",
@@ -23366,8 +23834,8 @@ export const FULL_ROSTER: ChampionGuide[] = [
     "lane": "meio",
     "secondaryLane": "barao",
     "tier": "S",
-    "roleClass": "Lutador · Duelo",
-    "damageType": "Físico",
+    "roleClass": "Escaramuçador · Crítico",
+    "damageType": "Misto",
     "difficulty": "Difícil",
     "winRate": 51.6,
     "pickRate": 7.8,
@@ -23378,49 +23846,49 @@ export const FULL_ROSTER: ChampionGuide[] = [
     "accentTo": "#E6B34B",
     "summary": "Yone (O Inesquecido) atua como lutador · duelo no Wild Rift. Use a build recomendada abaixo para extrair o máximo do campeão no meta do Patch 7.3.",
     "strengths": [
-      "Boa presença como lutador · duelo nas lutas de objetivo",
-      "Build otimizada com foco em dano físico e consistência",
+      "Boa presença como escaramuçador · crítico nas lutas de objetivo",
+      "Build otimizada com foco em dano misto e consistência",
       "Sinergia forte com escolhas S+ do Patch 7.3"
     ],
     "weaknesses": [
-      "Precisa adaptar botas e itens situacionais conforme o time adversário",
+      "Adapte itens situacionais e posicionamento conforme a composição inimiga",
       "Vulnerável quando fica fora de posição ou sem os feitiços prontos"
     ],
     "spells": [
       "flash",
       "incendiar"
     ],
-    "boots": "botas_aco",
+    "boots": "grevas_vorazes",
     "enchantment": "enc_gargolitica",
     "coreItems": [
-      "forca_trindade",
-      "cutelo_negro",
-      "sinal_sterak",
-      "danca_morte",
-      "anjo_guardiao"
+      "espada_rei_destruido",
+      "dancarino_fantasma",
+      "gume_infinito",
+      "arco_escudo_imortal",
+      "danca_morte"
     ],
     "situationalItems": [
       {
-        "itemId": "ruptor_divino",
-        "reason": "Melhor opção contra times com 2+ tanques."
+        "itemId": "limite_razao",
+        "reason": "Velocidade de ataque e RM contra magos."
       },
       {
-        "itemId": "forca_natureza",
-        "reason": "Defesa essencial contra dano mágico alto."
+        "itemId": "anjo_guardiao",
+        "reason": "Garante impacto seguro com o combo E+R."
       },
       {
-        "itemId": "armadura_espinhos",
-        "reason": "Contra atiradores rápidos e cura forte."
+        "itemId": "lembrete_mortal",
+        "reason": "Corta-cura contra tanques e curandeiros."
       }
     ],
     "runes": {
-      "keystone": "conquistador",
+      "keystone": "ritmo_fatal",
       "primary": [
-        "demolir",
-        "ventos_revigorantes",
-        "perseveranca"
+        "triunfo",
+        "lenda_espontaneidade",
+        "ate_morte"
       ],
-      "secondary": "triunfo"
+      "secondary": "ventos_revigorantes"
     },
     "skills": [
       {
@@ -23531,10 +23999,10 @@ export const FULL_ROSTER: ChampionGuide[] = [
         "phase": "Fim de jogo",
         "timeRange": "12+ min",
         "title": "Executar sua função na luta",
-        "tip": "Use Destino Selado no momento certo junto da sua equipe e ative o encantamento da bota para sobreviver."
+        "tip": "Use Destino Selado no momento certo junto da sua equipe e use seus itens defensivos e posicionamento para sobreviver."
       }
     ],
-    "patchNote": "Build atualizada para o Patch 7.3 (Wild Rift)."
+    "patchNote": "Build e runas revisadas para máxima sinergia no Patch 7.3 (Wild Rift)."
   },
   {
     "id": "yunara",
@@ -23542,7 +24010,7 @@ export const FULL_ROSTER: ChampionGuide[] = [
     "title": "A Fé Inabalável",
     "lane": "dragao",
     "tier": "S+",
-    "roleClass": "Atirador de Crítico",
+    "roleClass": "Atirador · Crítico",
     "damageType": "Físico",
     "difficulty": "Fácil",
     "winRate": 54.3,
@@ -23554,35 +24022,39 @@ export const FULL_ROSTER: ChampionGuide[] = [
     "accentTo": "#EC4899",
     "summary": "Yunara (A Fé Inabalável) atua como atirador de crítico no Wild Rift. Use a build recomendada abaixo para extrair o máximo do campeão no meta do Patch 7.3.",
     "strengths": [
-      "Boa presença como atirador de crítico nas lutas de objetivo",
+      "Boa presença como atirador · crítico nas lutas de objetivo",
       "Build otimizada com foco em dano físico e consistência",
       "Sinergia forte com escolhas S+ do Patch 7.3"
     ],
     "weaknesses": [
-      "Precisa adaptar botas e itens situacionais conforme o time adversário",
+      "Adapte itens situacionais e posicionamento conforme a composição inimiga",
       "Vulnerável quando fica fora de posição ou sem os feitiços prontos"
     ],
     "spells": [
       "flash",
-      "barreira"
+      "curar"
     ],
     "boots": "grevas_vorazes",
     "enchantment": "enc_estase",
     "coreItems": [
-      "yun_tal",
+      "mata_craquens",
+      "furacao_runaan",
       "gume_infinito",
-      "canhao_fumegante",
       "lembrete_mortal",
       "anjo_guardiao"
     ],
     "situationalItems": [
       {
-        "itemId": "mandibula_malmortius",
-        "reason": "Proteção contra magos fortes."
+        "itemId": "sedenta_sangue",
+        "reason": "Sustentação excelente para trocas longas."
       },
       {
-        "itemId": "bencao_mikael",
-        "reason": "Para limpar atordoamentos perigosos."
+        "itemId": "dancarino_fantasma",
+        "reason": "Mais kiting e velocidade de ataque."
+      },
+      {
+        "itemId": "arco_escudo_imortal",
+        "reason": "Escudo salva-vidas contra explosão."
       }
     ],
     "runes": {
@@ -23592,7 +24064,7 @@ export const FULL_ROSTER: ChampionGuide[] = [
         "lenda_espontaneidade",
         "golpe_misericordia"
       ],
-      "secondary": "triunfo"
+      "secondary": "osso_revestido"
     },
     "skills": [
       {
@@ -23703,10 +24175,10 @@ export const FULL_ROSTER: ChampionGuide[] = [
         "phase": "Fim de jogo",
         "timeRange": "12+ min",
         "title": "Executar sua função na luta",
-        "tip": "Use Transcendência do Eu no momento certo junto da sua equipe e ative o encantamento da bota para sobreviver."
+        "tip": "Use Transcendência do Eu no momento certo junto da sua equipe e use seus itens defensivos e posicionamento para sobreviver."
       }
     ],
-    "patchNote": "Destaque S+ no meta atual do Patch 7.3."
+    "patchNote": "Build e runas revisadas para máxima sinergia no Patch 7.3 (Wild Rift)."
   },
   {
     "id": "yuumi",
@@ -23714,7 +24186,7 @@ export const FULL_ROSTER: ChampionGuide[] = [
     "title": "A Gata Mágica",
     "lane": "suporte",
     "tier": "S",
-    "roleClass": "Encantador · Proteção",
+    "roleClass": "Suporte · Encantador",
     "damageType": "Mágico",
     "difficulty": "Fácil",
     "winRate": 51.2,
@@ -23726,17 +24198,17 @@ export const FULL_ROSTER: ChampionGuide[] = [
     "accentTo": "#C084FC",
     "summary": "Yuumi (A Gata Mágica) atua como encantador · proteção no Wild Rift. Use a build recomendada abaixo para extrair o máximo do campeão no meta do Patch 7.3.",
     "strengths": [
-      "Boa presença como encantador · proteção nas lutas de objetivo",
+      "Boa presença como suporte · encantador nas lutas de objetivo",
       "Build otimizada com foco em dano mágico e consistência",
       "Sinergia forte com escolhas S+ do Patch 7.3"
     ],
     "weaknesses": [
-      "Precisa adaptar botas e itens situacionais conforme o time adversário",
+      "Adapte itens situacionais e posicionamento conforme a composição inimiga",
       "Vulnerável quando fica fora de posição ou sem os feitiços prontos"
     ],
     "spells": [
-      "flash",
-      "exaustao"
+      "exaustao",
+      "incendiar"
     ],
     "boots": "botas_lucidez",
     "enchantment": "enc_medalhao",
@@ -23744,27 +24216,31 @@ export const FULL_ROSTER: ChampionGuide[] = [
       "eco_harmonico",
       "turibulo_ardente",
       "cajado_agua_fluida",
-      "promessa_protetor",
-      "veu_banshee"
+      "nucleo_aurora",
+      "rabadon"
     ],
     "situationalItems": [
       {
-        "itemId": "morellonomicon",
-        "reason": "Corta-cura quando o inimigo regenera muita vida."
+        "itemId": "redencao",
+        "reason": "Cura em área poderosa sem sair do aliado."
       },
       {
-        "itemId": "ampulheta_zhonya",
-        "reason": "Proteção contra assassinos focando você."
+        "itemId": "bencao_mikael",
+        "reason": "Limpa CC do carregador no momento certo."
+      },
+      {
+        "itemId": "morellonomicon",
+        "reason": "Corta-cura aplicado fácil com o Q."
       }
     ],
     "runes": {
       "keystone": "aery",
       "primary": [
-        "chamuscar",
-        "fonte_vida",
-        "transcendencia"
+        "faixa_mana",
+        "transcendencia",
+        "revitalizar"
       ],
-      "secondary": "faixa_mana"
+      "secondary": "tempestade_crescente"
     },
     "skills": [
       {
@@ -23875,10 +24351,10 @@ export const FULL_ROSTER: ChampionGuide[] = [
         "phase": "Fim de jogo",
         "timeRange": "12+ min",
         "title": "Executar sua função na luta",
-        "tip": "Use Capítulo Final no momento certo junto da sua equipe e ative o encantamento da bota para sobreviver."
+        "tip": "Use Capítulo Final no momento certo junto da sua equipe e use seus itens defensivos e posicionamento para sobreviver."
       }
     ],
-    "patchNote": "Build atualizada para o Patch 7.3 (Wild Rift)."
+    "patchNote": "Build e runas revisadas para máxima sinergia no Patch 7.3 (Wild Rift)."
   },
   {
     "id": "zed",
@@ -23887,7 +24363,7 @@ export const FULL_ROSTER: ChampionGuide[] = [
     "lane": "meio",
     "secondaryLane": "selva",
     "tier": "S",
-    "roleClass": "Assassino Físico",
+    "roleClass": "Assassino · Sombras",
     "damageType": "Físico",
     "difficulty": "Média",
     "winRate": 52,
@@ -23899,45 +24375,49 @@ export const FULL_ROSTER: ChampionGuide[] = [
     "accentTo": "#F59E0B",
     "summary": "Zed (O Mestre das Sombras) atua como assassino físico no Wild Rift. Use a build recomendada abaixo para extrair o máximo do campeão no meta do Patch 7.3.",
     "strengths": [
-      "Boa presença como assassino físico nas lutas de objetivo",
+      "Boa presença como assassino · sombras nas lutas de objetivo",
       "Build otimizada com foco em dano físico e consistência",
       "Sinergia forte com escolhas S+ do Patch 7.3"
     ],
     "weaknesses": [
-      "Precisa adaptar botas e itens situacionais conforme o time adversário",
+      "Adapte itens situacionais e posicionamento conforme a composição inimiga",
       "Vulnerável quando fica fora de posição ou sem os feitiços prontos"
     ],
     "spells": [
       "flash",
       "incendiar"
     ],
-    "boots": "botas_dinamismo",
+    "boots": "botas_lucidez",
     "enchantment": "enc_protobelt",
     "coreItems": [
       "lamina_youmuu",
-      "eclipse",
+      "a_coletora",
       "serracao_serylda",
-      "danca_morte",
-      "anjo_guardiao"
+      "limiar_noite",
+      "arco_axioma"
     ],
     "situationalItems": [
       {
-        "itemId": "mandibula_malmortius",
-        "reason": "Contra magos que explodem rápido."
+        "itemId": "presa_serpente",
+        "reason": "Anula escudos que salvam o alvo do R."
       },
       {
-        "itemId": "lembrete_mortal",
-        "reason": "Contra times com muita cura."
+        "itemId": "crepusculo_draktharr",
+        "reason": "Mais explosão imediata em alvos frágeis."
+      },
+      {
+        "itemId": "anjo_guardiao",
+        "reason": "Proteção final contra foco."
       }
     ],
     "runes": {
       "keystone": "eletrocutar",
       "primary": [
         "impacto_repentino",
-        "brutal",
+        "globos_oculares",
         "golpe_misericordia"
       ],
-      "secondary": "triunfo"
+      "secondary": "transcendencia"
     },
     "skills": [
       {
@@ -24048,10 +24528,10 @@ export const FULL_ROSTER: ChampionGuide[] = [
         "phase": "Fim de jogo",
         "timeRange": "12+ min",
         "title": "Executar sua função na luta",
-        "tip": "Use Marca Fatal no momento certo junto da sua equipe e ative o encantamento da bota para sobreviver."
+        "tip": "Use Marca Fatal no momento certo junto da sua equipe e use seus itens defensivos e posicionamento para sobreviver."
       }
     ],
-    "patchNote": "Build atualizada para o Patch 7.3 (Wild Rift)."
+    "patchNote": "Build e runas revisadas para máxima sinergia no Patch 7.3 (Wild Rift)."
   },
   {
     "id": "zeri",
@@ -24059,7 +24539,7 @@ export const FULL_ROSTER: ChampionGuide[] = [
     "title": "A Faísca de Zaun",
     "lane": "dragao",
     "tier": "S",
-    "roleClass": "Atirador de Crítico",
+    "roleClass": "Atirador · Mobilidade",
     "damageType": "Físico",
     "difficulty": "Média",
     "winRate": 52.2,
@@ -24071,45 +24551,49 @@ export const FULL_ROSTER: ChampionGuide[] = [
     "accentTo": "#EC4899",
     "summary": "Zeri (A Faísca de Zaun) atua como atirador de crítico no Wild Rift. Use a build recomendada abaixo para extrair o máximo do campeão no meta do Patch 7.3.",
     "strengths": [
-      "Boa presença como atirador de crítico nas lutas de objetivo",
+      "Boa presença como atirador · mobilidade nas lutas de objetivo",
       "Build otimizada com foco em dano físico e consistência",
       "Sinergia forte com escolhas S+ do Patch 7.3"
     ],
     "weaknesses": [
-      "Precisa adaptar botas e itens situacionais conforme o time adversário",
+      "Adapte itens situacionais e posicionamento conforme a composição inimiga",
       "Vulnerável quando fica fora de posição ou sem os feitiços prontos"
     ],
     "spells": [
       "flash",
-      "barreira"
+      "fantasma"
     ],
     "boots": "grevas_vorazes",
     "enchantment": "enc_estase",
     "coreItems": [
-      "yun_tal",
+      "forca_trindade",
+      "lamina_tempestade",
       "gume_infinito",
-      "canhao_fumegante",
       "lembrete_mortal",
-      "anjo_guardiao"
+      "sedenta_sangue"
     ],
     "situationalItems": [
       {
-        "itemId": "mandibula_malmortius",
-        "reason": "Proteção contra magos fortes."
+        "itemId": "furacao_runaan",
+        "reason": "Ótima sinergia com o Ultimate em área."
       },
       {
-        "itemId": "bencao_mikael",
-        "reason": "Para limpar atordoamentos perigosos."
+        "itemId": "arco_escudo_imortal",
+        "reason": "Sobrevive ao mergulhar no R."
+      },
+      {
+        "itemId": "anjo_guardiao",
+        "reason": "Último item seguro."
       }
     ],
     "runes": {
-      "keystone": "ritmo_fatal",
+      "keystone": "conquistador",
       "primary": [
-        "brutal",
         "lenda_espontaneidade",
-        "golpe_misericordia"
+        "dilacerar",
+        "triunfo"
       ],
-      "secondary": "triunfo"
+      "secondary": "osso_revestido"
     },
     "skills": [
       {
@@ -24220,10 +24704,10 @@ export const FULL_ROSTER: ChampionGuide[] = [
         "phase": "Fim de jogo",
         "timeRange": "12+ min",
         "title": "Executar sua função na luta",
-        "tip": "Use Impacto Eletrizante no momento certo junto da sua equipe e ative o encantamento da bota para sobreviver."
+        "tip": "Use Impacto Eletrizante no momento certo junto da sua equipe e use seus itens defensivos e posicionamento para sobreviver."
       }
     ],
-    "patchNote": "Build atualizada para o Patch 7.3 (Wild Rift)."
+    "patchNote": "Build e runas revisadas para máxima sinergia no Patch 7.3 (Wild Rift)."
   },
   {
     "id": "ziggs",
@@ -24231,7 +24715,7 @@ export const FULL_ROSTER: ChampionGuide[] = [
     "title": "O Especialista em Hexplosivos",
     "lane": "meio",
     "tier": "B",
-    "roleClass": "Mago de Controle",
+    "roleClass": "Mago · Cerco / Torres",
     "damageType": "Mágico",
     "difficulty": "Fácil",
     "winRate": 49.5,
@@ -24243,12 +24727,12 @@ export const FULL_ROSTER: ChampionGuide[] = [
     "accentTo": "#60A5FA",
     "summary": "Ziggs (O Especialista em Hexplosivos) atua como mago de controle no Wild Rift. Use a build recomendada abaixo para extrair o máximo do campeão no meta do Patch 7.3.",
     "strengths": [
-      "Boa presença como mago de controle nas lutas de objetivo",
+      "Boa presença como mago · cerco / torres nas lutas de objetivo",
       "Build otimizada com foco em dano mágico e consistência",
       "Sinergia forte com escolhas S+ do Patch 7.3"
     ],
     "weaknesses": [
-      "Precisa adaptar botas e itens situacionais conforme o time adversário",
+      "Adapte itens situacionais e posicionamento conforme a composição inimiga",
       "Vulnerável quando fica fora de posição ou sem os feitiços prontos"
     ],
     "spells": [
@@ -24259,29 +24743,33 @@ export const FULL_ROSTER: ChampionGuide[] = [
     "enchantment": "enc_estase",
     "coreItems": [
       "eco_luden",
-      "orbe_infinito",
-      "rabadon",
+      "foco_horizonte",
       "liandry",
-      "veu_banshee"
+      "rabadon",
+      "cajado_vazio"
     ],
     "situationalItems": [
       {
-        "itemId": "morellonomicon",
-        "reason": "Corta-cura essencial contra sustentação."
+        "itemId": "perdicao_lich",
+        "reason": "Destrói torres ainda mais rápido com a passiva."
       },
       {
-        "itemId": "cetro_rylai",
-        "reason": "Adiciona lentidão e vida extra."
+        "itemId": "morellonomicon",
+        "reason": "Corta-cura de longa distância."
+      },
+      {
+        "itemId": "ampulheta_zhonya",
+        "reason": "Sobrevivência contra assassinos."
       }
     ],
     "runes": {
-      "keystone": "eletrocutar",
+      "keystone": "cometa_arcano",
       "primary": [
-        "chamuscar",
         "faixa_mana",
-        "transcendencia"
+        "transcendencia",
+        "chamuscar"
       ],
-      "secondary": "golpe_misericordia"
+      "secondary": "demolir"
     },
     "skills": [
       {
@@ -24392,10 +24880,10 @@ export const FULL_ROSTER: ChampionGuide[] = [
         "phase": "Fim de jogo",
         "timeRange": "12+ min",
         "title": "Executar sua função na luta",
-        "tip": "Use Bomba Megainfernal no momento certo junto da sua equipe e ative o encantamento da bota para sobreviver."
+        "tip": "Use Bomba Megainfernal no momento certo junto da sua equipe e use seus itens defensivos e posicionamento para sobreviver."
       }
     ],
-    "patchNote": "Build atualizada para o Patch 7.3 (Wild Rift)."
+    "patchNote": "Build e runas revisadas para máxima sinergia no Patch 7.3 (Wild Rift)."
   },
   {
     "id": "zilean",
@@ -24404,7 +24892,7 @@ export const FULL_ROSTER: ChampionGuide[] = [
     "lane": "suporte",
     "secondaryLane": "meio",
     "tier": "S",
-    "roleClass": "Encantador · Proteção",
+    "roleClass": "Suporte · Utilidade / Reviver",
     "damageType": "Mágico",
     "difficulty": "Média",
     "winRate": 53,
@@ -24416,12 +24904,12 @@ export const FULL_ROSTER: ChampionGuide[] = [
     "accentTo": "#C084FC",
     "summary": "Zilean (O Guardião do Tempo) atua como encantador · proteção no Wild Rift. Use a build recomendada abaixo para extrair o máximo do campeão no meta do Patch 7.3.",
     "strengths": [
-      "Boa presença como encantador · proteção nas lutas de objetivo",
+      "Boa presença como suporte · utilidade / reviver nas lutas de objetivo",
       "Build otimizada com foco em dano mágico e consistência",
       "Sinergia forte com escolhas S+ do Patch 7.3"
     ],
     "weaknesses": [
-      "Precisa adaptar botas e itens situacionais conforme o time adversário",
+      "Adapte itens situacionais e posicionamento conforme a composição inimiga",
       "Vulnerável quando fica fora de posição ou sem os feitiços prontos"
     ],
     "spells": [
@@ -24431,30 +24919,34 @@ export const FULL_ROSTER: ChampionGuide[] = [
     "boots": "botas_lucidez",
     "enchantment": "enc_medalhao",
     "coreItems": [
-      "eco_harmonico",
-      "turibulo_ardente",
-      "cajado_agua_fluida",
-      "promessa_protetor",
-      "veu_banshee"
+      "cajado_arcanjo",
+      "impulso_cosmico",
+      "mandato_imperial",
+      "redencao",
+      "hino_belico_shurelya"
     ],
     "situationalItems": [
       {
-        "itemId": "morellonomicon",
-        "reason": "Corta-cura quando o inimigo regenera muita vida."
+        "itemId": "ampulheta_zhonya",
+        "reason": "Garante sobrevivência se guardarem o foco em você."
       },
       {
-        "itemId": "ampulheta_zhonya",
-        "reason": "Proteção contra assassinos focando você."
+        "itemId": "morellonomicon",
+        "reason": "Corta-cura em área nas bombas."
+      },
+      {
+        "itemId": "rabadon",
+        "reason": "Aumenta muito a vida devolvida pelo R."
       }
     ],
     "runes": {
       "keystone": "aery",
       "primary": [
-        "chamuscar",
-        "fonte_vida",
-        "transcendencia"
+        "faixa_mana",
+        "transcendencia",
+        "arcanista_axioma"
       ],
-      "secondary": "faixa_mana"
+      "secondary": "biscoitos"
     },
     "skills": [
       {
@@ -24565,10 +25057,10 @@ export const FULL_ROSTER: ChampionGuide[] = [
         "phase": "Fim de jogo",
         "timeRange": "12+ min",
         "title": "Executar sua função na luta",
-        "tip": "Use Alteração Temporal no momento certo junto da sua equipe e ative o encantamento da bota para sobreviver."
+        "tip": "Use Alteração Temporal no momento certo junto da sua equipe e use seus itens defensivos e posicionamento para sobreviver."
       }
     ],
-    "patchNote": "Build atualizada para o Patch 7.3 (Wild Rift)."
+    "patchNote": "Build e runas revisadas para máxima sinergia no Patch 7.3 (Wild Rift)."
   },
   {
     "id": "zoe",
@@ -24576,7 +25068,7 @@ export const FULL_ROSTER: ChampionGuide[] = [
     "title": "O Aspecto do Crepúsculo",
     "lane": "meio",
     "tier": "A",
-    "roleClass": "Mago de Controle",
+    "roleClass": "Mago · Artilharia / Pick",
     "damageType": "Mágico",
     "difficulty": "Média",
     "winRate": 51.4,
@@ -24588,45 +25080,49 @@ export const FULL_ROSTER: ChampionGuide[] = [
     "accentTo": "#60A5FA",
     "summary": "Zoe (O Aspecto do Crepúsculo) atua como mago de controle no Wild Rift. Use a build recomendada abaixo para extrair o máximo do campeão no meta do Patch 7.3.",
     "strengths": [
-      "Boa presença como mago de controle nas lutas de objetivo",
+      "Boa presença como mago · artilharia / pick nas lutas de objetivo",
       "Build otimizada com foco em dano mágico e consistência",
       "Sinergia forte com escolhas S+ do Patch 7.3"
     ],
     "weaknesses": [
-      "Precisa adaptar botas e itens situacionais conforme o time adversário",
+      "Adapte itens situacionais e posicionamento conforme a composição inimiga",
       "Vulnerável quando fica fora de posição ou sem os feitiços prontos"
     ],
     "spells": [
       "flash",
-      "barreira"
+      "incendiar"
     ],
     "boots": "botas_mana",
     "enchantment": "enc_estase",
     "coreItems": [
       "eco_luden",
+      "foco_horizonte",
       "orbe_infinito",
       "rabadon",
-      "liandry",
-      "veu_banshee"
+      "cajado_vazio"
     ],
     "situationalItems": [
       {
-        "itemId": "morellonomicon",
-        "reason": "Corta-cura essencial contra sustentação."
+        "itemId": "perdicao_lich",
+        "reason": "Excelente para fechar dano com a passiva."
       },
       {
-        "itemId": "cetro_rylai",
-        "reason": "Adiciona lentidão e vida extra."
+        "itemId": "tormenta_tempestade",
+        "reason": "Explosão brutal em um único Q."
+      },
+      {
+        "itemId": "ampulheta_zhonya",
+        "reason": "Salva caso erre a bolha (E)."
       }
     ],
     "runes": {
       "keystone": "eletrocutar",
       "primary": [
-        "chamuscar",
+        "golpe_baixo",
         "faixa_mana",
         "transcendencia"
       ],
-      "secondary": "golpe_misericordia"
+      "secondary": "chamuscar"
     },
     "skills": [
       {
@@ -24737,10 +25233,10 @@ export const FULL_ROSTER: ChampionGuide[] = [
         "phase": "Fim de jogo",
         "timeRange": "12+ min",
         "title": "Executar sua função na luta",
-        "tip": "Use Salto Dimensional no momento certo junto da sua equipe e ative o encantamento da bota para sobreviver."
+        "tip": "Use Salto Dimensional no momento certo junto da sua equipe e use seus itens defensivos e posicionamento para sobreviver."
       }
     ],
-    "patchNote": "Build atualizada para o Patch 7.3 (Wild Rift)."
+    "patchNote": "Build e runas revisadas para máxima sinergia no Patch 7.3 (Wild Rift)."
   },
   {
     "id": "zyra",
@@ -24749,7 +25245,7 @@ export const FULL_ROSTER: ChampionGuide[] = [
     "lane": "meio",
     "secondaryLane": "suporte",
     "tier": "A",
-    "roleClass": "Mago de Controle",
+    "roleClass": "Mago · Controle de Área",
     "damageType": "Mágico",
     "difficulty": "Média",
     "winRate": 50.7,
@@ -24761,45 +25257,49 @@ export const FULL_ROSTER: ChampionGuide[] = [
     "accentTo": "#60A5FA",
     "summary": "Zyra (A Ascensão dos Espinhos) atua como mago de controle no Wild Rift. Use a build recomendada abaixo para extrair o máximo do campeão no meta do Patch 7.3.",
     "strengths": [
-      "Boa presença como mago de controle nas lutas de objetivo",
+      "Boa presença como mago · controle de área nas lutas de objetivo",
       "Build otimizada com foco em dano mágico e consistência",
       "Sinergia forte com escolhas S+ do Patch 7.3"
     ],
     "weaknesses": [
-      "Precisa adaptar botas e itens situacionais conforme o time adversário",
+      "Adapte itens situacionais e posicionamento conforme a composição inimiga",
       "Vulnerável quando fica fora de posição ou sem os feitiços prontos"
     ],
     "spells": [
       "flash",
-      "barreira"
+      "incendiar"
     ],
     "boots": "botas_mana",
     "enchantment": "enc_estase",
     "coreItems": [
-      "eco_luden",
-      "orbe_infinito",
-      "rabadon",
       "liandry",
-      "veu_banshee"
+      "cetro_rylai",
+      "tocha_chama_negra",
+      "rabadon",
+      "cajado_vazio"
     ],
     "situationalItems": [
       {
         "itemId": "morellonomicon",
-        "reason": "Corta-cura essencial contra sustentação."
+        "reason": "As plantas mantêm corta-cura ativo o tempo todo."
       },
       {
-        "itemId": "cetro_rylai",
-        "reason": "Adiciona lentidão e vida extra."
+        "itemId": "ampulheta_zhonya",
+        "reason": "Fica segura após soltar E+R."
+      },
+      {
+        "itemId": "mandato_imperial",
+        "reason": "Ótimo item barato quando jogar suporte."
       }
     ],
     "runes": {
-      "keystone": "eletrocutar",
+      "keystone": "cometa_arcano",
       "primary": [
         "chamuscar",
         "faixa_mana",
         "transcendencia"
       ],
-      "secondary": "golpe_misericordia"
+      "secondary": "golpe_baixo"
     },
     "skills": [
       {
@@ -24910,9 +25410,9 @@ export const FULL_ROSTER: ChampionGuide[] = [
         "phase": "Fim de jogo",
         "timeRange": "12+ min",
         "title": "Executar sua função na luta",
-        "tip": "Use Espinhos Sufocantes no momento certo junto da sua equipe e ative o encantamento da bota para sobreviver."
+        "tip": "Use Espinhos Sufocantes no momento certo junto da sua equipe e use seus itens defensivos e posicionamento para sobreviver."
       }
     ],
-    "patchNote": "Build atualizada para o Patch 7.3 (Wild Rift)."
+    "patchNote": "Build e runas revisadas para máxima sinergia no Patch 7.3 (Wild Rift)."
   }
 ];

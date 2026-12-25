@@ -1,4 +1,4 @@
-import { useEffect, useMemo, useState } from 'react';
+import { useEffect, useMemo, useRef, useState } from 'react';
 import {
   BookOpen,
   Bug,
@@ -95,7 +95,7 @@ export default function App() {
   const [shareCopied, setShareCopied] = useState(false);
   const [communityBuilds, setCommunityBuilds] = useState<CommunityBuild[] | null>(null);
   const [communityLoading, setCommunityLoading] = useState(false);
-  const [communityAttempted, setCommunityAttempted] = useState(false);
+  const communityAttemptedRef = useRef(false);
   const [communitySearchSeed, setCommunitySearchSeed] = useState('');
   const [inspectedCommItem, setInspectedCommItem] = useState<ItemInfo | null>(null);
   const [inspectedCommRune, setInspectedCommRune] = useState<RuneInfo | null>(null);
@@ -201,24 +201,21 @@ export default function App() {
   // Lazy load public community builds once when searching or viewing a champion guide
   useEffect(() => {
     const shouldFetch = Boolean(query.trim()) || Boolean(selectedChampion);
-    if (!shouldFetch || communityAttempted || communityLoading) return;
-    let cancelled = false;
-    setCommunityAttempted(true);
+    if (!shouldFetch || communityAttemptedRef.current) return;
+    communityAttemptedRef.current = true;
     setCommunityLoading(true);
     fetchCommunityBuilds()
       .then((list) => {
-        if (!cancelled) setCommunityBuilds(list);
+        setCommunityBuilds(list);
       })
       .catch(() => {
         // Silencioso na busca geral para não interromper o guia offline/local
+        setCommunityBuilds([]);
       })
       .finally(() => {
-        if (!cancelled) setCommunityLoading(false);
+        setCommunityLoading(false);
       });
-    return () => {
-      cancelled = true;
-    };
-  }, [query, selectedChampion, communityAttempted, communityLoading]);
+  }, [query, selectedChampion]);
 
   const openFavoritesView = () => {
     setSelectedChampion(null);
@@ -486,7 +483,8 @@ export default function App() {
               cachedBuilds={communityBuilds}
               onBuildsChange={(next) => {
                 setCommunityBuilds(next);
-                setCommunityAttempted(true);
+                communityAttemptedRef.current = true;
+                setCommunityLoading(false);
               }}
             />
           </FirestoreErrorBoundary>

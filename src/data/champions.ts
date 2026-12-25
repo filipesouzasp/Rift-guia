@@ -1844,14 +1844,21 @@ const FEATURED_GUIDES: ChampionGuide[] = [
 const FEATURED_BY_ID = Object.fromEntries(FEATURED_GUIDES.map((c) => [c.id, c]));
 
 // Combina todos os 144 campeões atuais de Wild Rift (Patch 7.3).
-// Para os 15 campeões com guia manual detalhado, preserva as dicas customizadas
-// e garante a foto oficial do retrato para manter unidade visual total.
+// Para os 15 campeões com guia manual detalhado, preserva as dicas e matchups customizadas
+// enquanto aplica a build, runas, feitiços e itens situacionais revisados do FULL_ROSTER.
 export const CHAMPIONS: ChampionGuide[] = FULL_ROSTER.map((base) => {
   const featured = FEATURED_BY_ID[base.id];
   if (!featured) return base;
   return {
     ...featured,
     image: base.image,
+    damageType: base.damageType,
+    spells: base.spells,
+    boots: base.boots,
+    coreItems: base.coreItems,
+    situationalItems: base.situationalItems,
+    runes: base.runes,
+    patchNote: base.patchNote,
   };
 });
 
