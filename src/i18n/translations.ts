@@ -292,6 +292,8 @@ export interface TranslationDict {
   commFormNicknameHint: string;
   commFormNicknamePlaceholder: string;
   commFormModeLabel: string;
+  commFormRankLabel: string;
+  commFormPatchLabel: string;
   commFormChampLabel: string;
   commFormChampSearchPlaceholder: string;
   commFormTitleLabel: string;
@@ -316,6 +318,8 @@ export interface TranslationDict {
   commValAuthorEmail: string;
   commValChampion: string;
   commValMode: string;
+  commValRank: string;
+  commValPatch: string;
   commValTitleLength: string;
   commValCoreItems: string;
   commValCoreDuplicate: string;
@@ -622,6 +626,8 @@ const PT: TranslationDict = {
   commFormNicknameHint: 'Exibido no card da build (sem usar seu e-mail).',
   commFormNicknamePlaceholder: 'Ex: MainGarenBR',
   commFormModeLabel: 'Modo de jogo',
+  commFormRankLabel: 'Seu elo atual',
+  commFormPatchLabel: 'Patch da build',
   commFormChampLabel: 'Campeão',
   commFormChampSearchPlaceholder: 'Buscar entre os 144 campeões...',
   commFormTitleLabel: 'Título da build',
@@ -646,6 +652,8 @@ const PT: TranslationDict = {
   commValAuthorEmail: 'Use um apelido público, não coloque seu e-mail.',
   commValChampion: 'Selecione um campeão válido.',
   commValMode: 'Selecione um modo de jogo válido.',
+  commValRank: 'Selecione seu elo atual.',
+  commValPatch: 'Selecione o patch da build.',
   commValTitleLength: 'O título deve ter entre 3 e 60 caracteres.',
   commValCoreItems: 'Escolha exatamente 5 itens principais válidos.',
   commValCoreDuplicate: 'Não repita o mesmo item principal duas vezes.',
@@ -952,6 +960,8 @@ const EN: TranslationDict = {
   commFormNicknameHint: 'Shown on the build card (never your email).',
   commFormNicknamePlaceholder: 'e.g. GarenMainNA',
   commFormModeLabel: 'Game mode',
+  commFormRankLabel: 'Your current rank',
+  commFormPatchLabel: 'Build patch',
   commFormChampLabel: 'Champion',
   commFormChampSearchPlaceholder: 'Search all 144 champions...',
   commFormTitleLabel: 'Build title',
@@ -976,6 +986,8 @@ const EN: TranslationDict = {
   commValAuthorEmail: 'Use a public nickname, not your email address.',
   commValChampion: 'Select a valid champion.',
   commValMode: 'Select a valid game mode.',
+  commValRank: 'Select your current rank.',
+  commValPatch: 'Select the build patch.',
   commValTitleLength: 'Title must be between 3 and 60 characters.',
   commValCoreItems: 'Pick exactly 5 valid core items.',
   commValCoreDuplicate: 'Do not select the same core item twice.',

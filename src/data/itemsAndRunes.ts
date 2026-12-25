@@ -1745,6 +1745,7 @@ const ITEM_IMAGE_IDS: Record<string, string> = {
   enc_redencao: '3107',
   enc_repulsor: '3109',
   enc_magnetron: '3190',
+  enc_sombras: '3113',
   tridente_oceanida: '4637',
   espelho_cristalino: '4644',
   mortalha_alvorada: '3105',

@@ -17,6 +17,10 @@ import {
 import { CHAMPION_BY_ID } from '../data/champions';
 import { ITEMS, RUNES } from '../data/itemsAndRunes';
 import { OperationType, db, handleFirestoreError } from './firebase';
+import { COMMUNITY_RANKS, CommunityRank } from '../components/RankBadge';
+
+export { COMMUNITY_RANKS };
+export type { CommunityRank };
 
 export const COMMUNITY_MODES = [
   'normal',
@@ -28,6 +32,13 @@ export const COMMUNITY_MODES = [
 ] as const;
 
 export type CommunityMode = (typeof COMMUNITY_MODES)[number];
+
+export const COMMUNITY_PATCHES = ['7.3', '7.2', '7.1', '7.0'] as const;
+
+export type CommunityPatch = (typeof COMMUNITY_PATCHES)[number];
+
+export const DEFAULT_COMMUNITY_RANK: CommunityRank = 'esmeralda';
+export const DEFAULT_COMMUNITY_PATCH: CommunityPatch = '7.3';
 
 // Blueprint-synced constraints from firebase-blueprint.json
 export const BUILD_CONSTRAINTS = {
@@ -55,6 +66,8 @@ export interface CommunityBuild {
   keystone: string;
   runes: [string, string, string, string];
   notes: string;
+  rank?: CommunityRank;
+  patch?: CommunityPatch;
   visibility: 'public';
   likesCount: number;
   createdAtMs: number;
@@ -72,6 +85,8 @@ export interface CommunityBuildDraft {
   keystone: string;
   runes: string[];
   notes: string;
+  rank: CommunityRank;
+  patch: CommunityPatch;
 }
 
 export type BuildValidationErrorCode =
@@ -79,6 +94,8 @@ export type BuildValidationErrorCode =
   | 'authorName_email'
   | 'champion_invalid'
   | 'mode_invalid'
+  | 'rank_invalid'
+  | 'patch_invalid'
   | 'title_length'
   | 'coreItems_invalid'
   | 'coreItems_duplicate'
@@ -121,6 +138,12 @@ export function validateCommunityBuildDraft(
   }
   if (!COMMUNITY_MODES.includes(draft.mode)) {
     return { valid: false, code: 'mode_invalid' };
+  }
+  if (!COMMUNITY_RANKS.includes(draft.rank)) {
+    return { valid: false, code: 'rank_invalid' };
+  }
+  if (!COMMUNITY_PATCHES.includes(draft.patch)) {
+    return { valid: false, code: 'patch_invalid' };
   }
   if (
     title.length < BUILD_CONSTRAINTS.TITLE_MIN ||
@@ -194,6 +217,8 @@ export function validateCommunityBuildDraft(
       keystone: draft.keystone,
       runes: [draft.runes[0], draft.runes[1], draft.runes[2], draft.runes[3]],
       notes,
+      rank: draft.rank,
+      patch: draft.patch,
     },
   };
 }
@@ -248,6 +273,14 @@ function parseBuildDoc(id: string, data: Record<string, unknown>): CommunityBuil
       String(data.runes[3]),
     ],
     notes: data.notes,
+    rank:
+      typeof data.rank === 'string' && COMMUNITY_RANKS.includes(data.rank as CommunityRank)
+        ? (data.rank as CommunityRank)
+        : undefined,
+    patch:
+      typeof data.patch === 'string' && COMMUNITY_PATCHES.includes(data.patch as CommunityPatch)
+        ? (data.patch as CommunityPatch)
+        : undefined,
     visibility: 'public',
     likesCount: typeof data.likesCount === 'number' ? data.likesCount : 0,
     createdAtMs: toMillis(data.createdAt),
@@ -330,6 +363,8 @@ export async function createCommunityBuild(
       keystone: s.keystone,
       runes: s.runes,
       notes: s.notes,
+      rank: s.rank,
+      patch: s.patch,
       visibility: 'public',
       likesCount: 0,
       createdAt: serverTimestamp(),
@@ -353,6 +388,8 @@ export async function createCommunityBuild(
     keystone: s.keystone,
     runes: s.runes,
     notes: s.notes,
+    rank: s.rank,
+    patch: s.patch,
     visibility: 'public',
     likesCount: 0,
     createdAtMs: now,
@@ -383,6 +420,8 @@ export async function updateCommunityBuild(
       keystone: s.keystone,
       runes: s.runes,
       notes: s.notes,
+      rank: s.rank,
+      patch: s.patch,
       updatedAt: serverTimestamp(),
     });
   } catch (error) {
@@ -434,6 +473,14 @@ export async function toggleBuildLike(
   } catch (error) {
     handleFirestoreError(error, OperationType.WRITE, path);
   }
+}
+
+export function formatDaysAgo(createdAtMs: number, lang: 'pt' | 'en'): string {
+  const diffMs = Math.max(0, Date.now() - createdAtMs);
+  const days = Math.floor(diffMs / (1000 * 60 * 60 * 24));
+  if (days <= 0) return lang === 'en' ? 'Today' : 'Hoje';
+  if (days === 1) return lang === 'en' ? '1 day ago' : 'Há 1 dia';
+  return lang === 'en' ? `${days} days ago` : `Há ${days} dias`;
 }
 
 export function isQuotaError(error: unknown): boolean {

@@ -68,6 +68,28 @@
           "minLength": 0,
           "maxLength": 300
         },
+        "rank": {
+          "type": "string",
+          "description": "Author's current Wild Rift rank tier when creating/updating the build.",
+          "enum": [
+            "ferro",
+            "bronze",
+            "prata",
+            "ouro",
+            "platina",
+            "esmeralda",
+            "diamante",
+            "mestre",
+            "grao_mestre",
+            "desafiante",
+            "soberano"
+          ]
+        },
+        "patch": {
+          "type": "string",
+          "description": "Wild Rift patch version for which the build was created.",
+          "enum": ["7.3", "7.2", "7.1", "7.0"]
+        },
         "visibility": {
           "type": "string",
           "description": "Visibility flag enforced by list queries.",

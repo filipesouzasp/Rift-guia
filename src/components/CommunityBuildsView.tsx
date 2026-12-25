@@ -1,6 +1,7 @@
 import { useCallback, useEffect, useMemo, useState } from 'react';
 import {
   ArrowRight,
+  Clock,
   Heart,
   LogIn,
   LogOut,
@@ -26,12 +27,14 @@ import {
   deriveSafeDefaultNickname,
   fetchCommunityBuilds,
   fetchUserLikedBuildIds,
+  formatDaysAgo,
   isQuotaError,
   toggleBuildLike,
   updateCommunityBuild,
 } from '../lib/communityBuilds';
 import { ChampionArtwork, ItemIcon, RuneIcon, TierMark } from './IllustratedArt';
 import { CommunityBuildFormModal } from './CommunityBuildFormModal';
+import { RankEmblem, getRankLabel } from './RankBadge';
 
 const MODE_LABELS: Record<CommunityMode, { pt: string; en: string }> = {
   normal: { pt: 'Normal', en: 'Normal' },
@@ -182,6 +185,8 @@ export function CommunityBuildsView({ onSelectChampion }: CommunityBuildsViewPro
                   draft.runes[3],
                 ],
                 notes: draft.notes.trim(),
+                rank: draft.rank,
+                patch: draft.patch,
                 updatedAtMs: Date.now(),
               }
             : b
@@ -605,10 +610,26 @@ export function CommunityBuildsView({ onSelectChampion }: CommunityBuildsViewPro
                         {build.title}
                       </h2>
 
-                      <div className="text-[11px] text-slate-400 mt-1 flex flex-wrap items-center gap-1.5">
+                      <div className="text-[11px] text-slate-400 mt-1.5 flex flex-wrap items-center gap-x-2 gap-y-1">
                         <span>{t.commByAuthor(build.authorName)}</span>
-                        <span>·</span>
-                        <span>{formatDate(build.createdAtMs)}</span>
+                        {build.rank && (
+                          <span className="inline-flex items-center gap-1 px-1.5 py-0.5 rounded-md bg-[#0E1624] border border-white/[0.08] text-slate-200 font-medium">
+                            <RankEmblem rank={build.rank} size="xs" />
+                            <span>{getRankLabel(build.rank, lang)}</span>
+                          </span>
+                        )}
+                        {build.patch && (
+                          <span className="px-1.5 py-0.5 rounded-md bg-[#0E1624] border border-white/[0.08] font-mono text-[10px] text-[#E6B34B]">
+                            Patch {build.patch}
+                          </span>
+                        )}
+                        <span
+                          className="inline-flex items-center gap-1 text-slate-400"
+                          title={formatDate(build.createdAtMs)}
+                        >
+                          <Clock className="w-3 h-3" />
+                          <span>{formatDaysAgo(build.createdAtMs, lang)}</span>
+                        </span>
                       </div>
                     </div>
 

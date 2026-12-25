@@ -13,14 +13,21 @@ import {
   BUILD_CONSTRAINTS,
   BuildValidationErrorCode,
   COMMUNITY_MODES,
+  COMMUNITY_PATCHES,
+  COMMUNITY_RANKS,
   CommunityBuild,
   CommunityBuildDraft,
   CommunityMode,
+  CommunityPatch,
+  CommunityRank,
+  DEFAULT_COMMUNITY_PATCH,
+  DEFAULT_COMMUNITY_RANK,
   deriveSafeDefaultNickname,
   isQuotaError,
   validateCommunityBuildDraft,
 } from '../lib/communityBuilds';
 import { ChampionArtwork, ItemIcon, RuneIcon } from './IllustratedArt';
+import { RankEmblem, getRankLabel } from './RankBadge';
 
 const MODE_LABELS: Record<CommunityMode, { pt: string; en: string }> = {
   normal: { pt: 'Normal / Ranqueada', en: 'Normal / Ranked' },
@@ -76,6 +83,8 @@ export function CommunityBuildFormModal({
   const [championId, setChampionId] = useState('garen');
   const [champSearch, setChampSearch] = useState('');
   const [mode, setMode] = useState<CommunityMode>('normal');
+  const [rank, setRank] = useState<CommunityRank>(DEFAULT_COMMUNITY_RANK);
+  const [patch, setPatch] = useState<CommunityPatch>(DEFAULT_COMMUNITY_PATCH);
   const [title, setTitle] = useState('');
   const [coreItems, setCoreItems] = useState<string[]>([]);
   const [itemSearch, setItemSearch] = useState('');
@@ -103,6 +112,8 @@ export function CommunityBuildFormModal({
       setAuthorName(editingBuild.authorName);
       setChampionId(editingBuild.championId);
       setMode(editingBuild.mode);
+      setRank(editingBuild.rank || DEFAULT_COMMUNITY_RANK);
+      setPatch(editingBuild.patch || DEFAULT_COMMUNITY_PATCH);
       setTitle(editingBuild.title);
       setCoreItems([...editingBuild.coreItems]);
       setBoots(editingBuild.boots);
@@ -114,6 +125,8 @@ export function CommunityBuildFormModal({
       setAuthorName(deriveSafeDefaultNickname(defaultDisplayName));
       setChampionId('garen');
       setMode('normal');
+      setRank(DEFAULT_COMMUNITY_RANK);
+      setPatch(DEFAULT_COMMUNITY_PATCH);
       setTitle('');
       setCoreItems([]);
       setBoots('');
@@ -167,6 +180,8 @@ export function CommunityBuildFormModal({
       authorName_email: t.commValAuthorEmail,
       champion_invalid: t.commValChampion,
       mode_invalid: t.commValMode,
+      rank_invalid: t.commValRank,
+      patch_invalid: t.commValPatch,
       title_length: t.commValTitleLength,
       coreItems_invalid: t.commValCoreItems,
       coreItems_duplicate: t.commValCoreDuplicate,
@@ -231,6 +246,8 @@ export function CommunityBuildFormModal({
       keystone,
       runes,
       notes,
+      rank,
+      patch,
     };
 
     const check = validateCommunityBuildDraft(draft);
@@ -321,6 +338,74 @@ export function CommunityBuildFormModal({
                 ))}
               </select>
             </label>
+          </div>
+
+          {/* Rank (Elo) & Patch */}
+          <div className="space-y-4">
+            <div className="space-y-2">
+              <div className="flex items-center justify-between gap-2">
+                <span className="text-xs font-semibold text-slate-200">
+                  {t.commFormRankLabel} *
+                </span>
+                <span className="inline-flex items-center gap-1.5 text-xs font-semibold text-[#E6B34B]">
+                  <RankEmblem rank={rank} size="xs" />
+                  {getRankLabel(rank, lang)}
+                </span>
+              </div>
+              <div className="grid grid-cols-3 sm:grid-cols-4 md:grid-cols-6 gap-2">
+                {COMMUNITY_RANKS.map((r) => {
+                  const selected = rank === r;
+                  return (
+                    <button
+                      key={r}
+                      type="button"
+                      onClick={() => {
+                        setRank(r);
+                        setErrorText(null);
+                      }}
+                      className={`flex flex-col items-center gap-1 p-2 rounded-xl border transition-colors cursor-pointer ${
+                        selected
+                          ? 'bg-[#E6B34B]/15 border-[#E6B34B] text-white'
+                          : 'bg-[#0E1624] border-white/[0.06] text-slate-300 hover:border-white/25'
+                      }`}
+                    >
+                      <RankEmblem rank={r} size="sm" />
+                      <span className="text-[11px] font-medium truncate max-w-full">
+                        {getRankLabel(r, lang)}
+                      </span>
+                    </button>
+                  );
+                })}
+              </div>
+            </div>
+
+            <div className="space-y-2">
+              <span className="text-xs font-semibold text-slate-200 block">
+                {t.commFormPatchLabel} *
+              </span>
+              <div className="flex flex-wrap gap-2">
+                {COMMUNITY_PATCHES.map((p) => {
+                  const selected = patch === p;
+                  return (
+                    <button
+                      key={p}
+                      type="button"
+                      onClick={() => {
+                        setPatch(p);
+                        setErrorText(null);
+                      }}
+                      className={`px-4 py-2 rounded-xl text-xs font-mono font-semibold border transition-colors cursor-pointer ${
+                        selected
+                          ? 'bg-[#E6B34B] text-[#0B111C] border-[#E6B34B]'
+                          : 'bg-[#0E1624] text-slate-300 border-white/[0.08] hover:border-white/25 hover:text-white'
+                      }`}
+                    >
+                      Patch {p}
+                    </button>
+                  );
+                })}
+              </div>
+            </div>
           </div>
 
           {/* Champion picker */}
