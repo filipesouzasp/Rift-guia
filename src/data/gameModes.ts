@@ -121,7 +121,7 @@ export const GAME_MODES: GameModeInfo[] = [
         coreItems: ['coracao_aco', 'egide_fogo', 'armadura_espinhos', 'forca_natureza', 'couraca_defunto'],
         boots: 'botas_aco',
         enchantment: 'enc_gargolitica',
-        keystone: 'pos_choque',
+        keystone: 'soberano_gelo',
         focusTip: {
           pt: 'Linha de frente (muito melhor que AP em time sem tanque)',
           en: 'Frontline (safer than full AP when lacking a tank)',
@@ -409,7 +409,7 @@ export const GAME_MODES: GameModeInfo[] = [
         coreItems: ['egide_fogo', 'liandry', 'coracao_aco', 'armadura_espinhos', 'forca_natureza'],
         boots: 'botas_aco',
         enchantment: 'enc_gargolitica',
-        keystone: 'pos_choque',
+        keystone: 'soberano_gelo',
         focusTip: {
           pt: 'Controle em cadeia + dano percentual',
           en: 'Chain CC + %HP burn',
@@ -505,7 +505,7 @@ export const GAME_MODES: GameModeInfo[] = [
         coreItems: ['convergencia_zeke', 'promessa_protetor', 'armadura_espinhos', 'forca_natureza', 'couraca_defunto'],
         boots: 'botas_aco',
         enchantment: 'enc_medalhao',
-        keystone: 'pos_choque',
+        keystone: 'soberano_gelo',
         focusTip: {
           pt: 'Juramento do Cavaleiro + Medalhão',
           en: 'Knight’s Vow + Locket peel',

@@ -687,7 +687,7 @@ const FEATURED_GUIDES: ChampionGuide[] = [
       { itemId: 'pressagio_randuin', reason: 'Contra atiradores críticos muito fortes.' },
     ],
     runes: {
-      keystone: 'pos_choque',
+      keystone: 'soberano_gelo',
       primary: ['ataque_sequencia', 'perseveranca', 'crescimento_excessivo'],
       secondary: 'triunfo',
     },
@@ -1524,8 +1524,8 @@ const FEATURED_GUIDES: ChampionGuide[] = [
       { itemId: 'enc_medalhao', reason: 'Para proteger seu time contra dano em área.' },
     ],
     runes: {
-      keystone: 'pos_choque',
-      primary: ['ataque_sequencia', 'lealdade', 'perseveranca'],
+      keystone: 'soberano_gelo',
+      primary: ['ataque_sequencia', 'fonte_vida', 'perseveranca'],
       secondary: 'hexflash',
     },
     skills: [
@@ -1643,8 +1643,8 @@ const FEATURED_GUIDES: ChampionGuide[] = [
       { itemId: 'pressagio_randuin', reason: 'Contra atiradores críticos muito fortes.' },
     ],
     runes: {
-      keystone: 'pos_choque',
-      primary: ['lealdade', 'osso_revestido', 'perseveranca'],
+      keystone: 'soberano_gelo',
+      primary: ['fonte_vida', 'osso_revestido', 'perseveranca'],
       secondary: 'hexflash',
     },
     skills: [
@@ -1763,7 +1763,7 @@ const FEATURED_GUIDES: ChampionGuide[] = [
     ],
     runes: {
       keystone: 'aery',
-      primary: ['chamuscar', 'lealdade', 'transcendencia'],
+      primary: ['chamuscar', 'fonte_vida', 'transcendencia'],
       secondary: 'faixa_mana',
     },
     skills: [

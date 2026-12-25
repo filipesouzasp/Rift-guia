@@ -86,6 +86,7 @@ export function CommunityBuildFormModal({
   const [enchantment, setEnchantment] = useState('');
   const [keystone, setKeystone] = useState('');
   const [runes, setRunes] = useState<string[]>([]);
+  const [runeSearch, setRuneSearch] = useState('');
   const [notes, setNotes] = useState('');
 
   const [errorText, setErrorText] = useState<string | null>(null);
@@ -96,6 +97,7 @@ export function CommunityBuildFormModal({
     setErrorText(null);
     setChampSearch('');
     setItemSearch('');
+    setRuneSearch('');
     setItemCatFilter('todos');
     if (editingBuild) {
       setAuthorName(editingBuild.authorName);
@@ -146,6 +148,16 @@ export function CommunityBuildFormModal({
       return true;
     });
   }, [itemCatFilter, itemSearch]);
+
+  const filteredMinorRunes = useMemo(() => {
+    const q = runeSearch.trim().toLowerCase();
+    if (!q) return MINOR_RUNES_LIST;
+    return MINOR_RUNES_LIST.filter(
+      (rune) =>
+        rune.name.toLowerCase().includes(q) ||
+        rune.tree.toLowerCase().includes(q)
+    );
+  }, [runeSearch]);
 
   if (!open) return null;
 
@@ -671,8 +683,34 @@ export function CommunityBuildFormModal({
               )}
             </div>
 
+            {/* Busca rápida de runas menores */}
+            <div className="relative">
+              <Search className="w-4 h-4 text-slate-400 absolute left-3 top-1/2 -translate-y-1/2 pointer-events-none" />
+              <input
+                type="text"
+                value={runeSearch}
+                onChange={(e) => setRuneSearch(e.target.value)}
+                placeholder={
+                  lang === 'en'
+                    ? `Search ${MINOR_RUNES_LIST.length} runes (e.g. Triumph, Bone Plating, Nimbus)...`
+                    : `Buscar entre ${MINOR_RUNES_LIST.length} runas (ex.: Triunfo, Osso Revestido, Nimbus)...`
+                }
+                className="w-full h-10 pl-9 pr-8 rounded-xl bg-[#0E1624] border border-white/10 text-xs text-white placeholder:text-slate-500 focus:border-[#E6B34B] outline-none"
+              />
+              {runeSearch && (
+                <button
+                  type="button"
+                  onClick={() => setRuneSearch('')}
+                  aria-label={t.heroClearSearch}
+                  className="absolute right-2 top-1/2 -translate-y-1/2 p-1 text-slate-400 hover:text-white cursor-pointer"
+                >
+                  <X className="w-3.5 h-3.5" />
+                </button>
+              )}
+            </div>
+
             <div className="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 gap-2 max-h-56 overflow-y-auto pr-1">
-              {MINOR_RUNES_LIST.map((rune) => {
+              {filteredMinorRunes.map((rune) => {
                 const picked = runes.includes(rune.id);
                 const full = runes.length >= 4 && !picked;
                 return (

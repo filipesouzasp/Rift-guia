@@ -748,10 +748,10 @@ export const FULL_ROSTER: ChampionGuide[] = [
       }
     ],
     "runes": {
-      "keystone": "pos_choque",
+      "keystone": "soberano_gelo",
       "primary": [
         "ataque_sequencia",
-        "lealdade",
+        "fonte_vida",
         "perseveranca"
       ],
       "secondary": "hexflash"
@@ -1098,7 +1098,7 @@ export const FULL_ROSTER: ChampionGuide[] = [
       }
     ],
     "runes": {
-      "keystone": "pos_choque",
+      "keystone": "soberano_gelo",
       "primary": [
         "ventos_revigorantes",
         "perseveranca",
@@ -2133,10 +2133,10 @@ export const FULL_ROSTER: ChampionGuide[] = [
       }
     ],
     "runes": {
-      "keystone": "pos_choque",
+      "keystone": "soberano_gelo",
       "primary": [
         "ataque_sequencia",
-        "lealdade",
+        "fonte_vida",
         "perseveranca"
       ],
       "secondary": "hexflash"
@@ -2478,10 +2478,10 @@ export const FULL_ROSTER: ChampionGuide[] = [
       }
     ],
     "runes": {
-      "keystone": "pos_choque",
+      "keystone": "soberano_gelo",
       "primary": [
         "ataque_sequencia",
-        "lealdade",
+        "fonte_vida",
         "perseveranca"
       ],
       "secondary": "hexflash"
@@ -3000,7 +3000,7 @@ export const FULL_ROSTER: ChampionGuide[] = [
       }
     ],
     "runes": {
-      "keystone": "pos_choque",
+      "keystone": "soberano_gelo",
       "primary": [
         "ventos_revigorantes",
         "perseveranca",
@@ -3695,7 +3695,7 @@ export const FULL_ROSTER: ChampionGuide[] = [
       }
     ],
     "runes": {
-      "keystone": "pos_choque",
+      "keystone": "soberano_gelo",
       "primary": [
         "ventos_revigorantes",
         "perseveranca",
@@ -5425,7 +5425,7 @@ export const FULL_ROSTER: ChampionGuide[] = [
       }
     ],
     "runes": {
-      "keystone": "pos_choque",
+      "keystone": "soberano_gelo",
       "primary": [
         "ventos_revigorantes",
         "perseveranca",
@@ -6115,7 +6115,7 @@ export const FULL_ROSTER: ChampionGuide[] = [
       }
     ],
     "runes": {
-      "keystone": "pos_choque",
+      "keystone": "soberano_gelo",
       "primary": [
         "ventos_revigorantes",
         "perseveranca",
@@ -6812,7 +6812,7 @@ export const FULL_ROSTER: ChampionGuide[] = [
       "keystone": "aery",
       "primary": [
         "chamuscar",
-        "lealdade",
+        "fonte_vida",
         "transcendencia"
       ],
       "secondary": "faixa_mana"
@@ -6982,7 +6982,7 @@ export const FULL_ROSTER: ChampionGuide[] = [
       }
     ],
     "runes": {
-      "keystone": "pos_choque",
+      "keystone": "soberano_gelo",
       "primary": [
         "ventos_revigorantes",
         "perseveranca",
@@ -7848,7 +7848,7 @@ export const FULL_ROSTER: ChampionGuide[] = [
       }
     ],
     "runes": {
-      "keystone": "pos_choque",
+      "keystone": "soberano_gelo",
       "primary": [
         "ventos_revigorantes",
         "perseveranca",
@@ -8368,7 +8368,7 @@ export const FULL_ROSTER: ChampionGuide[] = [
       "keystone": "aery",
       "primary": [
         "chamuscar",
-        "lealdade",
+        "fonte_vida",
         "transcendencia"
       ],
       "secondary": "faixa_mana"
@@ -10091,10 +10091,10 @@ export const FULL_ROSTER: ChampionGuide[] = [
       }
     ],
     "runes": {
-      "keystone": "pos_choque",
+      "keystone": "soberano_gelo",
       "primary": [
         "ataque_sequencia",
-        "lealdade",
+        "fonte_vida",
         "perseveranca"
       ],
       "secondary": "hexflash"
@@ -10783,7 +10783,7 @@ export const FULL_ROSTER: ChampionGuide[] = [
       "keystone": "aery",
       "primary": [
         "chamuscar",
-        "lealdade",
+        "fonte_vida",
         "transcendencia"
       ],
       "secondary": "faixa_mana"
@@ -11126,7 +11126,7 @@ export const FULL_ROSTER: ChampionGuide[] = [
       }
     ],
     "runes": {
-      "keystone": "pos_choque",
+      "keystone": "soberano_gelo",
       "primary": [
         "ventos_revigorantes",
         "perseveranca",
@@ -11299,10 +11299,10 @@ export const FULL_ROSTER: ChampionGuide[] = [
       }
     ],
     "runes": {
-      "keystone": "pos_choque",
+      "keystone": "soberano_gelo",
       "primary": [
         "ataque_sequencia",
-        "lealdade",
+        "fonte_vida",
         "perseveranca"
       ],
       "secondary": "hexflash"
@@ -11823,7 +11823,7 @@ export const FULL_ROSTER: ChampionGuide[] = [
       "keystone": "aery",
       "primary": [
         "chamuscar",
-        "lealdade",
+        "fonte_vida",
         "transcendencia"
       ],
       "secondary": "faixa_mana"
@@ -12513,7 +12513,7 @@ export const FULL_ROSTER: ChampionGuide[] = [
       "keystone": "aery",
       "primary": [
         "chamuscar",
-        "lealdade",
+        "fonte_vida",
         "transcendencia"
       ],
       "secondary": "faixa_mana"
@@ -12682,7 +12682,7 @@ export const FULL_ROSTER: ChampionGuide[] = [
       }
     ],
     "runes": {
-      "keystone": "pos_choque",
+      "keystone": "soberano_gelo",
       "primary": [
         "ventos_revigorantes",
         "perseveranca",
@@ -12855,10 +12855,10 @@ export const FULL_ROSTER: ChampionGuide[] = [
       }
     ],
     "runes": {
-      "keystone": "pos_choque",
+      "keystone": "soberano_gelo",
       "primary": [
         "ataque_sequencia",
-        "lealdade",
+        "fonte_vida",
         "perseveranca"
       ],
       "secondary": "hexflash"
@@ -13720,7 +13720,7 @@ export const FULL_ROSTER: ChampionGuide[] = [
       }
     ],
     "runes": {
-      "keystone": "pos_choque",
+      "keystone": "soberano_gelo",
       "primary": [
         "ventos_revigorantes",
         "perseveranca",
@@ -13893,7 +13893,7 @@ export const FULL_ROSTER: ChampionGuide[] = [
       }
     ],
     "runes": {
-      "keystone": "pos_choque",
+      "keystone": "soberano_gelo",
       "primary": [
         "ventos_revigorantes",
         "perseveranca",
@@ -14237,7 +14237,7 @@ export const FULL_ROSTER: ChampionGuide[] = [
       }
     ],
     "runes": {
-      "keystone": "pos_choque",
+      "keystone": "soberano_gelo",
       "primary": [
         "ventos_revigorantes",
         "perseveranca",
@@ -14587,7 +14587,7 @@ export const FULL_ROSTER: ChampionGuide[] = [
       }
     ],
     "runes": {
-      "keystone": "pos_choque",
+      "keystone": "soberano_gelo",
       "primary": [
         "ventos_revigorantes",
         "perseveranca",
@@ -15107,7 +15107,7 @@ export const FULL_ROSTER: ChampionGuide[] = [
       }
     ],
     "runes": {
-      "keystone": "pos_choque",
+      "keystone": "soberano_gelo",
       "primary": [
         "ventos_revigorantes",
         "perseveranca",
@@ -15279,7 +15279,7 @@ export const FULL_ROSTER: ChampionGuide[] = [
       }
     ],
     "runes": {
-      "keystone": "pos_choque",
+      "keystone": "soberano_gelo",
       "primary": [
         "ventos_revigorantes",
         "perseveranca",
@@ -15451,10 +15451,10 @@ export const FULL_ROSTER: ChampionGuide[] = [
       }
     ],
     "runes": {
-      "keystone": "pos_choque",
+      "keystone": "soberano_gelo",
       "primary": [
         "ataque_sequencia",
-        "lealdade",
+        "fonte_vida",
         "perseveranca"
       ],
       "secondary": "hexflash"
@@ -15623,7 +15623,7 @@ export const FULL_ROSTER: ChampionGuide[] = [
       }
     ],
     "runes": {
-      "keystone": "pos_choque",
+      "keystone": "soberano_gelo",
       "primary": [
         "ventos_revigorantes",
         "perseveranca",
@@ -16839,7 +16839,7 @@ export const FULL_ROSTER: ChampionGuide[] = [
       "keystone": "aery",
       "primary": [
         "chamuscar",
-        "lealdade",
+        "fonte_vida",
         "transcendencia"
       ],
       "secondary": "faixa_mana"
@@ -17009,7 +17009,7 @@ export const FULL_ROSTER: ChampionGuide[] = [
       }
     ],
     "runes": {
-      "keystone": "pos_choque",
+      "keystone": "soberano_gelo",
       "primary": [
         "ventos_revigorantes",
         "perseveranca",
@@ -17182,7 +17182,7 @@ export const FULL_ROSTER: ChampionGuide[] = [
       }
     ],
     "runes": {
-      "keystone": "pos_choque",
+      "keystone": "soberano_gelo",
       "primary": [
         "ventos_revigorantes",
         "perseveranca",
@@ -17355,7 +17355,7 @@ export const FULL_ROSTER: ChampionGuide[] = [
       }
     ],
     "runes": {
-      "keystone": "pos_choque",
+      "keystone": "soberano_gelo",
       "primary": [
         "ventos_revigorantes",
         "perseveranca",
@@ -17700,7 +17700,7 @@ export const FULL_ROSTER: ChampionGuide[] = [
       }
     ],
     "runes": {
-      "keystone": "pos_choque",
+      "keystone": "soberano_gelo",
       "primary": [
         "ventos_revigorantes",
         "perseveranca",
@@ -18044,7 +18044,7 @@ export const FULL_ROSTER: ChampionGuide[] = [
       }
     ],
     "runes": {
-      "keystone": "pos_choque",
+      "keystone": "soberano_gelo",
       "primary": [
         "ventos_revigorantes",
         "perseveranca",
@@ -18392,7 +18392,7 @@ export const FULL_ROSTER: ChampionGuide[] = [
       "keystone": "aery",
       "primary": [
         "chamuscar",
-        "lealdade",
+        "fonte_vida",
         "transcendencia"
       ],
       "secondary": "faixa_mana"
@@ -18564,7 +18564,7 @@ export const FULL_ROSTER: ChampionGuide[] = [
       "keystone": "aery",
       "primary": [
         "chamuscar",
-        "lealdade",
+        "fonte_vida",
         "transcendencia"
       ],
       "secondary": "faixa_mana"
@@ -19770,10 +19770,10 @@ export const FULL_ROSTER: ChampionGuide[] = [
       }
     ],
     "runes": {
-      "keystone": "pos_choque",
+      "keystone": "soberano_gelo",
       "primary": [
         "ataque_sequencia",
-        "lealdade",
+        "fonte_vida",
         "perseveranca"
       ],
       "secondary": "hexflash"
@@ -20637,7 +20637,7 @@ export const FULL_ROSTER: ChampionGuide[] = [
       }
     ],
     "runes": {
-      "keystone": "pos_choque",
+      "keystone": "soberano_gelo",
       "primary": [
         "ventos_revigorantes",
         "perseveranca",
@@ -22370,7 +22370,7 @@ export const FULL_ROSTER: ChampionGuide[] = [
       }
     ],
     "runes": {
-      "keystone": "pos_choque",
+      "keystone": "soberano_gelo",
       "primary": [
         "ventos_revigorantes",
         "perseveranca",
@@ -22543,7 +22543,7 @@ export const FULL_ROSTER: ChampionGuide[] = [
       }
     ],
     "runes": {
-      "keystone": "pos_choque",
+      "keystone": "soberano_gelo",
       "primary": [
         "ventos_revigorantes",
         "perseveranca",
@@ -22716,7 +22716,7 @@ export const FULL_ROSTER: ChampionGuide[] = [
       }
     ],
     "runes": {
-      "keystone": "pos_choque",
+      "keystone": "soberano_gelo",
       "primary": [
         "ventos_revigorantes",
         "perseveranca",
@@ -23060,7 +23060,7 @@ export const FULL_ROSTER: ChampionGuide[] = [
       }
     ],
     "runes": {
-      "keystone": "pos_choque",
+      "keystone": "soberano_gelo",
       "primary": [
         "ventos_revigorantes",
         "perseveranca",
@@ -23761,7 +23761,7 @@ export const FULL_ROSTER: ChampionGuide[] = [
       "keystone": "aery",
       "primary": [
         "chamuscar",
-        "lealdade",
+        "fonte_vida",
         "transcendencia"
       ],
       "secondary": "faixa_mana"
@@ -24451,7 +24451,7 @@ export const FULL_ROSTER: ChampionGuide[] = [
       "keystone": "aery",
       "primary": [
         "chamuscar",
-        "lealdade",
+        "fonte_vida",
         "transcendencia"
       ],
       "secondary": "faixa_mana"
