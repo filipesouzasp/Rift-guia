@@ -1,0 +1,736 @@
+import { FormEvent, useEffect, useMemo, useState } from 'react';
+import { Check, Search, Sparkles, X } from 'lucide-react';
+import { CHAMPIONS, CHAMPION_BY_ID } from '../data/champions';
+import { ITEMS, RUNES } from '../data/itemsAndRunes';
+import { ItemCategory, ItemInfo, RuneInfo } from '../data/types';
+import { useAppSettings } from '../contexts/AppSettingsContext';
+import {
+  getItemCategoryLabel,
+  getLaneLabel,
+  getRuneTreeLabel,
+} from '../i18n/translations';
+import {
+  BUILD_CONSTRAINTS,
+  BuildValidationErrorCode,
+  COMMUNITY_MODES,
+  CommunityBuild,
+  CommunityBuildDraft,
+  CommunityMode,
+  deriveSafeDefaultNickname,
+  isQuotaError,
+  validateCommunityBuildDraft,
+} from '../lib/communityBuilds';
+import { ChampionArtwork, ItemIcon, RuneIcon } from './IllustratedArt';
+
+const MODE_LABELS: Record<CommunityMode, { pt: string; en: string }> = {
+  normal: { pt: 'Normal / Ranqueada', en: 'Normal / Ranked' },
+  aram: { pt: 'ARAM Normal', en: 'Normal ARAM' },
+  aaa_aram: { pt: 'AAA ARAM', en: 'AAA ARAM' },
+  arena: { pt: 'Arena', en: 'Arena' },
+  rift_rumble: { pt: 'Rift Rumble', en: 'Rift Rumble' },
+  urf: { pt: 'URF', en: 'URF' },
+};
+
+const CORE_CATEGORIES: ('todos' | Exclude<ItemCategory, 'botas' | 'encantamento'>)[] = [
+  'todos',
+  'ataque',
+  'magico',
+  'defesa',
+  'suporte',
+];
+
+const CORE_ITEMS_LIST: ItemInfo[] = Object.values(ITEMS).filter(
+  (item) => item.category !== 'botas' && item.category !== 'encantamento'
+);
+const BOOTS_LIST: ItemInfo[] = Object.values(ITEMS).filter(
+  (item) => item.category === 'botas'
+);
+const ENCHANT_LIST: ItemInfo[] = Object.values(ITEMS).filter(
+  (item) => item.category === 'encantamento'
+);
+const KEYSTONE_LIST: RuneInfo[] = Object.values(RUNES).filter(
+  (rune) => rune.tree === 'Chave'
+);
+const MINOR_RUNES_LIST: RuneInfo[] = Object.values(RUNES).filter(
+  (rune) => rune.tree !== 'Chave'
+);
+
+interface CommunityBuildFormModalProps {
+  open: boolean;
+  editingBuild: CommunityBuild | null;
+  defaultDisplayName: string | null | undefined;
+  onClose: () => void;
+  onSubmit: (draft: CommunityBuildDraft) => Promise<void>;
+}
+
+export function CommunityBuildFormModal({
+  open,
+  editingBuild,
+  defaultDisplayName,
+  onClose,
+  onSubmit,
+}: CommunityBuildFormModalProps) {
+  const { lang, t } = useAppSettings();
+
+  const [authorName, setAuthorName] = useState('');
+  const [championId, setChampionId] = useState('garen');
+  const [champSearch, setChampSearch] = useState('');
+  const [mode, setMode] = useState<CommunityMode>('normal');
+  const [title, setTitle] = useState('');
+  const [coreItems, setCoreItems] = useState<string[]>([]);
+  const [itemCatFilter, setItemCatFilter] = useState<
+    'todos' | Exclude<ItemCategory, 'botas' | 'encantamento'>
+  >('todos');
+  const [boots, setBoots] = useState('');
+  const [enchantment, setEnchantment] = useState('');
+  const [keystone, setKeystone] = useState('');
+  const [runes, setRunes] = useState<string[]>([]);
+  const [notes, setNotes] = useState('');
+
+  const [errorText, setErrorText] = useState<string | null>(null);
+  const [saving, setSaving] = useState(false);
+
+  useEffect(() => {
+    if (!open) return;
+    setErrorText(null);
+    setChampSearch('');
+    setItemCatFilter('todos');
+    if (editingBuild) {
+      setAuthorName(editingBuild.authorName);
+      setChampionId(editingBuild.championId);
+      setMode(editingBuild.mode);
+      setTitle(editingBuild.title);
+      setCoreItems([...editingBuild.coreItems]);
+      setBoots(editingBuild.boots);
+      setEnchantment(editingBuild.enchantment);
+      setKeystone(editingBuild.keystone);
+      setRunes([...editingBuild.runes]);
+      setNotes(editingBuild.notes);
+    } else {
+      setAuthorName(deriveSafeDefaultNickname(defaultDisplayName));
+      setChampionId('garen');
+      setMode('normal');
+      setTitle('');
+      setCoreItems([]);
+      setBoots('');
+      setEnchantment('');
+      setKeystone('');
+      setRunes([]);
+      setNotes('');
+    }
+  }, [open, editingBuild, defaultDisplayName]);
+
+  const selectedChamp = CHAMPION_BY_ID[championId] || CHAMPIONS[0];
+
+  const filteredChampions = useMemo(() => {
+    const q = champSearch.trim().toLowerCase();
+    const list = q
+      ? CHAMPIONS.filter(
+          (c) =>
+            c.name.toLowerCase().includes(q) ||
+            c.roleClass.toLowerCase().includes(q)
+        )
+      : CHAMPIONS.slice().sort((a, b) => b.pickRate - a.pickRate);
+    return list.slice(0, q ? 18 : 12);
+  }, [champSearch]);
+
+  const filteredCoreItems = useMemo(() => {
+    if (itemCatFilter === 'todos') return CORE_ITEMS_LIST;
+    return CORE_ITEMS_LIST.filter((item) => item.category === itemCatFilter);
+  }, [itemCatFilter]);
+
+  if (!open) return null;
+
+  const mapValidationError = (code: BuildValidationErrorCode): string => {
+    const map: Record<BuildValidationErrorCode, string> = {
+      authorName_length: t.commValAuthorLength,
+      authorName_email: t.commValAuthorEmail,
+      champion_invalid: t.commValChampion,
+      mode_invalid: t.commValMode,
+      title_length: t.commValTitleLength,
+      coreItems_invalid: t.commValCoreItems,
+      coreItems_duplicate: t.commValCoreDuplicate,
+      boots_invalid: t.commValBoots,
+      enchantment_invalid: t.commValEnchant,
+      keystone_invalid: t.commValKeystone,
+      runes_invalid: t.commValRunes,
+      runes_duplicate: t.commValRunesDuplicate,
+      notes_length: t.commValNotesLength,
+    };
+    return map[code];
+  };
+
+  const handleToggleCoreItem = (itemId: string) => {
+    setErrorText(null);
+    setCoreItems((prev) => {
+      if (prev.includes(itemId)) return prev.filter((id) => id !== itemId);
+      if (prev.length >= BUILD_CONSTRAINTS.CORE_ITEMS_COUNT) return prev;
+      return [...prev, itemId];
+    });
+  };
+
+  const handleToggleMinorRune = (runeId: string) => {
+    setErrorText(null);
+    setRunes((prev) => {
+      if (prev.includes(runeId)) return prev.filter((id) => id !== runeId);
+      if (prev.length >= BUILD_CONSTRAINTS.MINOR_RUNES_COUNT) return prev;
+      return [...prev, runeId];
+    });
+  };
+
+  const handleFillFromGuide = () => {
+    if (!selectedChamp) return;
+    const validCores = selectedChamp.coreItems
+      .filter((id) => ITEMS[id] && ITEMS[id].category !== 'botas' && ITEMS[id].category !== 'encantamento')
+      .slice(0, 5);
+    const validRunes = [
+      ...selectedChamp.runes.primary,
+      selectedChamp.runes.secondary,
+    ]
+      .filter((id) => RUNES[id] && RUNES[id].tree !== 'Chave')
+      .slice(0, 4);
+
+    setCoreItems(validCores);
+    setBoots(selectedChamp.boots);
+    setEnchantment(selectedChamp.enchantment);
+    setKeystone(selectedChamp.runes.keystone);
+    setRunes(validRunes);
+    setErrorText(null);
+  };
+
+  const handleSubmit = async (e: FormEvent) => {
+    e.preventDefault();
+    const draft: CommunityBuildDraft = {
+      authorName,
+      championId,
+      mode,
+      title,
+      coreItems,
+      boots,
+      enchantment,
+      keystone,
+      runes,
+      notes,
+    };
+
+    const check = validateCommunityBuildDraft(draft);
+    if (!check.valid) {
+      setErrorText(mapValidationError(check.code));
+      return;
+    }
+
+    setSaving(true);
+    setErrorText(null);
+    try {
+      await onSubmit(draft);
+      onClose();
+    } catch (err) {
+      if (isQuotaError(err)) {
+        setErrorText(t.commQuotaError);
+      } else {
+        setErrorText(t.commFormSaveError);
+      }
+    } finally {
+      setSaving(false);
+    }
+  };
+
+  return (
+    <div
+      className="fixed inset-0 z-50 bg-black/75 backdrop-blur-sm p-3 sm:p-4 flex items-center justify-center"
+      role="dialog"
+      aria-modal="true"
+      aria-labelledby="community-build-form-title"
+    >
+      <div className="w-full max-w-3xl max-h-[90vh] flex flex-col rounded-2xl bg-[#121B2B] border border-white/10 overflow-hidden shadow-2xl">
+        {/* Header */}
+        <div className="px-5 py-4 border-b border-white/[0.08] flex items-center justify-between gap-3 shrink-0">
+          <h2
+            id="community-build-form-title"
+            className="font-display text-lg sm:text-xl font-bold text-white"
+          >
+            {editingBuild ? t.commFormEditTitle : t.commFormCreateTitle}
+          </h2>
+          <button
+            type="button"
+            onClick={onClose}
+            aria-label={t.closeLabel}
+            className="p-2 rounded-lg text-slate-400 hover:text-white hover:bg-white/[0.05] cursor-pointer"
+          >
+            <X className="w-5 h-5" />
+          </button>
+        </div>
+
+        {/* Form Body */}
+        <form onSubmit={handleSubmit} className="flex-1 overflow-y-auto p-4 sm:p-6 space-y-6">
+          {/* Nickname & Mode */}
+          <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
+            <label className="block space-y-1.5">
+              <span className="text-xs font-semibold text-slate-200">
+                {t.commFormNicknameLabel} *
+              </span>
+              <input
+                type="text"
+                value={authorName}
+                maxLength={BUILD_CONSTRAINTS.AUTHOR_NAME_MAX}
+                onChange={(e) => {
+                  setAuthorName(e.target.value);
+                  setErrorText(null);
+                }}
+                placeholder={t.commFormNicknamePlaceholder}
+                className="w-full h-11 px-3.5 rounded-xl bg-[#0E1624] border border-white/10 text-sm text-white placeholder:text-slate-500 focus:border-[#E6B34B] outline-none"
+              />
+              <span className="block text-[11px] text-slate-400">
+                {t.commFormNicknameHint}
+              </span>
+            </label>
+
+            <label className="block space-y-1.5">
+              <span className="text-xs font-semibold text-slate-200">
+                {t.commFormModeLabel} *
+              </span>
+              <select
+                value={mode}
+                onChange={(e) => setMode(e.target.value as CommunityMode)}
+                className="w-full h-11 px-3.5 rounded-xl bg-[#0E1624] border border-white/10 text-sm text-white focus:border-[#E6B34B] outline-none cursor-pointer"
+              >
+                {COMMUNITY_MODES.map((m) => (
+                  <option key={m} value={m}>
+                    {lang === 'en' ? MODE_LABELS[m].en : MODE_LABELS[m].pt}
+                  </option>
+                ))}
+              </select>
+            </label>
+          </div>
+
+          {/* Champion picker */}
+          <div className="space-y-2.5">
+            <div className="flex flex-wrap items-center justify-between gap-2">
+              <span className="text-xs font-semibold text-slate-200">
+                {t.commFormChampLabel} *
+              </span>
+              <button
+                type="button"
+                onClick={handleFillFromGuide}
+                className="inline-flex items-center gap-1.5 text-xs font-semibold text-[#E6B34B] hover:underline cursor-pointer"
+              >
+                <Sparkles className="w-3.5 h-3.5" />
+                {t.commFormUseCurrentBtn}
+              </button>
+            </div>
+
+            {selectedChamp && (
+              <div className="flex items-center gap-3 p-2.5 rounded-xl bg-[#0E1624] border border-[#E6B34B]/40">
+                <ChampionArtwork
+                  champion={selectedChamp}
+                  className="w-11 h-11 shrink-0"
+                  rounded="rounded-lg"
+                />
+                <div className="min-w-0 flex-1">
+                  <div className="font-display font-bold text-white truncate">
+                    {selectedChamp.name}
+                  </div>
+                  <div className="text-[11px] text-slate-400">
+                    {getLaneLabel(selectedChamp.lane, lang).short} · {selectedChamp.roleClass}
+                  </div>
+                </div>
+              </div>
+            )}
+
+            <div className="relative">
+              <Search className="w-4 h-4 text-slate-400 absolute left-3 top-1/2 -translate-y-1/2 pointer-events-none" />
+              <input
+                type="text"
+                value={champSearch}
+                onChange={(e) => setChampSearch(e.target.value)}
+                placeholder={t.commFormChampSearchPlaceholder}
+                className="w-full h-10 pl-9 pr-3 rounded-xl bg-[#0E1624] border border-white/10 text-xs text-white placeholder:text-slate-500 focus:border-[#E6B34B] outline-none"
+              />
+            </div>
+
+            <div className="grid grid-cols-3 sm:grid-cols-6 gap-2">
+              {filteredChampions.map((champ) => {
+                const selected = champ.id === championId;
+                return (
+                  <button
+                    key={champ.id}
+                    type="button"
+                    onClick={() => {
+                      setChampionId(champ.id);
+                      setErrorText(null);
+                    }}
+                    className={`flex flex-col items-center gap-1 p-1.5 rounded-xl border transition-colors cursor-pointer ${
+                      selected
+                        ? 'bg-[#E6B34B]/15 border-[#E6B34B] text-white'
+                        : 'bg-[#0E1624] border-white/[0.06] text-slate-300 hover:border-white/25'
+                    }`}
+                  >
+                    <ChampionArtwork
+                      champion={champ}
+                      className="w-9 h-9"
+                      rounded="rounded-lg"
+                    />
+                    <span className="text-[11px] font-medium truncate max-w-full">
+                      {champ.name}
+                    </span>
+                  </button>
+                );
+              })}
+            </div>
+          </div>
+
+          {/* Title */}
+          <label className="block space-y-1.5">
+            <div className="flex items-center justify-between gap-2">
+              <span className="text-xs font-semibold text-slate-200">
+                {t.commFormTitleLabel} *
+              </span>
+              <span className="text-[11px] font-mono text-slate-400 tabular-nums">
+                {title.length}/{BUILD_CONSTRAINTS.TITLE_MAX}
+              </span>
+            </div>
+            <input
+              type="text"
+              value={title}
+              maxLength={BUILD_CONSTRAINTS.TITLE_MAX}
+              onChange={(e) => {
+                setTitle(e.target.value);
+                setErrorText(null);
+              }}
+              placeholder={t.commFormTitlePlaceholder}
+              className="w-full h-11 px-3.5 rounded-xl bg-[#0E1624] border border-white/10 text-sm text-white placeholder:text-slate-500 focus:border-[#E6B34B] outline-none"
+            />
+          </label>
+
+          {/* 5 Core Items */}
+          <div className="space-y-3">
+            <div className="flex flex-wrap items-center justify-between gap-2">
+              <div>
+                <span className="text-xs font-semibold text-slate-200 block">
+                  {t.commFormCoreItemsLabel} * ({coreItems.length}/5)
+                </span>
+                <span className="text-[11px] text-slate-400">
+                  {t.commFormCoreItemsHint}
+                </span>
+              </div>
+              {coreItems.length > 0 && (
+                <button
+                  type="button"
+                  onClick={() => setCoreItems([])}
+                  className="text-[11px] text-slate-400 hover:text-[#E6B34B] cursor-pointer"
+                >
+                  {t.commClearSelection}
+                </button>
+              )}
+            </div>
+
+            {/* Selected 5 slots */}
+            <div className="grid grid-cols-5 gap-2">
+              {[0, 1, 2, 3, 4].map((idx) => {
+                const itemId = coreItems[idx];
+                const item = itemId ? ITEMS[itemId] : null;
+                return (
+                  <button
+                    key={idx}
+                    type="button"
+                    disabled={!item}
+                    onClick={() => item && handleToggleCoreItem(item.id)}
+                    title={item ? item.name : undefined}
+                    className={`relative rounded-xl border p-2 flex flex-col items-center justify-center min-h-[72px] transition-colors ${
+                      item
+                        ? 'bg-[#0E1624] border-[#E6B34B]/45 hover:border-[#FB7185] cursor-pointer'
+                        : 'bg-[#0E1624]/60 border-dashed border-white/15 cursor-default'
+                    }`}
+                  >
+                    <span className="text-[10px] font-mono text-slate-400 mb-1">
+                      {t.commFormItemSlot(idx + 1)}
+                    </span>
+                    {item ? (
+                      <ItemIcon item={item} size="sm" />
+                    ) : (
+                      <span className="w-9 h-9 rounded-lg bg-white/[0.04]" />
+                    )}
+                  </button>
+                );
+              })}
+            </div>
+
+            {/* Category filter */}
+            <div className="flex gap-1.5 overflow-x-auto pb-1">
+              {CORE_CATEGORIES.map((cat) => {
+                const active = itemCatFilter === cat;
+                return (
+                  <button
+                    key={cat}
+                    type="button"
+                    onClick={() => setItemCatFilter(cat)}
+                    className={`px-3 py-1.5 rounded-lg text-xs font-medium whitespace-nowrap shrink-0 cursor-pointer ${
+                      active
+                        ? 'bg-[#E6B34B] text-[#0B111C] font-semibold'
+                        : 'bg-[#0E1624] text-slate-300 border border-white/[0.08] hover:text-white'
+                    }`}
+                  >
+                    {getItemCategoryLabel(cat, lang)}
+                  </button>
+                );
+              })}
+            </div>
+
+            {/* Item grid */}
+            <div className="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 gap-2 max-h-52 overflow-y-auto pr-1">
+              {filteredCoreItems.map((item) => {
+                const pickedIndex = coreItems.indexOf(item.id);
+                const picked = pickedIndex >= 0;
+                const full = coreItems.length >= 5 && !picked;
+                return (
+                  <button
+                    key={item.id}
+                    type="button"
+                    disabled={full}
+                    onClick={() => handleToggleCoreItem(item.id)}
+                    className={`flex items-center gap-2 p-2 rounded-xl border text-left transition-colors ${
+                      picked
+                        ? 'bg-[#E6B34B]/15 border-[#E6B34B] text-white cursor-pointer'
+                        : full
+                        ? 'bg-[#0E1624]/40 border-white/[0.04] text-slate-500 opacity-55 cursor-not-allowed'
+                        : 'bg-[#0E1624] border-white/[0.06] text-slate-200 hover:border-white/25 cursor-pointer'
+                    }`}
+                  >
+                    <ItemIcon item={item} size="sm" />
+                    <div className="min-w-0 flex-1">
+                      <div className="text-[11px] font-medium truncate leading-tight">
+                        {item.name}
+                      </div>
+                      {picked && (
+                        <div className="text-[10px] font-mono text-[#E6B34B]">
+                          {t.commFormItemSlot(pickedIndex + 1)}
+                        </div>
+                      )}
+                    </div>
+                  </button>
+                );
+              })}
+            </div>
+          </div>
+
+          {/* Boots & Enchantment */}
+          <div className="grid grid-cols-1 sm:grid-cols-2 gap-5">
+            <div className="space-y-2">
+              <span className="text-xs font-semibold text-slate-200 block">
+                {t.commFormBootsLabel} *
+              </span>
+              <div className="grid grid-cols-2 gap-2">
+                {BOOTS_LIST.map((item) => {
+                  const selected = boots === item.id;
+                  return (
+                    <button
+                      key={item.id}
+                      type="button"
+                      onClick={() => {
+                        setBoots(item.id);
+                        setErrorText(null);
+                      }}
+                      className={`flex items-center gap-2 p-2 rounded-xl border text-left cursor-pointer ${
+                        selected
+                          ? 'bg-[#E6B34B]/15 border-[#E6B34B] text-white'
+                          : 'bg-[#0E1624] border-white/[0.06] text-slate-300 hover:border-white/25'
+                      }`}
+                    >
+                      <ItemIcon item={item} size="sm" />
+                      <span className="text-[11px] font-medium leading-tight line-clamp-2">
+                        {item.name}
+                      </span>
+                    </button>
+                  );
+                })}
+              </div>
+            </div>
+
+            <div className="space-y-2">
+              <span className="text-xs font-semibold text-slate-200 block">
+                {t.commFormEnchantLabel} *
+              </span>
+              <div className="grid grid-cols-2 gap-2">
+                {ENCHANT_LIST.map((item) => {
+                  const selected = enchantment === item.id;
+                  return (
+                    <button
+                      key={item.id}
+                      type="button"
+                      onClick={() => {
+                        setEnchantment(item.id);
+                        setErrorText(null);
+                      }}
+                      className={`flex items-center gap-2 p-2 rounded-xl border text-left cursor-pointer ${
+                        selected
+                          ? 'bg-[#E6B34B]/15 border-[#E6B34B] text-white'
+                          : 'bg-[#0E1624] border-white/[0.06] text-slate-300 hover:border-white/25'
+                      }`}
+                    >
+                      <ItemIcon item={item} size="sm" />
+                      <span className="text-[11px] font-medium leading-tight line-clamp-2">
+                        {item.name}
+                      </span>
+                    </button>
+                  );
+                })}
+              </div>
+            </div>
+          </div>
+
+          {/* Keystone */}
+          <div className="space-y-2">
+            <span className="text-xs font-semibold text-slate-200 block">
+              {t.commFormKeystoneLabel} *
+            </span>
+            <div className="grid grid-cols-2 sm:grid-cols-4 gap-2">
+              {KEYSTONE_LIST.map((rune) => {
+                const selected = keystone === rune.id;
+                return (
+                  <button
+                    key={rune.id}
+                    type="button"
+                    onClick={() => {
+                      setKeystone(rune.id);
+                      setErrorText(null);
+                    }}
+                    className={`flex items-center gap-2 p-2 rounded-xl border text-left cursor-pointer ${
+                      selected
+                        ? 'bg-[#E6B34B]/15 border-[#E6B34B] text-white'
+                        : 'bg-[#0E1624] border-white/[0.06] text-slate-300 hover:border-white/25'
+                    }`}
+                  >
+                    <RuneIcon
+                      name={rune.name}
+                      accent={rune.accent}
+                      image={rune.image}
+                      isKeystone
+                    />
+                    <span className="text-[11px] font-medium leading-tight">
+                      {rune.name}
+                    </span>
+                  </button>
+                );
+              })}
+            </div>
+          </div>
+
+          {/* 4 Minor Runes */}
+          <div className="space-y-2">
+            <div className="flex flex-wrap items-center justify-between gap-2">
+              <div>
+                <span className="text-xs font-semibold text-slate-200 block">
+                  {t.commFormMinorRunesLabel} * ({runes.length}/4)
+                </span>
+                <span className="text-[11px] text-slate-400">
+                  {t.commFormMinorRunesHint}
+                </span>
+              </div>
+              {runes.length > 0 && (
+                <button
+                  type="button"
+                  onClick={() => setRunes([])}
+                  className="text-[11px] text-slate-400 hover:text-[#E6B34B] cursor-pointer"
+                >
+                  {t.commClearSelection}
+                </button>
+              )}
+            </div>
+
+            <div className="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 gap-2 max-h-56 overflow-y-auto pr-1">
+              {MINOR_RUNES_LIST.map((rune) => {
+                const picked = runes.includes(rune.id);
+                const full = runes.length >= 4 && !picked;
+                return (
+                  <button
+                    key={rune.id}
+                    type="button"
+                    disabled={full}
+                    onClick={() => handleToggleMinorRune(rune.id)}
+                    className={`flex items-center gap-2 p-2 rounded-xl border text-left transition-colors ${
+                      picked
+                        ? 'bg-[#E6B34B]/15 border-[#E6B34B] text-white cursor-pointer'
+                        : full
+                        ? 'bg-[#0E1624]/40 border-white/[0.04] text-slate-500 opacity-55 cursor-not-allowed'
+                        : 'bg-[#0E1624] border-white/[0.06] text-slate-300 hover:border-white/25 cursor-pointer'
+                    }`}
+                  >
+                    <RuneIcon
+                      name={rune.name}
+                      accent={rune.accent}
+                      image={rune.image}
+                    />
+                    <div className="min-w-0 flex-1">
+                      <div className="text-[11px] font-medium truncate">
+                        {rune.name}
+                      </div>
+                      <div className="text-[10px] text-slate-400 flex items-center gap-1">
+                        {picked && <Check className="w-3 h-3 text-[#E6B34B]" />}
+                        <span>{getRuneTreeLabel(rune.tree, lang)}</span>
+                      </div>
+                    </div>
+                  </button>
+                );
+              })}
+            </div>
+          </div>
+
+          {/* Notes */}
+          <label className="block space-y-1.5">
+            <div className="flex items-center justify-between gap-2">
+              <span className="text-xs font-semibold text-slate-200">
+                {t.commFormNotesLabel}
+              </span>
+              <span className="text-[11px] font-mono text-slate-400 tabular-nums">
+                {notes.length}/{BUILD_CONSTRAINTS.NOTES_MAX}
+              </span>
+            </div>
+            <textarea
+              value={notes}
+              maxLength={BUILD_CONSTRAINTS.NOTES_MAX}
+              onChange={(e) => {
+                setNotes(e.target.value);
+                setErrorText(null);
+              }}
+              rows={3}
+              placeholder={t.commFormNotesPlaceholder}
+              className="w-full px-3.5 py-2.5 rounded-xl bg-[#0E1624] border border-white/10 text-sm text-white placeholder:text-slate-500 focus:border-[#E6B34B] outline-none resize-none"
+            />
+          </label>
+
+          {errorText && (
+            <div
+              role="alert"
+              className="rounded-xl bg-[#FB7185]/12 border border-[#FB7185]/40 px-4 py-2.5 text-xs font-medium text-[#FB7185]"
+            >
+              {errorText}
+            </div>
+          )}
+
+          {/* Footer actions */}
+          <div className="flex flex-col-reverse sm:flex-row sm:items-center justify-end gap-2.5 pt-2 border-t border-white/[0.08]">
+            <button
+              type="button"
+              onClick={onClose}
+              disabled={saving}
+              className="px-4 py-2.5 rounded-xl bg-[#182336] border border-white/10 text-sm font-medium text-slate-200 hover:text-white cursor-pointer"
+            >
+              {t.commCancel}
+            </button>
+            <button
+              type="submit"
+              disabled={saving}
+              className="px-5 py-2.5 rounded-xl bg-[#E6B34B] text-[#0B111C] text-sm font-semibold hover:bg-[#F0C466] transition-colors disabled:opacity-60 cursor-pointer"
+            >
+              {saving
+                ? t.commFormSaving
+                : editingBuild
+                ? t.commFormSubmitEdit
+                : t.commFormSubmitCreate}
+            </button>
+          </div>
+        </form>
+      </div>
+    </div>
+  );
+}

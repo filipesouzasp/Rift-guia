@@ -1,0 +1,742 @@
+import { useCallback, useEffect, useMemo, useState } from 'react';
+import {
+  ArrowRight,
+  Heart,
+  LogIn,
+  LogOut,
+  Pencil,
+  Plus,
+  Search,
+  Trash2,
+  UserCircle2,
+  X,
+} from 'lucide-react';
+import { CHAMPION_BY_ID } from '../data/champions';
+import { ITEMS, RUNES } from '../data/itemsAndRunes';
+import { ChampionGuide } from '../data/types';
+import { useAppSettings } from '../contexts/AppSettingsContext';
+import { useAuth } from '../contexts/AuthContext';
+import {
+  COMMUNITY_MODES,
+  CommunityBuild,
+  CommunityBuildDraft,
+  CommunityMode,
+  createCommunityBuild,
+  deleteCommunityBuild,
+  deriveSafeDefaultNickname,
+  fetchCommunityBuilds,
+  fetchUserLikedBuildIds,
+  isQuotaError,
+  toggleBuildLike,
+  updateCommunityBuild,
+} from '../lib/communityBuilds';
+import { ChampionArtwork, ItemIcon, RuneIcon, TierMark } from './IllustratedArt';
+import { CommunityBuildFormModal } from './CommunityBuildFormModal';
+
+const MODE_LABELS: Record<CommunityMode, { pt: string; en: string }> = {
+  normal: { pt: 'Normal', en: 'Normal' },
+  aram: { pt: 'ARAM', en: 'ARAM' },
+  aaa_aram: { pt: 'AAA ARAM', en: 'AAA ARAM' },
+  arena: { pt: 'Arena', en: 'Arena' },
+  rift_rumble: { pt: 'Rift Rumble', en: 'Rift Rumble' },
+  urf: { pt: 'URF', en: 'URF' },
+};
+
+const PAGE_STEP = 12;
+
+interface CommunityBuildsViewProps {
+  onSelectChampion: (champion: ChampionGuide) => void;
+}
+
+export function CommunityBuildsView({ onSelectChampion }: CommunityBuildsViewProps) {
+  const { lang, t } = useAppSettings();
+  const {
+    user,
+    authReady,
+    authLoading,
+    authError,
+    signInWithGoogle,
+    signOutUser,
+  } = useAuth();
+
+  const [builds, setBuilds] = useState<CommunityBuild[]>([]);
+  const [likedIds, setLikedIds] = useState<Set<string>>(new Set());
+  const [loading, setLoading] = useState(true);
+  const [loadError, setLoadError] = useState<string | null>(null);
+  const [actionError, setActionError] = useState<string | null>(null);
+
+  const [searchQuery, setSearchQuery] = useState('');
+  const [modeFilter, setModeFilter] = useState<'todos' | CommunityMode>('todos');
+  const [sortBy, setSortBy] = useState<'recent' | 'likes'>('recent');
+  const [onlyMine, setOnlyMine] = useState(false);
+  const [visibleCount, setVisibleCount] = useState(PAGE_STEP);
+
+  const [formOpen, setFormOpen] = useState(false);
+  const [editingBuild, setEditingBuild] = useState<CommunityBuild | null>(null);
+  const [confirmDeleteId, setConfirmDeleteId] = useState<string | null>(null);
+  const [likingId, setLikingId] = useState<string | null>(null);
+  const [deletingId, setDeletingId] = useState<string | null>(null);
+
+  const loadBuilds = useCallback(async () => {
+    setLoading(true);
+    setLoadError(null);
+    try {
+      const list = await fetchCommunityBuilds();
+      setBuilds(list);
+      if (user && list.length > 0) {
+        try {
+          const liked = await fetchUserLikedBuildIds(
+            list.map((b) => b.id),
+            user.uid
+          );
+          setLikedIds(liked);
+        } catch {
+          // não bloqueia a exibição da lista caso checagem de curtidas falhe
+        }
+      } else {
+        setLikedIds(new Set());
+      }
+    } catch (err) {
+      setLoadError(isQuotaError(err) ? t.commQuotaError : t.commLoadError);
+    } finally {
+      setLoading(false);
+    }
+  }, [user, t.commQuotaError, t.commLoadError]);
+
+  useEffect(() => {
+    if (!authReady) return;
+    void loadBuilds();
+  }, [authReady, user?.uid, loadBuilds]);
+
+  useEffect(() => {
+    if (!user && onlyMine) setOnlyMine(false);
+  }, [user, onlyMine]);
+
+  const filteredBuilds = useMemo(() => {
+    const q = searchQuery.trim().toLowerCase();
+    return builds
+      .filter((b) => {
+        if (onlyMine && (!user || b.authorId !== user.uid)) return false;
+        if (modeFilter !== 'todos' && b.mode !== modeFilter) return false;
+        if (q) {
+          const champName = CHAMPION_BY_ID[b.championId]?.name.toLowerCase() || '';
+          const match =
+            b.title.toLowerCase().includes(q) ||
+            b.authorName.toLowerCase().includes(q) ||
+            champName.includes(q) ||
+            b.notes.toLowerCase().includes(q);
+          if (!match) return false;
+        }
+        return true;
+      })
+      .sort((a, b) =>
+        sortBy === 'likes'
+          ? b.likesCount - a.likesCount || b.createdAtMs - a.createdAtMs
+          : b.createdAtMs - a.createdAtMs
+      );
+  }, [builds, onlyMine, user, modeFilter, searchQuery, sortBy]);
+
+  const visibleBuilds = filteredBuilds.slice(0, visibleCount);
+  const remainingCount = Math.max(0, filteredBuilds.length - visibleBuilds.length);
+
+  const handleOpenCreate = () => {
+    setActionError(null);
+    setEditingBuild(null);
+    setFormOpen(true);
+  };
+
+  const handleOpenEdit = (build: CommunityBuild) => {
+    setActionError(null);
+    setEditingBuild(build);
+    setFormOpen(true);
+  };
+
+  const handleSaveBuild = async (draft: CommunityBuildDraft) => {
+    if (!user) return;
+    setActionError(null);
+    if (editingBuild) {
+      await updateCommunityBuild(editingBuild.id, draft);
+      setBuilds((prev) =>
+        prev.map((b) =>
+          b.id === editingBuild.id
+            ? {
+                ...b,
+                authorName: draft.authorName.trim(),
+                championId: draft.championId,
+                mode: draft.mode,
+                title: draft.title.trim(),
+                coreItems: [
+                  draft.coreItems[0],
+                  draft.coreItems[1],
+                  draft.coreItems[2],
+                  draft.coreItems[3],
+                  draft.coreItems[4],
+                ],
+                boots: draft.boots,
+                enchantment: draft.enchantment,
+                keystone: draft.keystone,
+                runes: [
+                  draft.runes[0],
+                  draft.runes[1],
+                  draft.runes[2],
+                  draft.runes[3],
+                ],
+                notes: draft.notes.trim(),
+                updatedAtMs: Date.now(),
+              }
+            : b
+        )
+      );
+    } else {
+      const created = await createCommunityBuild(user.uid, draft);
+      setBuilds((prev) => [created, ...prev]);
+    }
+  };
+
+  const handleDeleteBuild = async (buildId: string) => {
+    setDeletingId(buildId);
+    setActionError(null);
+    try {
+      await deleteCommunityBuild(buildId);
+      setBuilds((prev) => prev.filter((b) => b.id !== buildId));
+      setConfirmDeleteId(null);
+    } catch (err) {
+      setActionError(isQuotaError(err) ? t.commQuotaError : t.commFormSaveError);
+    } finally {
+      setDeletingId(null);
+    }
+  };
+
+  const handleToggleLike = async (buildId: string) => {
+    if (!user) {
+      void signInWithGoogle();
+      return;
+    }
+    if (likingId) return;
+    setLikingId(buildId);
+    setActionError(null);
+    try {
+      const result = await toggleBuildLike(buildId, user.uid);
+      setLikedIds((prev) => {
+        const next = new Set(prev);
+        if (result.liked) next.add(buildId);
+        else next.delete(buildId);
+        return next;
+      });
+      setBuilds((prev) =>
+        prev.map((b) =>
+          b.id === buildId
+            ? { ...b, likesCount: Math.max(0, b.likesCount + result.delta) }
+            : b
+        )
+      );
+    } catch (err) {
+      setActionError(isQuotaError(err) ? t.commQuotaError : t.commLoadError);
+    } finally {
+      setLikingId(null);
+    }
+  };
+
+  const formatDate = (ms: number) => {
+    try {
+      return new Intl.DateTimeFormat(lang === 'en' ? 'en-US' : 'pt-BR', {
+        day: '2-digit',
+        month: 'short',
+      }).format(new Date(ms));
+    } catch {
+      return '';
+    }
+  };
+
+  const safeDisplayName = user
+    ? deriveSafeDefaultNickname(user.displayName) || 'Invocador'
+    : '';
+
+  return (
+    <section className="max-w-6xl mx-auto px-4 sm:px-6 py-8 sm:py-10 space-y-6">
+      {/* Header */}
+      <div className="flex flex-col md:flex-row md:items-end justify-between gap-4">
+        <div className="max-w-2xl">
+          <div className="text-xs font-mono text-[#E6B34B] mb-2">
+            {t.commEyebrow}
+          </div>
+          <h1 className="font-display text-3xl sm:text-4xl font-bold text-white tracking-tight mb-2">
+            {t.commTitle}
+          </h1>
+          <p className="text-sm sm:text-base text-slate-300 leading-relaxed">
+            {t.commSubtitle}
+          </p>
+        </div>
+
+        {/* Auth / Post bar */}
+        <div className="flex flex-wrap items-center gap-2 shrink-0">
+          {!user ? (
+            <button
+              onClick={() => void signInWithGoogle()}
+              disabled={authLoading || !authReady}
+              className="inline-flex items-center justify-center gap-2 px-4 py-2.5 rounded-xl bg-[#E6B34B] text-[#0B111C] text-sm font-semibold hover:bg-[#F0C466] transition-colors min-h-[44px] disabled:opacity-60 cursor-pointer"
+            >
+              <LogIn className="w-4 h-4" />
+              {t.commSignInBtn}
+            </button>
+          ) : (
+            <>
+              <div className="inline-flex items-center gap-2 px-3 py-2 rounded-xl bg-[#121B2B] border border-white/10 min-h-[44px]">
+                {user.photoURL ? (
+                  <img
+                    src={user.photoURL}
+                    alt=""
+                    referrerPolicy="no-referrer"
+                    className="w-6 h-6 rounded-full object-cover"
+                  />
+                ) : (
+                  <UserCircle2 className="w-5 h-5 text-[#E6B34B]" />
+                )}
+                <div className="text-xs leading-tight">
+                  <div className="text-slate-400 text-[10px]">
+                    {t.commSignedInAs}
+                  </div>
+                  <div className="text-white font-semibold max-w-[120px] truncate">
+                    {safeDisplayName}
+                  </div>
+                </div>
+              </div>
+
+              <button
+                onClick={handleOpenCreate}
+                className="inline-flex items-center justify-center gap-1.5 px-4 py-2.5 rounded-xl bg-[#E6B34B] text-[#0B111C] text-sm font-semibold hover:bg-[#F0C466] transition-colors min-h-[44px] cursor-pointer"
+              >
+                <Plus className="w-4 h-4" />
+                {t.commNewBuildBtn}
+              </button>
+
+              <button
+                onClick={() => void signOutUser()}
+                disabled={authLoading}
+                className="inline-flex items-center justify-center gap-1.5 px-3 py-2.5 rounded-xl bg-[#121B2B] border border-white/10 text-xs font-medium text-slate-300 hover:text-white hover:border-white/25 transition-colors min-h-[44px] cursor-pointer"
+              >
+                <LogOut className="w-3.5 h-3.5" />
+                {t.commSignOutBtn}
+              </button>
+            </>
+          )}
+        </div>
+      </div>
+
+      {/* Subtle hint for login or privacy */}
+      <p className="text-xs text-slate-400">
+        {user ? t.commEmailPrivateHint : t.commSignInToPostHint}
+      </p>
+
+      {(authError || actionError) && (
+        <div
+          role="alert"
+          className="rounded-xl bg-[#FB7185]/12 border border-[#FB7185]/40 px-4 py-3 text-xs font-medium text-[#FB7185]"
+        >
+          {authError ? t.commAuthError : actionError}
+        </div>
+      )}
+
+      {/* Search & Filters */}
+      <div className="space-y-3">
+        <div className="flex flex-col sm:flex-row gap-3">
+          <div className="relative flex-1">
+            <Search className="w-4 h-4 text-slate-400 absolute left-3.5 top-1/2 -translate-y-1/2 pointer-events-none" />
+            <input
+              type="text"
+              value={searchQuery}
+              onChange={(e) => {
+                setSearchQuery(e.target.value);
+                setVisibleCount(PAGE_STEP);
+              }}
+              placeholder={t.commSearchPlaceholder}
+              className="w-full h-11 pl-10 pr-10 rounded-xl bg-[#121B2B] border border-white/10 text-sm text-white placeholder:text-slate-400 focus:border-[#E6B34B] outline-none"
+            />
+            {searchQuery && (
+              <button
+                onClick={() => setSearchQuery('')}
+                aria-label={t.heroClearSearch}
+                className="absolute right-2 top-1/2 -translate-y-1/2 p-2 text-slate-400 hover:text-white cursor-pointer"
+              >
+                <X className="w-4 h-4" />
+              </button>
+            )}
+          </div>
+
+          <div className="flex items-center gap-2">
+            <div className="flex items-center gap-1 p-1 rounded-xl bg-[#121B2B] border border-white/[0.08]">
+              <button
+                onClick={() => setSortBy('recent')}
+                className={`px-3 py-1.5 rounded-lg text-xs font-medium whitespace-nowrap cursor-pointer min-h-[34px] ${
+                  sortBy === 'recent'
+                    ? 'bg-[#182336] text-[#E6B34B]'
+                    : 'text-slate-400 hover:text-white'
+                }`}
+              >
+                {t.commSortRecent}
+              </button>
+              <button
+                onClick={() => setSortBy('likes')}
+                className={`px-3 py-1.5 rounded-lg text-xs font-medium whitespace-nowrap cursor-pointer min-h-[34px] ${
+                  sortBy === 'likes'
+                    ? 'bg-[#182336] text-[#E6B34B]'
+                    : 'text-slate-400 hover:text-white'
+                }`}
+              >
+                {t.commSortLikes}
+              </button>
+            </div>
+
+            {user && (
+              <button
+                onClick={() => setOnlyMine((prev) => !prev)}
+                className={`px-3 py-2 rounded-xl text-xs font-semibold border whitespace-nowrap min-h-[42px] cursor-pointer ${
+                  onlyMine
+                    ? 'bg-[#E6B34B] text-[#0B111C] border-[#E6B34B]'
+                    : 'bg-[#121B2B] text-slate-300 border-white/10 hover:text-white'
+                }`}
+              >
+                {t.commMyBuildsOnly}
+              </button>
+            )}
+          </div>
+        </div>
+
+        {/* Mode chips */}
+        <div className="flex gap-2 overflow-x-auto pb-1">
+          <button
+            onClick={() => {
+              setModeFilter('todos');
+              setVisibleCount(PAGE_STEP);
+            }}
+            className={`px-3.5 py-2 rounded-xl text-xs font-medium whitespace-nowrap shrink-0 min-h-[40px] cursor-pointer ${
+              modeFilter === 'todos'
+                ? 'bg-[#E6B34B] text-[#0B111C] font-semibold'
+                : 'bg-[#121B2B] text-slate-300 border border-white/[0.08] hover:text-white'
+            }`}
+          >
+            {t.commModeAll}
+          </button>
+          {COMMUNITY_MODES.map((m) => {
+            const active = modeFilter === m;
+            return (
+              <button
+                key={m}
+                onClick={() => {
+                  setModeFilter(m);
+                  setVisibleCount(PAGE_STEP);
+                }}
+                className={`px-3.5 py-2 rounded-xl text-xs font-medium whitespace-nowrap shrink-0 min-h-[40px] cursor-pointer ${
+                  active
+                    ? 'bg-[#E6B34B] text-[#0B111C] font-semibold'
+                    : 'bg-[#121B2B] text-slate-300 border border-white/[0.08] hover:text-white'
+                }`}
+              >
+                {m === 'normal'
+                  ? t.commModeNormal
+                  : lang === 'en'
+                  ? MODE_LABELS[m].en
+                  : MODE_LABELS[m].pt}
+              </button>
+            );
+          })}
+        </div>
+      </div>
+
+      {/* Results count */}
+      {!loading && !loadError && (
+        <div className="text-xs text-slate-400">
+          {t.commShowingCount(filteredBuilds.length)}
+        </div>
+      )}
+
+      {/* List / Loading / Error / Empty */}
+      {loading ? (
+        <div className="rounded-2xl bg-[#121B2B] border border-white/[0.08] p-10 text-center text-sm text-slate-300">
+          {t.commLoading}
+        </div>
+      ) : loadError ? (
+        <div className="rounded-2xl bg-[#121B2B] border border-[#FB7185]/35 p-10 text-center space-y-3">
+          <p className="text-sm text-[#FB7185] font-medium">{loadError}</p>
+          <button
+            onClick={() => void loadBuilds()}
+            className="px-4 py-2 rounded-xl bg-[#E6B34B] text-[#0B111C] text-xs font-semibold hover:bg-[#F0C466] cursor-pointer"
+          >
+            {t.commRetryBtn}
+          </button>
+        </div>
+      ) : filteredBuilds.length === 0 ? (
+        <div className="rounded-2xl bg-[#121B2B] border border-white/[0.08] p-10 sm:p-12 text-center space-y-3">
+          <p className="text-base font-semibold text-white">
+            {builds.length === 0 ? t.commEmptyTitle : t.commEmptyFilteredTitle}
+          </p>
+          <p className="text-sm text-slate-400 max-w-md mx-auto">
+            {builds.length === 0 ? t.commEmptyDesc : t.commEmptyFilteredDesc}
+          </p>
+          {builds.length === 0 && (
+            <div className="pt-2">
+              {user ? (
+                <button
+                  onClick={handleOpenCreate}
+                  className="inline-flex items-center gap-1.5 px-5 py-2.5 rounded-xl bg-[#E6B34B] text-[#0B111C] text-sm font-semibold hover:bg-[#F0C466] cursor-pointer"
+                >
+                  <Plus className="w-4 h-4" />
+                  {t.commNewBuildBtn}
+                </button>
+              ) : (
+                <button
+                  onClick={() => void signInWithGoogle()}
+                  className="inline-flex items-center gap-1.5 px-5 py-2.5 rounded-xl bg-[#E6B34B] text-[#0B111C] text-sm font-semibold hover:bg-[#F0C466] cursor-pointer"
+                >
+                  <LogIn className="w-4 h-4" />
+                  {t.commSignInBtn}
+                </button>
+              )}
+            </div>
+          )}
+        </div>
+      ) : (
+        <>
+          <div className="grid grid-cols-1 lg:grid-cols-2 gap-5">
+            {visibleBuilds.map((build) => {
+              const champ = CHAMPION_BY_ID[build.championId];
+              const coreItems = build.coreItems
+                .map((id) => ITEMS[id])
+                .filter(Boolean);
+              const bootsItem = ITEMS[build.boots];
+              const enchantItem = ITEMS[build.enchantment];
+              const keystoneRune = RUNES[build.keystone];
+              const minorRunes = build.runes
+                .map((id) => RUNES[id])
+                .filter(Boolean);
+              const isOwner = Boolean(user && user.uid === build.authorId);
+              const isLiked = likedIds.has(build.id);
+
+              return (
+                <article
+                  key={build.id}
+                  className="rounded-2xl bg-[#121B2B] border border-white/[0.08] p-4 sm:p-5 flex flex-col gap-4"
+                >
+                  {/* Top row: Champ + Title + Like */}
+                  <div className="flex items-start gap-3.5">
+                    {champ && (
+                      <button
+                        onClick={() => onSelectChampion(champ)}
+                        className="w-16 h-16 shrink-0 cursor-pointer"
+                        title={t.commViewChampion}
+                      >
+                        <ChampionArtwork
+                          champion={champ}
+                          className="w-full h-full border border-white/10"
+                          rounded="rounded-xl"
+                        />
+                      </button>
+                    )}
+
+                    <div className="min-w-0 flex-1">
+                      <div className="flex flex-wrap items-center gap-2 mb-1">
+                        <span className="text-[11px] font-semibold text-[#E6B34B]">
+                          {lang === 'en'
+                            ? MODE_LABELS[build.mode].en
+                            : MODE_LABELS[build.mode].pt}
+                        </span>
+                        {champ && (
+                          <>
+                            <span className="text-slate-600">·</span>
+                            <span className="text-xs text-slate-300 font-medium">
+                              {champ.name}
+                            </span>
+                            <TierMark tier={champ.tier} size="sm" />
+                          </>
+                        )}
+                      </div>
+
+                      <h2 className="font-display text-lg font-bold text-white leading-snug break-words">
+                        {build.title}
+                      </h2>
+
+                      <div className="text-[11px] text-slate-400 mt-1 flex flex-wrap items-center gap-1.5">
+                        <span>{t.commByAuthor(build.authorName)}</span>
+                        <span>·</span>
+                        <span>{formatDate(build.createdAtMs)}</span>
+                      </div>
+                    </div>
+
+                    <button
+                      onClick={() => void handleToggleLike(build.id)}
+                      disabled={likingId === build.id}
+                      aria-label={
+                        !user
+                          ? t.commSignInToLike
+                          : isLiked
+                          ? t.commUnlikeAria
+                          : t.commLikeAria
+                      }
+                      title={
+                        !user
+                          ? t.commSignInToLike
+                          : isLiked
+                          ? t.commUnlikeAria
+                          : t.commLikeAria
+                      }
+                      className={`inline-flex items-center gap-1.5 px-3 py-2 rounded-xl border text-xs font-mono font-semibold shrink-0 min-h-[40px] transition-colors cursor-pointer ${
+                        isLiked
+                          ? 'bg-[#FB7185]/15 border-[#FB7185]/50 text-[#FB7185]'
+                          : 'bg-[#0E1624] border-white/10 text-slate-300 hover:border-[#FB7185]/40 hover:text-white'
+                      }`}
+                    >
+                      <Heart
+                        className={`w-3.5 h-3.5 ${isLiked ? 'fill-[#FB7185]' : ''}`}
+                      />
+                      <span className="tabular-nums">{build.likesCount}</span>
+                    </button>
+                  </div>
+
+                  {/* Items order + boots + enchant */}
+                  <div className="space-y-2.5 pt-3 border-t border-white/[0.06]">
+                    <div className="flex flex-wrap items-center gap-2">
+                      {coreItems.map((item, idx) => (
+                        <div key={`${item.id}-${idx}`} title={`${idx + 1}. ${item.name}`}>
+                          <ItemIcon item={item} size="sm" />
+                        </div>
+                      ))}
+                      {(bootsItem || enchantItem) && (
+                        <div className="h-6 w-px bg-white/10 mx-0.5" aria-hidden="true" />
+                      )}
+                      {bootsItem && (
+                        <div title={bootsItem.name}>
+                          <ItemIcon item={bootsItem} size="sm" />
+                        </div>
+                      )}
+                      {enchantItem && (
+                        <div title={enchantItem.name}>
+                          <ItemIcon item={enchantItem} size="sm" />
+                        </div>
+                      )}
+                    </div>
+
+                    {/* Runes row */}
+                    <div className="flex flex-wrap items-center gap-2">
+                      {keystoneRune && (
+                        <div
+                          className="inline-flex items-center gap-1.5 pr-2 py-0.5 rounded-lg bg-[#0E1624] border border-white/[0.08]"
+                          title={keystoneRune.name}
+                        >
+                          <RuneIcon
+                            name={keystoneRune.name}
+                            accent={keystoneRune.accent}
+                            image={keystoneRune.image}
+                            isKeystone
+                          />
+                          <span className="text-[11px] font-medium text-slate-200">
+                            {keystoneRune.name}
+                          </span>
+                        </div>
+                      )}
+                      {minorRunes.map((rune, idx) => (
+                        <div key={`${rune.id}-${idx}`} title={rune.name}>
+                          <RuneIcon
+                            name={rune.name}
+                            accent={rune.accent}
+                            image={rune.image}
+                          />
+                        </div>
+                      ))}
+                    </div>
+                  </div>
+
+                  {/* Optional notes */}
+                  {build.notes && (
+                    <p className="text-xs text-slate-300 leading-relaxed bg-[#0E1624] border border-white/[0.06] rounded-xl px-3 py-2.5 break-words">
+                      {build.notes}
+                    </p>
+                  )}
+
+                  {/* Footer actions */}
+                  <div className="flex flex-wrap items-center justify-between gap-2 pt-2 border-t border-white/[0.06] mt-auto">
+                    {champ ? (
+                      <button
+                        onClick={() => onSelectChampion(champ)}
+                        className="inline-flex items-center gap-1 text-xs font-semibold text-[#E6B34B] hover:underline cursor-pointer"
+                      >
+                        {t.commViewChampion}
+                        <ArrowRight className="w-3.5 h-3.5" />
+                      </button>
+                    ) : (
+                      <span />
+                    )}
+
+                    {isOwner && (
+                      <div className="flex items-center gap-2">
+                        {confirmDeleteId === build.id ? (
+                          <div className="flex items-center gap-2">
+                            <span className="text-[11px] text-[#FB7185]">
+                              {t.commDeleteConfirm}
+                            </span>
+                            <button
+                              onClick={() => void handleDeleteBuild(build.id)}
+                              disabled={deletingId === build.id}
+                              className="px-2.5 py-1 rounded-lg bg-[#FB7185] text-[#0B111C] text-[11px] font-semibold cursor-pointer disabled:opacity-60"
+                            >
+                              {t.commDeleteYes}
+                            </button>
+                            <button
+                              onClick={() => setConfirmDeleteId(null)}
+                              className="px-2 py-1 rounded-lg bg-[#182336] text-slate-300 text-[11px] cursor-pointer"
+                            >
+                              {t.commCancel}
+                            </button>
+                          </div>
+                        ) : (
+                          <>
+                            <button
+                              onClick={() => handleOpenEdit(build)}
+                              className="inline-flex items-center gap-1 px-2.5 py-1.5 rounded-lg bg-[#0E1624] border border-white/10 text-xs text-slate-200 hover:border-[#E6B34B]/50 cursor-pointer"
+                            >
+                              <Pencil className="w-3.5 h-3.5" />
+                              {t.commEditBtn}
+                            </button>
+                            <button
+                              onClick={() => setConfirmDeleteId(build.id)}
+                              className="inline-flex items-center gap-1 px-2.5 py-1.5 rounded-lg bg-[#0E1624] border border-white/10 text-xs text-[#FB7185] hover:border-[#FB7185]/50 cursor-pointer"
+                            >
+                              <Trash2 className="w-3.5 h-3.5" />
+                              {t.commDeleteBtn}
+                            </button>
+                          </>
+                        )}
+                      </div>
+                    )}
+                  </div>
+                </article>
+              );
+            })}
+          </div>
+
+          {remainingCount > 0 && (
+            <div className="text-center pt-2">
+              <button
+                onClick={() => setVisibleCount((prev) => prev + PAGE_STEP)}
+                className="inline-flex items-center justify-center px-5 py-2.5 rounded-xl bg-[#121B2B] border border-white/10 text-sm font-medium text-slate-200 hover:border-[#E6B34B]/50 hover:text-white transition-colors min-h-[44px] cursor-pointer"
+              >
+                {t.commShowMoreBtn(remainingCount)}
+              </button>
+            </div>
+          )}
+        </>
+      )}
+
+      {/* Modal */}
+      <CommunityBuildFormModal
+        open={formOpen}
+        editingBuild={editingBuild}
+        defaultDisplayName={user?.displayName}
+        onClose={() => {
+          setFormOpen(false);
+          setEditingBuild(null);
+        }}
+        onSubmit={handleSaveBuild}
+      />
+    </section>
+  );
+}

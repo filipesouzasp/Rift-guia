@@ -1,18 +1,25 @@
 import { useEffect, useMemo, useState } from 'react';
 import {
   BookOpen,
+  Gamepad2,
+  Globe,
   Heart,
+  Moon,
   Search,
   ShieldAlert,
+  Sun,
   Swords,
   Trophy,
+  Users,
   X,
   ArrowRight,
   ScrollText,
 } from 'lucide-react';
 import { CHAMPIONS, CHAMPION_BY_ID } from './data/champions';
-import { ITEMS, LANE_LABELS } from './data/itemsAndRunes';
+import { ITEMS } from './data/itemsAndRunes';
 import { ChampionGuide, Lane, Tier } from './data/types';
+import { useAppSettings } from './contexts/AppSettingsContext';
+import { getDifficultyLabel, getLaneLabel } from './i18n/translations';
 import {
   ChampionArtwork,
   ItemIcon,
@@ -24,6 +31,9 @@ import { TierListView } from './components/TierListView';
 import { CounterPickerView } from './components/CounterPickerView';
 import { ItemsCatalogView } from './components/ItemsCatalogView';
 import { PatchNotesView } from './components/PatchNotesView';
+import { GameModesView } from './components/GameModesView';
+import { CommunityBuildsView } from './components/CommunityBuildsView';
+import { FirestoreErrorBoundary } from './components/FirestoreErrorBoundary';
 import { MiniGuideView } from './components/MiniGuideView';
 import { InstallAppStrip } from './components/InstallAppBanner';
 import { AffiliateAccessoriesSection } from './components/AffiliateAccessoriesSection';
@@ -31,7 +41,14 @@ import { AdSlot } from './components/AdSlot';
 import { PrivacyPolicyModal, CookieConsent } from './components/PrivacyPolicyModal';
 import { usePWAInstall } from './hooks/usePWAInstall';
 
-type AppPage = 'campeoes' | 'tierlist' | 'counters' | 'itens' | 'patches';
+type AppPage =
+  | 'campeoes'
+  | 'tierlist'
+  | 'counters'
+  | 'itens'
+  | 'modos'
+  | 'patches'
+  | 'comunidade';
 
 const FAVORITES_KEY = 'riftguia_favoritos_v1';
 const COOKIE_CONSENT_KEY = 'riftguia_cookies_v2';
@@ -46,6 +63,7 @@ const LANE_OPTIONS: ('todas' | Lane)[] = [
 const TIER_OPTIONS: ('todos' | Tier)[] = ['todos', 'S+', 'S', 'A', 'B'];
 
 export default function App() {
+  const { theme, toggleTheme, lang, toggleLang, t } = useAppSettings();
   const [page, setPage] = useState<AppPage>('campeoes');
   const [selectedChampion, setSelectedChampion] = useState<ChampionGuide | null>(null);
   const [miniGuideChampion, setMiniGuideChampion] = useState<ChampionGuide | null>(null);
@@ -57,6 +75,7 @@ export default function App() {
   const [tierFilter, setTierFilter] = useState<'todos' | Tier>('todos');
   const [sortBy, setSortBy] = useState<'meta' | 'nome'>('meta');
   const [onlyFavorites, setOnlyFavorites] = useState(false);
+  const [showAllChampions, setShowAllChampions] = useState(false);
   const [privacyOpen, setPrivacyOpen] = useState(false);
   const [cookieConsent, setCookieConsent] = useState<CookieConsent>(() => {
     try {
@@ -143,31 +162,55 @@ export default function App() {
         q &&
         !champ.name.toLowerCase().includes(q) &&
         !champ.roleClass.toLowerCase().includes(q) &&
-        !LANE_LABELS[champ.lane].label.toLowerCase().includes(q)
+        !getLaneLabel(champ.lane, 'pt').label.toLowerCase().includes(q) &&
+        !getLaneLabel(champ.lane, 'en').label.toLowerCase().includes(q)
       ) {
         return false;
       }
       return true;
     }).sort((a, b) =>
       sortBy === 'nome'
-        ? a.name.localeCompare(b.name, 'pt-BR')
-        : b.winRate - a.winRate
+        ? a.name.localeCompare(b.name, lang === 'en' ? 'en' : 'pt-BR')
+        : b.pickRate - a.pickRate
     );
-  }, [query, laneFilter, tierFilter, sortBy, onlyFavorites, favorites]);
+  }, [query, laneFilter, tierFilter, sortBy, onlyFavorites, favorites, lang]);
+
+  const MAIN_CHAMPIONS_LIMIT = 12;
+  const isSearchingChampions = Boolean(query.trim());
+  const isCappedHome =
+    !isSearchingChampions &&
+    !onlyFavorites &&
+    !showAllChampions &&
+    filteredChampions.length > MAIN_CHAMPIONS_LIMIT;
+
+  const visibleChampions = useMemo(() => {
+    if (!isCappedHome) return filteredChampions;
+    const favs = filteredChampions.filter((c) => favorites.includes(c.id));
+    const others = filteredChampions.filter((c) => !favorites.includes(c.id));
+    return [...favs, ...others].slice(0, MAIN_CHAMPIONS_LIMIT);
+  }, [filteredChampions, isCappedHome, favorites]);
 
   const resetFilters = () => {
     setQuery('');
     setLaneFilter('todas');
     setTierFilter('todos');
     setOnlyFavorites(false);
+    setShowAllChampions(false);
   };
 
-  const navItems: { id: AppPage; label: string; icon: typeof Swords }[] = [
-    { id: 'campeoes', label: 'Campeões', icon: Swords },
-    { id: 'tierlist', label: 'Tier List', icon: Trophy },
-    { id: 'counters', label: 'Counters', icon: ShieldAlert },
-    { id: 'itens', label: 'Itens', icon: BookOpen },
-    { id: 'patches', label: 'Patches', icon: ScrollText },
+  const navItems: {
+    id: AppPage;
+    label: string;
+    mobileLabel: string;
+    icon: typeof Swords;
+  }[] = [
+    { id: 'campeoes', label: t.navChampions, mobileLabel: t.navChampionsShort, icon: Swords },
+    { id: 'tierlist', label: t.navTierList, mobileLabel: t.navTierListShort, icon: Trophy },
+    { id: 'counters', label: t.navCounters, mobileLabel: t.navCountersShort, icon: ShieldAlert },
+    { id: 'itens', label: t.navItems, mobileLabel: t.navItems, icon: BookOpen },
+    { id: 'modos', label: t.navModes, mobileLabel: t.navModes, icon: Gamepad2 },
+    { id: 'patches', label: t.navPatches, mobileLabel: t.navPatches, icon: ScrollText },
+    { id: 'comunidade', label: t.navCommunity, mobileLabel: t.navCommunityShort, icon: Users },
   ];
 
   const garen = CHAMPION_BY_ID['garen'];
@@ -189,20 +232,20 @@ export default function App() {
     <div className="min-h-screen flex flex-col bg-[#0B111C] text-[#EEF2F7]">
       {/* TOP BAR CONTRACT: 3 zonas limpas, single-line */}
       <header className="sticky top-0 z-30 h-14 md:h-16 bg-[#0B111C]/90 backdrop-blur-md border-b border-white/[0.08]">
-        <div className="max-w-6xl mx-auto h-full px-4 sm:px-6 flex items-center justify-between gap-8">
+        <div className="max-w-6xl mx-auto h-full px-3 sm:px-6 flex items-center justify-between gap-3 sm:gap-6">
           {/* Zona 1: Wordmark única */}
           <button
             onClick={() => {
               resetFilters();
               navigate('campeoes');
             }}
-            className="font-display text-xl font-bold tracking-tight text-white hover:text-[#E6B34B] transition-colors whitespace-nowrap shrink-0 cursor-pointer"
+            className="font-display text-lg sm:text-xl font-bold tracking-tight text-white hover:text-[#E6B34B] transition-colors whitespace-nowrap shrink-0 cursor-pointer"
           >
             RiftGuia
           </button>
 
-          {/* Zona 2: 4 links simples */}
-          <nav className="hidden md:flex items-center gap-7" aria-label="Navegação principal">
+          {/* Zona 2: Links principais */}
+          <nav className="hidden md:flex items-center gap-3.5 lg:gap-5" aria-label={t.navAriaMain}>
             {navItems.map((item) => {
               const active = !selectedChampion && page === item.id && !(item.id === 'campeoes' && onlyFavorites);
               return (
@@ -212,7 +255,7 @@ export default function App() {
                     setOnlyFavorites(false);
                     navigate(item.id);
                   }}
-                  className={`text-sm font-medium transition-colors whitespace-nowrap shrink-0 cursor-pointer py-1 border-b-2 ${
+                  className={`text-[13px] lg:text-sm font-medium transition-colors whitespace-nowrap shrink-0 cursor-pointer py-1 border-b-2 ${
                     active
                       ? 'text-white border-[#E6B34B]'
                       : 'text-slate-400 border-transparent hover:text-white'
@@ -224,31 +267,56 @@ export default function App() {
             })}
           </nav>
 
-          {/* Zona 3: 1 ação principal */}
-          <button
-            onClick={openFavoritesView}
-            className={`inline-flex items-center gap-2 px-4 py-2 rounded-xl text-sm font-medium transition-colors whitespace-nowrap shrink-0 min-h-[40px] cursor-pointer ${
-              onlyFavorites && page === 'campeoes' && !selectedChampion
-                ? 'bg-[#E6B34B] text-[#0B111C] font-semibold'
-                : 'bg-[#121B2B] text-white border border-white/10 hover:border-[#E6B34B]/50'
-            }`}
-          >
-            <Heart
-              className={`w-4 h-4 ${
+          {/* Zona 3: Tema + Idioma + Favoritos */}
+          <div className="flex items-center gap-1.5 sm:gap-2 shrink-0">
+            <button
+              onClick={toggleTheme}
+              aria-label={theme === 'dark' ? t.toggleThemeToLight : t.toggleThemeToDark}
+              title={theme === 'dark' ? t.toggleThemeToLight : t.toggleThemeToDark}
+              className="inline-flex items-center justify-center w-9 h-9 sm:w-10 sm:h-10 rounded-xl bg-[#121B2B] text-slate-300 border border-white/10 hover:text-white hover:border-[#E6B34B]/50 transition-colors cursor-pointer shrink-0"
+            >
+              {theme === 'dark' ? (
+                <Sun className="w-4 h-4 text-[#E6B34B]" />
+              ) : (
+                <Moon className="w-4 h-4" />
+              )}
+            </button>
+
+            <button
+              onClick={toggleLang}
+              aria-label={t.toggleLangLabel}
+              title={t.toggleLangLabel}
+              className="inline-flex items-center gap-1 px-2.5 h-9 sm:h-10 rounded-xl bg-[#121B2B] text-xs font-mono font-semibold text-slate-200 border border-white/10 hover:border-[#E6B34B]/50 transition-colors whitespace-nowrap shrink-0 cursor-pointer"
+            >
+              <Globe className="w-3.5 h-3.5 text-[#E6B34B]" />
+              <span>{lang === 'pt' ? 'PT' : 'EN'}</span>
+            </button>
+
+            <button
+              onClick={openFavoritesView}
+              className={`inline-flex items-center gap-1.5 sm:gap-2 px-3 sm:px-4 h-9 sm:h-10 rounded-xl text-sm font-medium transition-colors whitespace-nowrap shrink-0 cursor-pointer ${
                 onlyFavorites && page === 'campeoes' && !selectedChampion
-                  ? 'fill-[#0B111C]'
-                  : favorites.length > 0
-                  ? 'text-[#E6B34B]'
-                  : ''
+                  ? 'bg-[#E6B34B] text-[#0B111C] font-semibold'
+                  : 'bg-[#121B2B] text-white border border-white/10 hover:border-[#E6B34B]/50'
               }`}
-            />
-            <span>Favoritos</span>
-            {favorites.length > 0 && (
-              <span className="font-mono text-xs tabular-nums opacity-85">
-                ({favorites.length})
-              </span>
-            )}
-          </button>
+            >
+              <Heart
+                className={`w-4 h-4 ${
+                  onlyFavorites && page === 'campeoes' && !selectedChampion
+                    ? 'fill-[#0B111C]'
+                    : favorites.length > 0
+                    ? 'text-[#E6B34B]'
+                    : ''
+                }`}
+              />
+              <span className="hidden sm:inline">{t.navFavorites}</span>
+              {favorites.length > 0 && (
+                <span className="font-mono text-xs tabular-nums opacity-85">
+                  ({favorites.length})
+                </span>
+              )}
+            </button>
+          </div>
         </div>
       </header>
 
@@ -276,16 +344,26 @@ export default function App() {
           <CounterPickerView champions={CHAMPIONS} onSelectChampion={openChampion} />
         ) : page === 'itens' ? (
           <ItemsCatalogView />
+        ) : page === 'modos' ? (
+          <GameModesView onSelectChampion={openChampion} />
         ) : page === 'patches' ? (
           <PatchNotesView onSelectChampion={openChampion} />
+        ) : page === 'comunidade' ? (
+          <FirestoreErrorBoundary
+            fallbackTitle={t.commErrorTitle}
+            fallbackBody={t.commErrorBody}
+            retryLabel={t.commRetryBtn}
+          >
+            <CommunityBuildsView onSelectChampion={openChampion} />
+          </FirestoreErrorBoundary>
         ) : (
           <>
-            {/* HERO ILUSTRADO */}
-            <section className="relative overflow-hidden border-b border-white/[0.06]">
+            {/* HERO ILUSTRADO (sempre escuro por causa da imagem de fundo) */}
+            <section className="keep-dark-hero relative overflow-hidden border-b border-white/[0.06]">
               {!heroImgError ? (
                 <img
                   src="/src/assets/images/hero_rift_banner.jpg"
-                  alt="Panorama ilustrado da arena de Wild Rift"
+                  alt={t.heroImgAlt}
                   referrerPolicy="no-referrer"
                   onError={() => setHeroImgError(true)}
                   className="absolute inset-0 w-full h-full object-cover object-center opacity-55"
@@ -305,13 +383,13 @@ export default function App() {
               <div className="relative max-w-6xl mx-auto px-4 sm:px-6 py-10 sm:py-16">
                 <div className="max-w-2xl">
                   <div className="text-xs font-mono text-[#E6B34B] mb-3 tabular-nums">
-                    Wild Rift (Mobile) · Patch 7.3 · {CHAMPIONS.length} campeões
+                    {t.heroMeta(CHAMPIONS.length)}
                   </div>
                   <h1 className="font-display text-3xl sm:text-5xl font-bold text-white tracking-tight leading-[1.1] text-balance mb-4">
-                    Builds e counters de Wild Rift, sem complicação.
+                    {t.heroTitle}
                   </h1>
                   <p className="text-slate-300 text-base sm:text-lg leading-relaxed mb-7 max-w-xl">
-                    Veja rápido o que está forte no meta de celular, qual build comprar em ordem, quais runas usar e contra quem cada campeão vence ou sofre.
+                    {t.heroSubtitle}
                   </p>
 
                   {/* Busca rápida no hero */}
@@ -322,13 +400,13 @@ export default function App() {
                         type="text"
                         value={query}
                         onChange={(e) => setQuery(e.target.value)}
-                        placeholder="Buscar campeão (ex: Garen, Ahri, Lee Sin)..."
+                        placeholder={t.heroSearchPlaceholder}
                         className="w-full h-12 pl-11 pr-10 rounded-xl bg-[#121B2B]/95 border border-white/15 text-sm text-white placeholder:text-slate-400 focus:border-[#E6B34B] outline-none backdrop-blur-sm"
                       />
                       {query && (
                         <button
                           onClick={() => setQuery('')}
-                          aria-label="Limpar busca"
+                          aria-label={t.heroClearSearch}
                           className="absolute right-2 top-1/2 -translate-y-1/2 p-2 text-slate-400 hover:text-white cursor-pointer"
                         >
                           <X className="w-4 h-4" />
@@ -341,7 +419,7 @@ export default function App() {
                         onClick={() => openChampion(garen)}
                         className="inline-flex items-center justify-center gap-2 h-12 px-5 rounded-xl bg-[#E6B34B] text-[#0B111C] text-sm font-semibold hover:bg-[#F0C466] transition-colors whitespace-nowrap shrink-0 cursor-pointer"
                       >
-                        Ver exemplo: Garen
+                        {t.heroExampleBtn}
                         <ArrowRight className="w-4 h-4" />
                       </button>
                     )}
@@ -379,7 +457,7 @@ export default function App() {
                         }`}
                       >
                         {lane !== 'todas' && <LaneIcon lane={lane} className="w-4 h-4" />}
-                        {lane === 'todas' ? 'Todas as rotas' : LANE_LABELS[lane].short}
+                        {lane === 'todas' ? t.allLanes : getLaneLabel(lane, lang).short}
                       </button>
                     );
                   })}
@@ -398,7 +476,7 @@ export default function App() {
                             : 'text-slate-400 hover:text-white'
                         }`}
                       >
-                        {tier === 'todos' ? 'Todos' : `Tier ${tier}`}
+                        {tier === 'todos' ? t.allTiers : `${t.tierPrefix} ${tier}`}
                       </button>
                     );
                   })}
@@ -410,15 +488,15 @@ export default function App() {
                 <div className="text-sm text-slate-300">
                   {onlyFavorites ? (
                     <span className="font-medium text-white">
-                      Seus campeões favoritos ({filteredChampions.length})
+                      {t.showingFavorites(filteredChampions.length)}
+                    </span>
+                  ) : isCappedHome ? (
+                    <span>
+                      {t.showingTopMain(visibleChampions.length, filteredChampions.length)}
                     </span>
                   ) : (
                     <span>
-                      Mostrando{' '}
-                      <span className="font-mono font-semibold text-white tabular-nums">
-                        {filteredChampions.length}
-                      </span>{' '}
-                      de {CHAMPIONS.length} campeões
+                      {t.showingCount(filteredChampions.length, CHAMPIONS.length)}
                     </span>
                   )}
                 </div>
@@ -431,7 +509,7 @@ export default function App() {
                         sortBy === 'meta' ? 'bg-[#182336] text-[#E6B34B]' : 'text-slate-400 hover:text-white'
                       }`}
                     >
-                      Meta
+                      {t.sortMeta}
                     </button>
                     <button
                       onClick={() => setSortBy('nome')}
@@ -439,7 +517,7 @@ export default function App() {
                         sortBy === 'nome' ? 'bg-[#182336] text-[#E6B34B]' : 'text-slate-400 hover:text-white'
                       }`}
                     >
-                      A–Z
+                      {t.sortAZ}
                     </button>
                   </div>
 
@@ -448,7 +526,7 @@ export default function App() {
                       onClick={resetFilters}
                       className="text-xs font-medium text-[#E6B34B] hover:underline whitespace-nowrap cursor-pointer"
                     >
-                      Limpar filtros
+                      {t.clearFilters}
                     </button>
                   )}
                 </div>
@@ -458,25 +536,21 @@ export default function App() {
               {filteredChampions.length === 0 ? (
                 <div className="rounded-2xl bg-[#121B2B] border border-white/[0.08] p-12 text-center">
                   <p className="text-slate-200 font-medium mb-2">
-                    {onlyFavorites
-                      ? 'Você ainda não salvou nenhum campeão nos favoritos.'
-                      : 'Nenhum campeão encontrado com esses filtros.'}
+                    {onlyFavorites ? t.emptyFavoritesTitle : t.emptySearchTitle}
                   </p>
                   <p className="text-sm text-slate-400 mb-5">
-                    {onlyFavorites
-                      ? 'Toque no coração em qualquer campeão para acessá-lo mais rápido aqui.'
-                      : 'Tente buscar outro nome ou mostrar todas as rotas.'}
+                    {onlyFavorites ? t.emptyFavoritesDesc : t.emptySearchDesc}
                   </p>
                   <button
                     onClick={resetFilters}
                     className="px-4 py-2.5 rounded-xl bg-[#E6B34B] text-[#0B111C] text-sm font-semibold hover:bg-[#F0C466] transition-colors cursor-pointer"
                   >
-                    Ver todos os campeões
+                    {t.seeAllChampions}
                   </button>
                 </div>
               ) : (
                 <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-5">
-                  {filteredChampions.map((champ) => {
+                  {visibleChampions.map((champ) => {
                     const isFav = favorites.includes(champ.id);
                     const corePreview = champ.coreItems
                       .slice(0, 3)
@@ -492,8 +566,8 @@ export default function App() {
                           onClick={() => toggleFavorite(champ.id)}
                           aria-label={
                             isFav
-                              ? `Remover ${champ.name} dos favoritos`
-                              : `Salvar ${champ.name} nos favoritos`
+                              ? t.removeFavoriteAria(champ.name)
+                              : t.addFavoriteAria(champ.name)
                           }
                           className="absolute top-3 right-3 z-10 w-10 h-10 rounded-xl bg-[#0B111C]/75 hover:bg-[#0B111C] border border-white/10 flex items-center justify-center transition-colors cursor-pointer"
                         >
@@ -527,12 +601,12 @@ export default function App() {
                             </div>
                             <div className="text-xs text-slate-400 flex items-center gap-1.5 mb-1.5">
                               <LaneIcon lane={champ.lane} className="w-3.5 h-3.5 text-[#E6B34B]" />
-                              <span>{LANE_LABELS[champ.lane].short}</span>
+                              <span>{getLaneLabel(champ.lane, lang).short}</span>
                               <span aria-hidden="true">·</span>
-                              <span>{champ.difficulty}</span>
+                              <span>{getDifficultyLabel(champ.difficulty, lang)}</span>
                             </div>
                             <div className="text-xs text-slate-400">
-                              Vitória:{' '}
+                              {t.winLabel}:{' '}
                               <span className="font-mono font-semibold text-[#34D399] tabular-nums">
                                 {champ.winRate.toFixed(1)}%
                               </span>
@@ -553,7 +627,7 @@ export default function App() {
                             onClick={() => openChampion(champ)}
                             className="inline-flex items-center gap-1 text-xs font-semibold text-[#E6B34B] hover:text-[#F0C466] whitespace-nowrap min-h-[40px] pl-2 cursor-pointer"
                           >
-                            Abrir build
+                            {t.openBuild}
                             <ArrowRight className="w-3.5 h-3.5" />
                           </button>
                         </div>
@@ -561,7 +635,7 @@ export default function App() {
                         {/* Resumo rápido de matchups */}
                         <div className="grid grid-cols-2 gap-3 text-xs pt-2 border-t border-white/[0.06]">
                           <div className="min-w-0">
-                            <div className="text-[#34D399] font-medium mb-0.5">Forte contra</div>
+                            <div className="text-[#34D399] font-medium mb-0.5">{t.strongAgainst}</div>
                             <div className="text-slate-300 truncate">
                               {champ.matchups.strongAgainst
                                 .slice(0, 2)
@@ -570,7 +644,7 @@ export default function App() {
                             </div>
                           </div>
                           <div className="min-w-0">
-                            <div className="text-[#FB7185] font-medium mb-0.5">Fraco contra</div>
+                            <div className="text-[#FB7185] font-medium mb-0.5">{t.weakAgainst}</div>
                             <div className="text-slate-300 truncate">
                               {champ.matchups.weakAgainst
                                 .slice(0, 2)
@@ -584,6 +658,26 @@ export default function App() {
                   })}
                 </div>
               )}
+
+              {!isSearchingChampions &&
+                !onlyFavorites &&
+                filteredChampions.length > MAIN_CHAMPIONS_LIMIT && (
+                  <div className="mt-8 text-center">
+                    <button
+                      onClick={() => {
+                        setShowAllChampions((prev) => !prev);
+                        if (showAllChampions) {
+                          window.scrollTo({ top: 0, behavior: 'smooth' });
+                        }
+                      }}
+                      className="inline-flex items-center justify-center gap-2 px-5 py-2.5 rounded-xl bg-[#121B2B] border border-white/10 text-sm font-medium text-slate-200 hover:border-[#E6B34B]/50 hover:text-white transition-colors min-h-[44px] cursor-pointer"
+                    >
+                      {showAllChampions
+                        ? t.showMainOnlyBtn
+                        : t.showAllCountBtn(filteredChampions.length)}
+                    </button>
+                  </div>
+                )}
             </section>
 
             {/* Espaço pronto para anúncio horizontal (oculto até ativação + consentimento) */}
@@ -602,15 +696,13 @@ export default function App() {
       <footer className="border-t border-white/[0.06] pt-6 pb-20 md:pb-6">
         <div className="max-w-6xl mx-auto px-4 sm:px-6 flex flex-col gap-3 text-xs text-slate-400">
           <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-2">
-            <span>
-              RiftGuia · Criado sob a política &ldquo;Legal Jibber Jabber&rdquo; da Riot Games.
-            </span>
+            <span>{t.footerLine}</span>
             <div className="flex flex-wrap items-center gap-3 shrink-0">
               <button
                 onClick={() => setPrivacyOpen(true)}
                 className="text-slate-300 hover:text-[#E6B34B] transition-colors underline underline-offset-2 cursor-pointer"
               >
-                Política de Privacidade e Cookies
+                {t.footerPrivacy}
               </button>
               <span aria-hidden="true" className="text-slate-600">
                 ·
@@ -619,15 +711,15 @@ export default function App() {
             </div>
           </div>
           <p className="text-[11px] text-slate-500 leading-relaxed">
-            Usa ativos de propriedade da Riot Games. A Riot Games não endossa nem patrocina este projeto. Taxas de vitória/escolha são estimativas de referência editorial. Links de acessórios são publicidade/afiliados sem custo extra para você.
+            {t.footerLegal}
           </p>
         </div>
       </footer>
 
-      {/* BARRA INFERIOR MOBILE (altura compacta para respeitar limite de 15%) */}
+      {/* BARRA INFERIOR MOBILE (7 abas compactas) */}
       <nav
-        className="md:hidden fixed bottom-0 left-0 right-0 z-30 h-14 bg-[#0B111C]/95 backdrop-blur-md border-t border-white/[0.08] grid grid-cols-5"
-        aria-label="Navegação móvel"
+        className="md:hidden fixed bottom-0 left-0 right-0 z-30 h-14 bg-[#0B111C]/95 backdrop-blur-md border-t border-white/[0.08] grid grid-cols-7"
+        aria-label={t.navAriaMobile}
       >
         {navItems.map((item) => {
           const Icon = item.icon;
@@ -639,12 +731,12 @@ export default function App() {
                 setOnlyFavorites(false);
                 navigate(item.id);
               }}
-              className={`flex flex-col items-center justify-center gap-0.5 text-[11px] font-medium transition-colors cursor-pointer ${
+              className={`flex flex-col items-center justify-center gap-0.5 text-[9.5px] font-medium transition-colors cursor-pointer px-0.5 ${
                 active ? 'text-[#E6B34B]' : 'text-slate-400'
               }`}
             >
-              <Icon className="w-4 h-4" />
-              <span>{item.label}</span>
+              <Icon className="w-4 h-4 shrink-0" />
+              <span className="truncate max-w-full">{item.mobileLabel}</span>
             </button>
           );
         })}
@@ -653,16 +745,16 @@ export default function App() {
       {cookieConsent === 'unset' && (
         <div
           role="region"
-          aria-label="Aviso de privacidade e cookies"
+          aria-label={t.cookieAria}
           className="fixed bottom-16 md:bottom-4 right-4 left-4 md:left-auto md:max-w-md z-40 rounded-2xl bg-[#121B2B]/95 backdrop-blur-md border border-white/12 p-4 shadow-xl"
         >
           <p className="text-xs text-slate-300 leading-relaxed mb-3">
-            Usamos armazenamento local essencial para salvar favoritos e modo offline. Você decide se permite cookies de anúncios quando forem ativados.{' '}
+            {t.cookieText}{' '}
             <button
               onClick={() => setPrivacyOpen(true)}
               className="text-[#E6B34B] underline underline-offset-2 cursor-pointer"
             >
-              Ver política
+              {t.cookieLink}
             </button>
             .
           </p>
@@ -671,13 +763,13 @@ export default function App() {
               onClick={() => updateCookieConsent('essential')}
               className="px-3 py-2 rounded-xl text-xs font-semibold text-white bg-[#182336] border border-white/15 hover:border-white/30 transition-colors min-h-[40px] cursor-pointer"
             >
-              Apenas essenciais
+              {t.cookieEssential}
             </button>
             <button
               onClick={() => updateCookieConsent('accepted')}
               className="px-3 py-2 rounded-xl text-xs font-semibold text-[#0B111C] bg-[#E6B34B] hover:bg-[#F0C466] transition-colors min-h-[40px] cursor-pointer"
             >
-              Aceitar anúncios
+              {t.cookieAccept}
             </button>
           </div>
         </div>
@@ -698,7 +790,7 @@ export default function App() {
             cookieConsent === 'unset' ? 'bottom-48 md:bottom-4' : 'bottom-16 md:bottom-4'
           }`}
         >
-          Modo offline · exibindo dados salvos
+          {t.offlineBanner}
         </div>
       )}
     </div>

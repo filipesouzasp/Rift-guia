@@ -1,5 +1,6 @@
 import { Shield, X } from 'lucide-react';
 import { SITE_CONTACT } from '../data/monetization';
+import { useAppSettings } from '../contexts/AppSettingsContext';
 
 export type CookieConsent = 'unset' | 'essential' | 'accepted';
 
@@ -16,14 +17,15 @@ export function PrivacyPolicyModal({
   cookieConsent,
   onChangeConsent,
 }: PrivacyPolicyModalProps) {
+  const { t } = useAppSettings();
   if (!open) return null;
 
   const consentLabel =
     cookieConsent === 'accepted'
-      ? 'Anúncios e cookies permitidos'
+      ? t.privChoiceAccepted
       : cookieConsent === 'essential'
-      ? 'Apenas essenciais (anúncios bloqueados)'
-      : 'Ainda não definida';
+      ? t.privChoiceEssential
+      : t.privChoiceUnset;
 
   return (
     <div
@@ -41,16 +43,16 @@ export function PrivacyPolicyModal({
                 id="privacy-modal-title"
                 className="font-display text-lg font-bold text-white"
               >
-                Política de Privacidade e Aviso Legal
+                {t.privTitle}
               </h2>
               <p className="text-xs text-slate-400">
-                Atualizado em {SITE_CONTACT.lastUpdated}
+                {t.privUpdated(SITE_CONTACT.lastUpdated)}
               </p>
             </div>
           </div>
           <button
             onClick={onClose}
-            aria-label="Fechar"
+            aria-label={t.closeLabel}
             className="p-2 rounded-lg text-slate-400 hover:text-white hover:bg-white/[0.05] cursor-pointer"
           >
             <X className="w-4 h-4" />
@@ -60,10 +62,10 @@ export function PrivacyPolicyModal({
         <div className="p-5 sm:p-6 overflow-y-auto space-y-5 text-sm text-slate-300 leading-relaxed">
           <section className="space-y-1.5">
             <h3 className="font-display font-semibold text-white">
-              1. Dados salvos no seu dispositivo
+              1. Dados salvos e aba Comunidade
             </h3>
             <p>
-              O <strong>RiftGuia</strong> não exige cadastro, não coleta senhas e não mantém banco de dados com seus dados pessoais. Suas preferências (como campeões salvos nos <strong>Favoritos</strong> e sua escolha de cookies) ficam apenas no navegador do seu aparelho (<code>localStorage</code>) e podem ser apagadas a qualquer momento.
+              Para consultar guias, builds, counters, patch notes e modos de jogo, o <strong>RiftGuia</strong> não exige cadastro — seus <strong>Favoritos</strong> e preferências ficam apenas no navegador do seu aparelho (<code>localStorage</code>). Se você optar por entrar com Google na aba <strong>Comunidade</strong> para postar ou curtir builds, armazenamos apenas seu identificador de conta, o apelido público escolhido e o conteúdo das builds enviadas no Firebase Firestore. <strong>Seu e-mail nunca é exibido publicamente</strong> nem salvo nas builds.
             </p>
           </section>
 
@@ -94,7 +96,7 @@ export function PrivacyPolicyModal({
             </p>
             <div className="rounded-xl bg-[#0E1624] border border-white/[0.08] p-3.5 mt-2 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
               <div className="text-xs">
-                <div className="text-slate-400">Sua escolha atual:</div>
+                <div className="text-slate-400">{t.privCurrentChoice}</div>
                 <div className="text-white font-medium">{consentLabel}</div>
               </div>
               <div className="flex items-center gap-2">
@@ -106,7 +108,7 @@ export function PrivacyPolicyModal({
                       : 'border-white/10 text-slate-300 hover:text-white'
                   }`}
                 >
-                  Apenas essenciais
+                  {t.cookieEssential}
                 </button>
                 <button
                   onClick={() => onChangeConsent('accepted')}
@@ -116,7 +118,7 @@ export function PrivacyPolicyModal({
                       : 'border-white/10 text-slate-300 hover:text-white'
                   }`}
                 >
-                  Aceitar anúncios
+                  {t.cookieAccept}
                 </button>
               </div>
             </div>
@@ -127,7 +129,7 @@ export function PrivacyPolicyModal({
               4. Seus direitos pela LGPD (Lei nº 13.709/2018)
             </h3>
             <p>
-              Você tem direito de confirmar, acessar, corrigir ou excluir dados, bem como revogar o consentimento de cookies a qualquer momento pelos botões acima. Como não armazenamos dados pessoais em servidor próprio, basta também limpar os dados do site no navegador para apagar tudo imediatamente.
+              Você tem direito de confirmar, acessar, corrigir ou excluir seus dados e builds publicadas a qualquer momento (inclusive diretamente pelos botões <strong>Editar</strong> e <strong>Excluir</strong> na aba Comunidade), bem como revogar o consentimento de cookies acima. Para apagar favoritos e preferências locais, basta limpar os dados do site no navegador.
             </p>
           </section>
 
@@ -180,7 +182,7 @@ export function PrivacyPolicyModal({
             onClick={onClose}
             className="px-5 py-2.5 rounded-xl bg-[#E6B34B] text-[#0B111C] text-sm font-semibold hover:bg-[#F0C466] transition-colors cursor-pointer"
           >
-            Fechar
+            {t.privClose}
           </button>
         </div>
       </div>

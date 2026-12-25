@@ -12,8 +12,16 @@ import {
   Smartphone,
 } from 'lucide-react';
 import { ChampionGuide, ItemInfo } from '../data/types';
-import { ITEMS, LANE_LABELS, RUNES, SPELLS } from '../data/itemsAndRunes';
+import { ITEMS, RUNES, SPELLS } from '../data/itemsAndRunes';
 import { CHAMPION_BY_ID, CHAMPION_BY_NAME } from '../data/champions';
+import { useAppSettings } from '../contexts/AppSettingsContext';
+import {
+  getDamageTypeLabel,
+  getDifficultyLabel,
+  getLaneLabel,
+  getPhaseLabel,
+  getRuneTreeLabel,
+} from '../i18n/translations';
 import {
   ChampionArtwork,
   ItemIcon,
@@ -42,6 +50,8 @@ export function ChampionDetailView({
   onSelectChampion,
   onOpenMiniGuide,
 }: ChampionDetailViewProps) {
+  const { lang, t } = useAppSettings();
+  const locale = lang === 'en' ? 'en-US' : 'pt-BR';
   const [activeTab, setActiveTab] = useState<DetailTab>('build');
   const [selectedItem, setSelectedItem] = useState<ItemInfo | null>(
     ITEMS[champion.coreItems[0]] || null
@@ -71,7 +81,7 @@ export function ChampionDetailView({
           className="inline-flex items-center gap-2 text-sm font-medium text-slate-300 hover:text-white transition-colors min-h-[44px] pr-3 cursor-pointer"
         >
           <ArrowLeft className="w-4 h-4" />
-          Voltar para campeões
+          {t.backToChampions}
         </button>
 
         <div className="flex items-center gap-2 shrink-0">
@@ -80,7 +90,7 @@ export function ChampionDetailView({
             className="inline-flex items-center gap-2 px-4 py-2 rounded-xl text-sm font-medium bg-[#121B2B] border border-white/10 text-slate-200 hover:border-[#E6B34B]/50 hover:text-white transition-colors min-h-[44px] cursor-pointer whitespace-nowrap shrink-0"
           >
             <Smartphone className="w-4 h-4 text-[#E6B34B]" />
-            Mini Guia
+            {t.miniGuide}
           </button>
 
           <button
@@ -93,7 +103,7 @@ export function ChampionDetailView({
           >
             <Heart className={`w-4 h-4 ${isFavorite ? 'fill-[#F5C45E]' : ''}`} />
             <span className="hidden sm:inline">
-              {isFavorite ? 'Salvo nos favoritos' : 'Salvar campeão'}
+              {isFavorite ? t.savedFavorite : t.saveChampion}
             </span>
           </button>
         </div>
@@ -122,14 +132,14 @@ export function ChampionDetailView({
             <div className="flex flex-wrap items-center gap-x-3 gap-y-1 text-sm text-slate-300 mb-4">
               <span className="inline-flex items-center gap-1.5 font-medium text-[#E6B34B]">
                 <LaneIcon lane={champion.lane} className="w-4 h-4" />
-                {LANE_LABELS[champion.lane].label}
+                {getLaneLabel(champion.lane, lang).label}
               </span>
               <span aria-hidden="true" className="text-slate-600">·</span>
               <span>{champion.roleClass}</span>
               <span aria-hidden="true" className="text-slate-600">·</span>
-              <span>Dano {champion.damageType}</span>
+              <span>{t.damageLabel(getDamageTypeLabel(champion.damageType, lang))}</span>
               <span aria-hidden="true" className="text-slate-600">·</span>
-              <span>Dificuldade: {champion.difficulty}</span>
+              <span>{t.difficultyLabel(getDifficultyLabel(champion.difficulty, lang))}</span>
             </div>
 
             <p className="text-slate-300 text-sm sm:text-base leading-relaxed max-w-2xl mb-5">
@@ -138,30 +148,30 @@ export function ChampionDetailView({
 
             <div className="flex flex-wrap items-center gap-6 sm:gap-10 pt-4 border-t border-white/[0.07]">
               <div>
-                <div className="text-xs text-slate-400 mb-0.5">Taxa de vitória</div>
+                <div className="text-xs text-slate-400 mb-0.5">{t.winRateLabel}</div>
                 <div className="font-mono text-lg sm:text-xl font-semibold text-[#34D399] tabular-nums">
                   {champion.winRate.toFixed(1)}%
                 </div>
               </div>
               <div>
-                <div className="text-xs text-slate-400 mb-0.5">Popularidade</div>
+                <div className="text-xs text-slate-400 mb-0.5">{t.pickRateLabel}</div>
                 <div className="font-mono text-lg sm:text-xl font-semibold text-white tabular-nums">
                   {champion.pickRate.toFixed(1)}%
                 </div>
               </div>
               <div>
-                <div className="text-xs text-slate-400 mb-0.5">Banimento</div>
+                <div className="text-xs text-slate-400 mb-0.5">{t.banRateLabel}</div>
                 <div className="font-mono text-lg sm:text-xl font-semibold text-slate-300 tabular-nums">
                   {champion.banRate.toFixed(1)}%
                 </div>
               </div>
               <div className="hidden sm:block ml-auto text-right">
-                <div className="text-xs text-slate-400 mb-0.5">Meta Wild Rift · Estimativa</div>
+                <div className="text-xs text-slate-400 mb-0.5">{t.metaEstimateLabel}</div>
                 <div className="text-sm text-[#E6B34B] font-medium">{champion.patchNote}</div>
               </div>
             </div>
             <p className="text-[11px] text-slate-500 mt-2">
-              Percentuais de vitória, escolha e banimento são estimativas de referência editorial (não dados em tempo real da Riot).
+              {t.editorialEstimateNote}
             </p>
           </div>
         </div>
@@ -171,14 +181,14 @@ export function ChampionDetailView({
       <div
         className="flex gap-1 p-1 rounded-xl bg-[#121B2B] border border-white/[0.08] overflow-x-auto mb-6"
         role="tablist"
-        aria-label="Seções do guia"
+        aria-label={t.navAriaMain}
       >
         {(
           [
-            { id: 'build', label: 'Build e Runas', icon: Swords },
-            { id: 'matchups', label: 'Forte e Fraco Contra', icon: ShieldAlert },
-            { id: 'skills', label: 'Habilidades', icon: Sparkles },
-            { id: 'plan', label: 'Como Jogar', icon: Info },
+            { id: 'build', label: t.tabBuild, icon: Swords },
+            { id: 'matchups', label: t.tabMatchups, icon: ShieldAlert },
+            { id: 'skills', label: t.tabSkills, icon: Sparkles },
+            { id: 'plan', label: t.tabPlan, icon: Info },
           ] as const
         ).map((tab) => {
           const Icon = tab.icon;
@@ -210,10 +220,10 @@ export function ChampionDetailView({
             <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-2 mb-5">
               <div>
                 <h2 className="font-display text-xl font-semibold text-white">
-                  Build principal recomendada (em ordem)
+                  {t.coreBuildTitle}
                 </h2>
                 <p className="text-sm text-slate-400">
-                  Toque em qualquer item para ver quanto custa e por que usar.
+                  {t.coreBuildSubtitle}
                 </p>
               </div>
               <span className="text-xs font-mono text-slate-400 tabular-nums">Patch 7.3 · Wild Rift</span>
@@ -235,14 +245,14 @@ export function ChampionDetailView({
                     }`}
                   >
                     <span className="text-[11px] font-mono text-slate-400 tabular-nums">
-                      {index + 1}º item
+                      {t.itemOrder(index + 1)}
                     </span>
                     <ItemIcon item={item} size="lg" selected={isSelected} />
                     <span className="text-sm font-medium text-white leading-tight line-clamp-2">
                       {item.name}
                     </span>
                     <span className="text-xs font-mono text-[#E6B34B] tabular-nums">
-                      {item.cost.toLocaleString('pt-BR')} ouro
+                      {item.cost.toLocaleString(locale)} {t.goldSuffix}
                     </span>
                   </button>
                 );
@@ -262,7 +272,7 @@ export function ChampionDetailView({
                 >
                   <ItemIcon item={bootsItem} size="md" selected={selectedItem?.id === bootsItem.id} />
                   <div className="min-w-0 flex-1">
-                    <div className="text-xs text-slate-400">Botas recomendadas</div>
+                    <div className="text-xs text-slate-400">{t.recommendedBoots}</div>
                     <div className="text-sm font-semibold text-white truncate">{bootsItem.name}</div>
                     <div className="text-xs text-slate-400 truncate">{bootsItem.stats}</div>
                   </div>
@@ -284,7 +294,7 @@ export function ChampionDetailView({
                     selected={selectedItem?.id === enchantItem.id}
                   />
                   <div className="min-w-0 flex-1">
-                    <div className="text-xs text-[#E6B34B]">Encantamento da bota (Wild Rift)</div>
+                    <div className="text-xs text-[#E6B34B]">{t.bootEnchantment}</div>
                     <div className="text-sm font-semibold text-white truncate">{enchantItem.name}</div>
                     <div className="text-xs text-slate-400 truncate">{enchantItem.stats}</div>
                   </div>
@@ -302,13 +312,13 @@ export function ChampionDetailView({
                       {selectedItem.name}
                     </h3>
                     <span className="font-mono text-sm text-[#E6B34B] tabular-nums">
-                      {selectedItem.cost.toLocaleString('pt-BR')} de ouro
+                      {selectedItem.cost.toLocaleString(locale)} {t.goldOf}
                     </span>
                   </div>
                   <p className="text-xs text-slate-400 mb-2">{selectedItem.stats}</p>
                   <p className="text-sm text-slate-200 mb-1.5">{selectedItem.summary}</p>
                   <p className="text-sm text-[#34D399]">
-                    Quando comprar: <span className="text-slate-300">{selectedItem.whenToBuy}</span>
+                    {t.whenToBuy} <span className="text-slate-300">{selectedItem.whenToBuy}</span>
                   </p>
                 </div>
               </div>
@@ -319,10 +329,10 @@ export function ChampionDetailView({
           <div className="grid grid-cols-1 lg:grid-cols-3 gap-6">
             <section className="lg:col-span-2 rounded-2xl bg-[#121B2B] border border-white/[0.08] p-5 sm:p-6">
               <h2 className="font-display text-lg font-semibold text-white mb-1">
-                Itens situacionais (quando trocar?)
+                {t.situationalTitle}
               </h2>
               <p className="text-sm text-slate-400 mb-4">
-                Adapte sua build de acordo com o time adversário.
+                {t.situationalSubtitle}
               </p>
 
               <div className="divide-y divide-white/[0.06]">
@@ -349,7 +359,7 @@ export function ChampionDetailView({
 
             <section className="rounded-2xl bg-[#121B2B] border border-white/[0.08] p-5 sm:p-6">
               <h2 className="font-display text-lg font-semibold text-white mb-4">
-                Feitiços de invocador
+                {t.summonerSpellsTitle}
               </h2>
               <div className="space-y-4">
                 {champion.spells.map((spellId) => {
@@ -383,9 +393,9 @@ export function ChampionDetailView({
 
           {/* Runas completas */}
           <section className="rounded-2xl bg-[#121B2B] border border-white/[0.08] p-5 sm:p-6">
-            <h2 className="font-display text-xl font-semibold text-white mb-1">Runas do meta</h2>
+            <h2 className="font-display text-xl font-semibold text-white mb-1">{t.runesTitle}</h2>
             <p className="text-sm text-slate-400 mb-5">
-              1 runa chave principal, 3 runas da árvore primária e 1 secundária.
+              {t.runesSubtitle}
             </p>
 
             <div className="grid grid-cols-1 lg:grid-cols-5 gap-4">
@@ -399,7 +409,7 @@ export function ChampionDetailView({
                     isKeystone
                   />
                   <div>
-                    <div className="text-xs text-[#E6B34B] mb-0.5">Runa Chave</div>
+                    <div className="text-xs text-[#E6B34B] mb-0.5">{t.keystoneLabel}</div>
                     <div className="font-display text-base font-semibold text-white">
                       {keystone.name}
                     </div>
@@ -422,7 +432,9 @@ export function ChampionDetailView({
                     >
                       <RuneIcon name={rune.name} accent={rune.accent} image={rune.image} />
                       <div className="min-w-0">
-                        <div className="text-[11px] text-slate-400">{rune.tree}</div>
+                        <div className="text-[11px] text-slate-400">
+                          {getRuneTreeLabel(rune.tree, lang)}
+                        </div>
                         <div className="text-sm font-semibold text-white leading-tight">
                           {rune.name}
                         </div>
@@ -440,7 +452,7 @@ export function ChampionDetailView({
                     />
                     <div className="min-w-0">
                       <div className="text-[11px] text-slate-400">
-                        Secundária · {secondaryRune.tree}
+                        {t.secondaryRuneLabel} · {getRuneTreeLabel(secondaryRune.tree, lang)}
                       </div>
                       <div className="text-sm font-semibold text-white leading-tight">
                         {secondaryRune.name}
@@ -466,11 +478,11 @@ export function ChampionDetailView({
               <div className="flex items-center gap-2.5 mb-1">
                 <ShieldCheck className="w-5 h-5 text-[#34D399]" />
                 <h2 className="font-display text-xl font-semibold text-white">
-                  {champion.name} é forte contra
+                  {t.champStrongTitle(champion.name)}
                 </h2>
               </div>
               <p className="text-sm text-slate-400 mb-5">
-                Boas escolhas para vencer a rota ou ter vantagem nas lutas.
+                {t.champStrongSubtitle}
               </p>
 
               <div className="space-y-3">
@@ -506,7 +518,7 @@ export function ChampionDetailView({
                               {m.championName}
                             </div>
                             <div className="text-xs text-[#34D399]">
-                              Vantagem · {LANE_LABELS[m.lane].short}
+                              {t.advantageLabel} · {getLaneLabel(m.lane, lang).short}
                             </div>
                           </div>
                         </div>
@@ -516,13 +528,13 @@ export function ChampionDetailView({
                             onClick={() => onSelectChampion(linked)}
                             className="text-xs font-medium text-[#E6B34B] hover:text-[#F0C466] whitespace-nowrap shrink-0 min-h-[36px] px-2 cursor-pointer"
                           >
-                            Ver guia
+                            {t.seeGuide}
                           </button>
                         )}
                       </div>
                       <p className="text-sm text-slate-300 mb-1.5">{m.reason}</p>
                       <p className="text-xs text-slate-400">
-                        <span className="text-slate-200 font-medium">Dica:</span> {m.tip}
+                        <span className="text-slate-200 font-medium">{t.tipLabel}</span> {m.tip}
                       </p>
                     </div>
                   );
@@ -535,11 +547,11 @@ export function ChampionDetailView({
               <div className="flex items-center gap-2.5 mb-1">
                 <ShieldAlert className="w-5 h-5 text-[#FB7185]" />
                 <h2 className="font-display text-xl font-semibold text-white">
-                  {champion.name} é fraco contra
+                  {t.champWeakTitle(champion.name)}
                 </h2>
               </div>
               <p className="text-sm text-slate-400 mb-5">
-                Cuidado ao enfrentar estes campeões — veja como se proteger.
+                {t.champWeakSubtitle}
               </p>
 
               <div className="space-y-3">
@@ -575,7 +587,7 @@ export function ChampionDetailView({
                               {m.championName}
                             </div>
                             <div className="text-xs text-[#FB7185]">
-                              Desvantagem · {LANE_LABELS[m.lane].short}
+                              {t.disadvantageLabel} · {getLaneLabel(m.lane, lang).short}
                             </div>
                           </div>
                         </div>
@@ -585,13 +597,13 @@ export function ChampionDetailView({
                             onClick={() => onSelectChampion(linked)}
                             className="text-xs font-medium text-[#E6B34B] hover:text-[#F0C466] whitespace-nowrap shrink-0 min-h-[36px] px-2 cursor-pointer"
                           >
-                            Ver counter
+                            {t.seeCounter}
                           </button>
                         )}
                       </div>
                       <p className="text-sm text-slate-300 mb-1.5">{m.reason}</p>
                       <p className="text-xs text-slate-400">
-                        <span className="text-slate-200 font-medium">Como lidar:</span> {m.tip}
+                        <span className="text-slate-200 font-medium">{t.howToDealLabel}</span> {m.tip}
                       </p>
                     </div>
                   );
@@ -603,10 +615,10 @@ export function ChampionDetailView({
           {/* Sinergias de time */}
           <section className="rounded-2xl bg-[#121B2B] border border-white/[0.08] p-5 sm:p-6">
             <h3 className="font-display text-lg font-semibold text-white mb-1">
-              Combina muito bem com
+              {t.synergyTitle}
             </h3>
             <p className="text-sm text-slate-400 mb-4">
-              Aliados que deixam {champion.name} ainda mais forte na partida.
+              {t.synergySubtitle(champion.name)}
             </p>
             <div className="flex flex-wrap gap-3">
               {champion.synergies.map((name) => {
@@ -645,10 +657,10 @@ export function ChampionDetailView({
       {activeTab === 'skills' && (
         <section className="rounded-2xl bg-[#121B2B] border border-white/[0.08] p-5 sm:p-6">
           <h2 className="font-display text-xl font-semibold text-white mb-1">
-            Ordem para evoluir as habilidades
+            {t.skillsOrderTitle}
           </h2>
           <p className="text-sm text-slate-400 mb-5">
-            Sempre suba a Ultimate (R) nos níveis 5, 9 e 13. Para as outras 3 habilidades, siga esta ordem:
+            {t.skillsOrderSubtitle}
           </p>
 
           <div className="flex flex-wrap items-center gap-3 mb-7 p-4 rounded-xl bg-[#0E1624] border border-white/[0.06]">
@@ -687,8 +699,8 @@ export function ChampionDetailView({
                     <h3 className="text-base font-semibold text-white">{skill.name}</h3>
                     <span className="text-xs text-slate-400">
                       {skill.key === 'R'
-                        ? 'Ultimate (níveis 5, 9, 13)'
-                        : `${skill.priority}ª prioridade`}
+                        ? t.ultimateNote
+                        : t.priorityOrdinal(skill.priority)}
                     </span>
                   </div>
                   <p className="text-sm text-slate-300 leading-relaxed">{skill.description}</p>
@@ -704,10 +716,10 @@ export function ChampionDetailView({
         <div className="space-y-6">
           <section className="rounded-2xl bg-[#121B2B] border border-white/[0.08] p-5 sm:p-6">
             <h2 className="font-display text-xl font-semibold text-white mb-1">
-              Como jogar com {champion.name} em 3 passos
+              {t.gamePlanTitle(champion.name)}
             </h2>
             <p className="text-sm text-slate-400 mb-6">
-              Resumo rápido para você saber exatamente o que fazer em cada momento da partida.
+              {t.gamePlanSubtitle}
             </p>
 
             <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
@@ -718,7 +730,7 @@ export function ChampionDetailView({
                 >
                   <div className="flex items-center justify-between text-xs text-slate-400 font-mono tabular-nums">
                     <span className="text-[#E6B34B] font-semibold">
-                      0{idx + 1}. {step.phase}
+                      0{idx + 1}. {getPhaseLabel(step.phase, lang)}
                     </span>
                     <span>{step.timeRange}</span>
                   </div>
@@ -732,7 +744,7 @@ export function ChampionDetailView({
           <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
             <section className="rounded-2xl bg-[#121B2B] border border-white/[0.08] p-5 sm:p-6">
               <h3 className="font-display text-lg font-semibold text-[#34D399] mb-4">
-                Pontos fortes
+                {t.strengthsTitle}
               </h3>
               <ul className="space-y-3">
                 {champion.strengths.map((item) => (
@@ -746,7 +758,7 @@ export function ChampionDetailView({
 
             <section className="rounded-2xl bg-[#121B2B] border border-white/[0.08] p-5 sm:p-6">
               <h3 className="font-display text-lg font-semibold text-[#FB7185] mb-4">
-                Pontos fracos
+                {t.weaknessesTitle}
               </h3>
               <ul className="space-y-3">
                 {champion.weaknesses.map((item) => (

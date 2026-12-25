@@ -350,12 +350,12 @@ export const ITEMS: Record<string, ItemInfo> = {
   },
   promessa_protetor: {
     id: 'promessa_protetor',
-    name: 'Promessa do Protetor',
+    name: 'Juramento do Cavaleiro',
     cost: 2600,
     category: 'suporte',
     glyph: 'heart',
     stats: '+350 Vida · +40 Armadura · +10 Aceleração',
-    summary: 'Dá um escudo e velocidade de movimento para você e o aliado mais próximo quando tomam dano.',
+    summary: 'Vincula-se a um aliado para absorver parte do dano recebido por ele e ganhar cura (substituiu Promessa do Protetor no 7.1).',
     whenToBuy: 'Indispensável para proteger seu atirador contra assassinos.',
   },
   turibulo_ardente: {

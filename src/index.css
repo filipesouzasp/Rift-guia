@@ -71,3 +71,196 @@
     scroll-behavior: auto !important;
   }
 }
+
+/* =========================================================
+   TEMA CLARO (opcional por sessão — sempre inicia no escuro)
+   ========================================================= */
+html[data-theme="light"] {
+  --color-canvas: #f4f6fa;
+  --color-surface: #ffffff;
+  --color-surface-elevated: #e8eef6;
+  --color-border-subtle: rgba(15, 23, 42, 0.1);
+  background-color: #f4f6fa;
+  color: #0f172a;
+}
+
+/* Superfícies principais e secundárias */
+html[data-theme="light"] .bg-\[\#0B111C\],
+html[data-theme="light"] .bg-\[\#0B111C\]\/95,
+html[data-theme="light"] .bg-\[\#0B111C\]\/90 {
+  background-color: #f4f6fa !important;
+}
+
+html[data-theme="light"] header.bg-\[\#0B111C\]\/90,
+html[data-theme="light"] nav.bg-\[\#0B111C\]\/95 {
+  background-color: rgba(255, 255, 255, 0.94) !important;
+}
+
+html[data-theme="light"] .bg-\[\#0B111C\]\/75 {
+  background-color: rgba(255, 255, 255, 0.9) !important;
+}
+
+html[data-theme="light"] .bg-\[\#121B2B\],
+html[data-theme="light"] .bg-\[\#121B2B\]\/95,
+html[data-theme="light"] .bg-\[\#121B2B\]\/80 {
+  background-color: #ffffff !important;
+}
+
+html[data-theme="light"] .bg-\[\#0E1624\] {
+  background-color: #f1f5f9 !important;
+}
+
+html[data-theme="light"] .bg-\[\#182336\] {
+  background-color: #e2e8f0 !important;
+}
+
+/* Tipografia de alto contraste */
+html[data-theme="light"] .text-\[\#EEF2F7\],
+html[data-theme="light"] .text-white {
+  color: #0f172a !important;
+}
+
+html[data-theme="light"] .text-slate-200 {
+  color: #1e293b !important;
+}
+
+html[data-theme="light"] .text-slate-300 {
+  color: #334155 !important;
+}
+
+html[data-theme="light"] .text-slate-400 {
+  color: #475569 !important;
+}
+
+html[data-theme="light"] .text-slate-500 {
+  color: #64748b !important;
+}
+
+html[data-theme="light"] .text-slate-600 {
+  color: #94a3b8 !important;
+}
+
+/* Dourado com alto contraste sobre fundo claro */
+html[data-theme="light"] .text-\[\#E6B34B\],
+html[data-theme="light"] .text-\[\#F5C45E\] {
+  color: #a16207 !important;
+}
+
+html[data-theme="light"] .hover\:text-\[\#E6B34B\]:hover,
+html[data-theme="light"] .hover\:text-\[\#F0C466\]:hover {
+  color: #854d0e !important;
+}
+
+/* Verde / vermelho mais escuros para boa legibilidade em branco */
+html[data-theme="light"] .text-\[\#34D399\] {
+  color: #047857 !important;
+}
+
+html[data-theme="light"] .text-\[\#FB7185\] {
+  color: #be123c !important;
+}
+
+html[data-theme="light"] .text-\[\#60A5FA\] {
+  color: #1d4ed8 !important;
+}
+
+/* Botões dourados mantêm texto escuro */
+html[data-theme="light"] .bg-\[\#E6B34B\] {
+  color: #0b111c !important;
+}
+
+html[data-theme="light"] .bg-\[\#E6B34B\] .text-\[\#0B111C\],
+html[data-theme="light"] .text-\[\#0B111C\] {
+  color: #0b111c !important;
+}
+
+/* Bordas sutis em fundo claro */
+html[data-theme="light"] .border-white\/\[0\.06\],
+html[data-theme="light"] .border-white\/\[0\.07\],
+html[data-theme="light"] .border-white\/\[0\.08\] {
+  border-color: rgba(15, 23, 42, 0.1) !important;
+}
+
+html[data-theme="light"] .border-white\/10,
+html[data-theme="light"] .border-white\/12,
+html[data-theme="light"] .border-white\/15 {
+  border-color: rgba(15, 23, 42, 0.15) !important;
+}
+
+html[data-theme="light"] .divide-white\/\[0\.06\] > :not(:first-child) {
+  border-color: rgba(15, 23, 42, 0.08) !important;
+}
+
+html[data-theme="light"] .hover\:bg-white\/\[0\.02\]:hover,
+html[data-theme="light"] .hover\:bg-white\/\[0\.04\]:hover,
+html[data-theme="light"] .hover\:bg-white\/\[0\.05\]:hover {
+  background-color: rgba(15, 23, 42, 0.04) !important;
+}
+
+html[data-theme="light"] .hover\:text-white:hover {
+  color: #0f172a !important;
+}
+
+html[data-theme="light"] .hover\:border-white\/20:hover,
+html[data-theme="light"] .hover\:border-white\/25:hover,
+html[data-theme="light"] .hover\:border-white\/30:hover {
+  border-color: rgba(15, 23, 42, 0.25) !important;
+}
+
+/* Sombra leve em cartões no tema claro */
+html[data-theme="light"] article.rounded-2xl,
+html[data-theme="light"] section.rounded-2xl {
+  box-shadow: 0 1px 2px rgba(15, 23, 42, 0.04), 0 4px 14px rgba(15, 23, 42, 0.04);
+}
+
+/* Placeholder claro em inputs e textareas */
+html[data-theme="light"] input::placeholder,
+html[data-theme="light"] textarea::placeholder {
+  color: #64748b !important;
+}
+
+/* Preserva texto branco e legibilidade sobre o banner ilustrado escuro */
+html[data-theme="light"] .keep-dark-hero {
+  background-color: #0b111c !important;
+  color: #eef2f7 !important;
+}
+
+html[data-theme="light"] .keep-dark-hero .text-white {
+  color: #ffffff !important;
+}
+
+html[data-theme="light"] .keep-dark-hero .text-slate-300 {
+  color: #cbd5e1 !important;
+}
+
+html[data-theme="light"] .keep-dark-hero .text-slate-400 {
+  color: #94a3b8 !important;
+}
+
+html[data-theme="light"] .keep-dark-hero .text-\[\#E6B34B\] {
+  color: #e6b34b !important;
+}
+
+html[data-theme="light"] .keep-dark-hero input.bg-\[\#121B2B\]\/95 {
+  background-color: rgba(255, 255, 255, 0.96) !important;
+  color: #0f172a !important;
+  border-color: rgba(255, 255, 255, 0.35) !important;
+}
+
+html[data-theme="light"] .keep-dark-hero input::placeholder {
+  color: #64748b !important;
+}
+
+/* Scrollbar no tema claro */
+html[data-theme="light"] ::-webkit-scrollbar-track {
+  background: #f4f6fa;
+}
+
+html[data-theme="light"] ::-webkit-scrollbar-thumb {
+  background: #cbd5e1;
+}
+
+html[data-theme="light"] ::-webkit-scrollbar-thumb:hover {
+  background: #94a3b8;
+}
+

@@ -10,8 +10,10 @@ import {
   X,
 } from 'lucide-react';
 import { ChampionGuide } from '../data/types';
-import { ITEMS, LANE_LABELS, RUNES, SPELLS } from '../data/itemsAndRunes';
+import { ITEMS, RUNES, SPELLS } from '../data/itemsAndRunes';
 import { CHAMPION_BY_ID, CHAMPION_BY_NAME } from '../data/champions';
+import { useAppSettings } from '../contexts/AppSettingsContext';
+import { getLaneLabel } from '../i18n/translations';
 import {
   ChampionArtwork,
   ItemIcon,
@@ -35,6 +37,7 @@ export function MiniGuideView({
   onChangeChampion,
   onExit,
 }: MiniGuideViewProps) {
+  const { lang, t } = useAppSettings();
   const [searchOpen, setSearchOpen] = useState(false);
   const [query, setQuery] = useState('');
   const [showFloatingTip, setShowFloatingTip] = useState(false);
@@ -85,18 +88,18 @@ export function MiniGuideView({
               </div>
               <div className="text-[11px] text-[#E6B34B] flex items-center gap-1">
                 <Search className="w-3 h-3" />
-                Trocar campeão · {LANE_LABELS[champion.lane].short}
+                {t.miniSwapChamp} · {getLaneLabel(champion.lane, lang).short}
               </div>
             </div>
           </button>
 
           <button
             onClick={onExit}
-            title="Voltar ao site completo"
+            title={t.miniExit}
             className="inline-flex items-center gap-1 px-2.5 py-2 rounded-lg bg-[#121B2B] border border-white/10 text-xs font-medium text-slate-200 hover:text-white shrink-0 min-h-[38px] cursor-pointer"
           >
             <Maximize2 className="w-3.5 h-3.5" />
-            <span>Sair</span>
+            <span>{t.miniExit}</span>
           </button>
         </header>
 
@@ -110,7 +113,7 @@ export function MiniGuideView({
                 autoFocus
                 value={query}
                 onChange={(e) => setQuery(e.target.value)}
-                placeholder="Buscar campeão rápido..."
+                placeholder={t.miniSearchPlaceholder}
                 className="w-full h-9 pl-8 pr-8 rounded-lg bg-[#0B111C] border border-white/10 text-xs text-white placeholder:text-slate-500 focus:border-[#E6B34B] outline-none"
               />
               {query && (
@@ -153,7 +156,7 @@ export function MiniGuideView({
         <section className="rounded-xl bg-[#121B2B] border border-white/[0.08] p-2.5">
           <div className="flex items-center justify-between mb-2">
             <span className="text-[11px] font-semibold text-slate-300">
-              Build em ordem (1º ao 5º)
+              {t.miniBuildOrder}
             </span>
             <span className="text-[10px] font-mono text-[#E6B34B]">Patch 7.3</span>
           </div>
@@ -188,7 +191,7 @@ export function MiniGuideView({
             <div className="rounded-xl bg-[#121B2B] border border-white/[0.08] p-2 flex items-center gap-2 min-w-0">
               <ItemIcon item={boots} size="sm" />
               <div className="min-w-0">
-                <div className="text-[10px] text-slate-400">Bota</div>
+                <div className="text-[10px] text-slate-400">{t.miniBoot}</div>
                 <div className="text-[11px] font-semibold text-white leading-tight line-clamp-2">
                   {boots.name}
                 </div>
@@ -199,7 +202,7 @@ export function MiniGuideView({
             <div className="rounded-xl bg-[#121B2B] border border-[#E6B34B]/25 p-2 flex items-center gap-2 min-w-0">
               <ItemIcon item={enchant} size="sm" />
               <div className="min-w-0">
-                <div className="text-[10px] text-[#E6B34B]">Encantamento</div>
+                <div className="text-[10px] text-[#E6B34B]">{t.miniEnchant}</div>
                 <div className="text-[11px] font-semibold text-white leading-tight line-clamp-2">
                   {enchant.name}
                 </div>
@@ -215,7 +218,7 @@ export function MiniGuideView({
               <RuneIcon name={keystone.name} accent={keystone.accent} image={keystone.image} />
             )}
             <div className="min-w-0">
-              <div className="text-[10px] text-slate-400">Runa chave</div>
+              <div className="text-[10px] text-slate-400">{t.miniKeystone}</div>
               <div className="text-[11px] font-semibold text-white leading-tight line-clamp-2">
                 {keystone?.name}
               </div>
@@ -240,7 +243,7 @@ export function MiniGuideView({
               })}
             </div>
             <div className="text-right">
-              <div className="text-[10px] text-slate-400">Upar</div>
+              <div className="text-[10px] text-slate-400">{t.miniMaxOrder}</div>
               <div className="font-mono text-xs font-bold text-[#E6B34B] whitespace-nowrap">
                 {skillOrder.join('→')}
               </div>
@@ -253,7 +256,7 @@ export function MiniGuideView({
           <div className="rounded-xl bg-[#121B2B] border border-[#34D399]/25 p-2.5">
             <div className="flex items-center gap-1 text-[11px] font-semibold text-[#34D399] mb-2">
               <ShieldCheck className="w-3.5 h-3.5" />
-              Forte contra
+              {t.strongAgainst}
             </div>
             <div className="space-y-1.5">
               {champion.matchups.strongAgainst.slice(0, 3).map((m) => {
@@ -279,7 +282,7 @@ export function MiniGuideView({
           <div className="rounded-xl bg-[#121B2B] border border-[#FB7185]/25 p-2.5">
             <div className="flex items-center gap-1 text-[11px] font-semibold text-[#FB7185] mb-2">
               <ShieldAlert className="w-3.5 h-3.5" />
-              Fraco contra
+              {t.weakAgainst}
             </div>
             <div className="space-y-1.5">
               {champion.matchups.weakAgainst.slice(0, 3).map((m) => {
@@ -311,7 +314,7 @@ export function MiniGuideView({
           >
             <span className="inline-flex items-center gap-2">
               <Smartphone className="w-3.5 h-3.5 text-[#E6B34B]" />
-              Como deixar em janelinha por cima do jogo
+              {t.miniFloatingTitle}
             </span>
             {showFloatingTip ? (
               <ChevronUp className="w-4 h-4 text-slate-400" />
@@ -321,12 +324,8 @@ export function MiniGuideView({
           </button>
           {showFloatingTip && (
             <div className="px-3 pb-3 text-[11px] text-slate-300 leading-relaxed space-y-1.5 border-t border-white/[0.06] pt-2">
-              <p>
-                <strong>Android (Samsung, Xiaomi, Motorola):</strong> abra o Wild Rift, puxe a lista de apps recentes, toque no ícone do <strong>RiftGuia</strong> e escolha <strong>Abrir em exibição pop-up / Janela flutuante</strong>.
-              </p>
-              <p className="text-slate-400">
-                Assim este Mini Guia fica bem pequeno no canto da tela enquanto você joga!
-              </p>
+              <p>{t.miniFloatingBody}</p>
+              <p className="text-slate-400">{t.miniFloatingNote}</p>
             </div>
           )}
         </div>

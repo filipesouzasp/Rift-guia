@@ -1,17 +1,11 @@
 import { useState } from 'react';
 import { ChampionGuide, Lane, Tier } from '../data/types';
-import { LANE_LABELS } from '../data/itemsAndRunes';
+import { useAppSettings } from '../contexts/AppSettingsContext';
+import { getLaneLabel, getTierDescription } from '../i18n/translations';
 import { ChampionArtwork, LaneIcon, TierMark } from './IllustratedArt';
 
 const TIERS: Tier[] = ['S+', 'S', 'A', 'B'];
 const LANES: ('todas' | Lane)[] = ['todas', 'barao', 'selva', 'meio', 'dragao', 'suporte'];
-
-const TIER_DESC: Record<Tier, string> = {
-  'S+': 'Os mais fortes do meta atual — ótimos para subir de elo.',
-  S: 'Excelentes e muito consistentes em quase qualquer partida.',
-  A: 'Boas escolhas de conforto ou para situações específicas.',
-  B: 'Funcionam bem na mão de quem domina o campeão.',
-};
 
 interface TierListViewProps {
   champions: ChampionGuide[];
@@ -19,6 +13,7 @@ interface TierListViewProps {
 }
 
 export function TierListView({ champions, onSelectChampion }: TierListViewProps) {
+  const { lang, t } = useAppSettings();
   const [selectedLane, setSelectedLane] = useState<'todas' | Lane>('todas');
 
   const filtered =
@@ -32,13 +27,13 @@ export function TierListView({ champions, onSelectChampion }: TierListViewProps)
     <div className="max-w-6xl mx-auto px-4 sm:px-6 py-8 pb-28 md:pb-16">
       <div className="mb-8">
         <div className="text-xs font-mono text-[#E6B34B] mb-2 tabular-nums">
-          Meta Wild Rift · Patch 7.3
+          {t.tierMetaEyebrow}
         </div>
         <h1 className="font-display text-3xl sm:text-4xl font-bold text-white tracking-tight text-balance mb-2">
-          Tier List do Meta
+          {t.tierListTitle}
         </h1>
         <p className="text-slate-400 text-sm sm:text-base max-w-2xl">
-          Classificação simples dos campeões mais fortes em cada rota. Toque em qualquer campeão para abrir a build completa.
+          {t.tierListSubtitle}
         </p>
       </div>
 
@@ -57,7 +52,7 @@ export function TierListView({ champions, onSelectChampion }: TierListViewProps)
               }`}
             >
               {lane !== 'todas' && <LaneIcon lane={lane} className="w-4 h-4" />}
-              {lane === 'todas' ? 'Todas as rotas' : LANE_LABELS[lane].short}
+              {lane === 'todas' ? t.allLanes : getLaneLabel(lane, lang).short}
             </button>
           );
         })}
@@ -80,7 +75,7 @@ export function TierListView({ champions, onSelectChampion }: TierListViewProps)
               <div className="md:w-52 shrink-0 flex md:flex-col items-center md:items-start gap-3">
                 <TierMark tier={tier} size="lg" />
                 <p className="text-xs sm:text-sm text-slate-400 leading-snug">
-                  {TIER_DESC[tier]}
+                  {getTierDescription(tier, lang)}
                 </p>
               </div>
 
@@ -104,7 +99,7 @@ export function TierListView({ champions, onSelectChampion }: TierListViewProps)
                       </div>
                       <div className="text-xs text-slate-400 flex items-center gap-1.5">
                         <LaneIcon lane={champ.lane} className="w-3.5 h-3.5 text-[#E6B34B]" />
-                        <span>{LANE_LABELS[champ.lane].short}</span>
+                        <span>{getLaneLabel(champ.lane, lang).short}</span>
                         <span aria-hidden="true">·</span>
                         <span className="font-mono text-[#34D399] tabular-nums">
                           {champ.winRate.toFixed(1)}%

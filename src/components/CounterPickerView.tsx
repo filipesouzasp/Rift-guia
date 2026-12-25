@@ -1,8 +1,9 @@
 import { useMemo, useState } from 'react';
 import { ShieldAlert, ShieldCheck, ArrowRight, Search, X } from 'lucide-react';
 import { ChampionGuide } from '../data/types';
-import { LANE_LABELS } from '../data/itemsAndRunes';
 import { CHAMPION_BY_ID, CHAMPION_BY_NAME } from '../data/champions';
+import { useAppSettings } from '../contexts/AppSettingsContext';
+import { getLaneLabel } from '../i18n/translations';
 import { ChampionArtwork, LaneIcon, TierMark } from './IllustratedArt';
 
 interface CounterPickerViewProps {
@@ -14,6 +15,7 @@ export function CounterPickerView({
   champions,
   onSelectChampion,
 }: CounterPickerViewProps) {
+  const { lang, t } = useAppSettings();
   const [selectedId, setSelectedId] = useState<string>('garen');
   const [searchQuery, setSearchQuery] = useState('');
   const [showAll, setShowAll] = useState(false);
@@ -22,16 +24,19 @@ export function CounterPickerView({
 
   const matchingChampions = useMemo(() => {
     const q = searchQuery.trim().toLowerCase();
-    const sorted = [...champions].sort((a, b) => a.name.localeCompare(b.name, 'pt-BR'));
+    const sorted = [...champions].sort((a, b) =>
+      a.name.localeCompare(b.name, lang === 'en' ? 'en' : 'pt-BR')
+    );
     if (q) {
       return sorted.filter(
         (c) =>
           c.name.toLowerCase().includes(q) ||
-          LANE_LABELS[c.lane].short.toLowerCase().includes(q)
+          getLaneLabel(c.lane, 'pt').short.toLowerCase().includes(q) ||
+          getLaneLabel(c.lane, 'en').short.toLowerCase().includes(q)
       );
     }
     return showAll ? sorted : sorted.slice(0, 24);
-  }, [champions, searchQuery, showAll]);
+  }, [champions, searchQuery, showAll, lang]);
 
   const resolveMatchupChamp = (name: string, id?: string) =>
     (id && CHAMPION_BY_ID[id]) || CHAMPION_BY_NAME[name.toLowerCase()];
@@ -40,13 +45,13 @@ export function CounterPickerView({
     <div className="max-w-6xl mx-auto px-4 sm:px-6 py-8 pb-28 md:pb-16">
       <div className="mb-8">
         <div className="text-xs font-mono text-[#E6B34B] mb-2">
-          Guia rápido de escolhas · {champions.length} campeões
+          {t.countersEyebrow(champions.length)}
         </div>
         <h1 className="font-display text-3xl sm:text-4xl font-bold text-white tracking-tight text-balance mb-2">
-          Quem é forte contra quem?
+          {t.countersTitle}
         </h1>
         <p className="text-slate-400 text-sm sm:text-base max-w-2xl">
-          Busque ou selecione o campeão inimigo abaixo para ver quem tem vantagem contra ele e quem você deve evitar.
+          {t.countersSubtitle}
         </p>
       </div>
 
@@ -54,7 +59,7 @@ export function CounterPickerView({
       <div className="rounded-2xl bg-[#121B2B] border border-white/[0.08] p-4 sm:p-5 mb-8">
         <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 mb-4">
           <div className="text-xs text-slate-400">
-            Selecione o campeão que o adversário escolheu:
+            {t.countersSelectEnemy}
           </div>
           <div className="relative w-full sm:w-72">
             <Search className="w-4 h-4 text-slate-400 absolute left-3 top-1/2 -translate-y-1/2 pointer-events-none" />
@@ -62,13 +67,13 @@ export function CounterPickerView({
               type="text"
               value={searchQuery}
               onChange={(e) => setSearchQuery(e.target.value)}
-              placeholder="Buscar campeão (ex: Garen, Jinx)..."
+              placeholder={t.countersSearchPlaceholder}
               className="w-full h-10 pl-9 pr-9 rounded-xl bg-[#0E1624] border border-white/10 text-sm text-white placeholder:text-slate-500 focus:border-[#E6B34B] outline-none"
             />
             {searchQuery && (
               <button
                 onClick={() => setSearchQuery('')}
-                aria-label="Limpar busca"
+                aria-label={t.heroClearSearch}
                 className="absolute right-2 top-1/2 -translate-y-1/2 p-1 text-slate-400 hover:text-white cursor-pointer"
               >
                 <X className="w-3.5 h-3.5" />
@@ -115,9 +120,7 @@ export function CounterPickerView({
               onClick={() => setShowAll((prev) => !prev)}
               className="text-sm font-medium text-[#E6B34B] hover:text-[#F0C466] px-4 py-2 rounded-xl hover:bg-white/[0.04] transition-colors cursor-pointer"
             >
-              {showAll
-                ? 'Mostrar menos campeões'
-                : `Mostrar todos os ${champions.length} campeões`}
+              {showAll ? t.countersShowLess : t.countersShowAll(champions.length)}
             </button>
           </div>
         )}
@@ -136,7 +139,7 @@ export function CounterPickerView({
             </div>
             <div className="text-sm text-slate-400 flex items-center gap-2 mt-0.5">
               <LaneIcon lane={selected.lane} className="w-4 h-4 text-[#E6B34B]" />
-              <span>{LANE_LABELS[selected.lane].label}</span>
+              <span>{getLaneLabel(selected.lane, lang).label}</span>
               <span aria-hidden="true">·</span>
               <span>{selected.roleClass}</span>
             </div>
@@ -147,7 +150,7 @@ export function CounterPickerView({
           onClick={() => onSelectChampion(selected)}
           className="inline-flex items-center justify-center gap-2 px-4 py-2.5 rounded-xl bg-[#E6B34B] text-[#0B111C] text-sm font-semibold hover:bg-[#F0C466] transition-colors min-h-[44px] whitespace-nowrap shrink-0 cursor-pointer"
         >
-          Ver build de {selected.name}
+          {t.countersViewBuild(selected.name)}
           <ArrowRight className="w-4 h-4" />
         </button>
       </div>
@@ -158,11 +161,11 @@ export function CounterPickerView({
           <div className="flex items-center gap-2.5 mb-1">
             <ShieldCheck className="w-5 h-5 text-[#34D399]" />
             <h3 className="font-display text-xl font-semibold text-white">
-              Melhores escolhas contra {selected.name}
+              {t.countersBestTitle(selected.name)}
             </h3>
           </div>
           <p className="text-sm text-slate-400 mb-5">
-            Estes campeões têm vantagem direta contra {selected.name}.
+            {t.countersBestSubtitle(selected.name)}
           </p>
 
           <div className="space-y-3">
@@ -190,7 +193,7 @@ export function CounterPickerView({
                       <div>
                         <div className="font-semibold text-white text-base">{m.championName}</div>
                         <div className="text-xs text-[#34D399]">
-                          Counter de {selected.name} · {LANE_LABELS[m.lane].short}
+                          {t.countersCounterOf(selected.name)} · {getLaneLabel(m.lane, lang).short}
                         </div>
                       </div>
                     </div>
@@ -199,7 +202,7 @@ export function CounterPickerView({
                         onClick={() => onSelectChampion(linked)}
                         className="text-xs font-medium text-[#E6B34B] hover:text-[#F0C466] px-2 min-h-[36px] whitespace-nowrap cursor-pointer"
                       >
-                        Abrir build
+                        {t.openBuild}
                       </button>
                     )}
                   </div>
@@ -214,11 +217,11 @@ export function CounterPickerView({
           <div className="flex items-center gap-2.5 mb-1">
             <ShieldAlert className="w-5 h-5 text-[#FB7185]" />
             <h3 className="font-display text-xl font-semibold text-white">
-              Evite escolher contra {selected.name}
+              {t.countersAvoidTitle(selected.name)}
             </h3>
           </div>
           <p className="text-sm text-slate-400 mb-5">
-            {selected.name} costuma vencer facilmente estes campeões.
+            {t.countersAvoidSubtitle(selected.name)}
           </p>
 
           <div className="space-y-3">
@@ -246,7 +249,7 @@ export function CounterPickerView({
                       <div>
                         <div className="font-semibold text-white text-base">{m.championName}</div>
                         <div className="text-xs text-[#FB7185]">
-                          Desvantagem contra {selected.name} · {LANE_LABELS[m.lane].short}
+                          {t.countersDisadvantageVs(selected.name)} · {getLaneLabel(m.lane, lang).short}
                         </div>
                       </div>
                     </div>
@@ -255,7 +258,7 @@ export function CounterPickerView({
                         onClick={() => onSelectChampion(linked)}
                         className="text-xs font-medium text-[#E6B34B] hover:text-[#F0C466] px-2 min-h-[36px] whitespace-nowrap cursor-pointer"
                       >
-                        Ver guia
+                        {t.seeGuide}
                       </button>
                     )}
                   </div>

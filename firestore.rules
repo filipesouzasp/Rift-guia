@@ -1,0 +1,183 @@
+rules_version = '2';
+
+service cloud.firestore {
+  match /databases/{database}/documents {
+    // Global default-deny safety net
+    match /{document=**} {
+      allow read, write: if false;
+    }
+
+    // ---- Reusable Hardened Helpers ----
+    function isValidId(id) {
+      return id is string
+        && id.size() >= 1
+        && id.size() <= 128
+        && id.matches('^[a-zA-Z0-9_\\-]+$');
+    }
+
+    function incoming() {
+      return request.resource.data;
+    }
+
+    function existing() {
+      return resource.data;
+    }
+
+    function isSignedIn() {
+      return request.auth != null;
+    }
+
+    function isVerifiedUser() {
+      return isSignedIn() && request.auth.token.email_verified == true;
+    }
+
+    function isValidItemTuple(arr) {
+      return arr is list
+        && arr.size() == 5
+        && arr[0] is string && arr[0].size() >= 1 && arr[0].size() <= 64
+        && arr[1] is string && arr[1].size() >= 1 && arr[1].size() <= 64
+        && arr[2] is string && arr[2].size() >= 1 && arr[2].size() <= 64
+        && arr[3] is string && arr[3].size() >= 1 && arr[3].size() <= 64
+        && arr[4] is string && arr[4].size() >= 1 && arr[4].size() <= 64;
+    }
+
+    function isValidRuneTuple(arr) {
+      return arr is list
+        && arr.size() == 4
+        && arr[0] is string && arr[0].size() >= 1 && arr[0].size() <= 64
+        && arr[1] is string && arr[1].size() >= 1 && arr[1].size() <= 64
+        && arr[2] is string && arr[2].size() >= 1 && arr[2].size() <= 64
+        && arr[3] is string && arr[3].size() >= 1 && arr[3].size() <= 64;
+    }
+
+    function isValidMode(mode) {
+      return mode in ['normal', 'aram', 'aaa_aram', 'arena', 'rift_rumble', 'urf'];
+    }
+
+    function isValidCommunityBuild(data) {
+      return data.keys().hasAll([
+          'authorId', 'authorName', 'championId', 'mode', 'title',
+          'coreItems', 'boots', 'enchantment', 'keystone', 'runes',
+          'notes', 'visibility', 'likesCount', 'createdAt', 'updatedAt'
+        ])
+        && data.keys().hasOnly([
+          'authorId', 'authorName', 'championId', 'mode', 'title',
+          'coreItems', 'boots', 'enchantment', 'keystone', 'runes',
+          'notes', 'visibility', 'likesCount', 'createdAt', 'updatedAt'
+        ])
+        && isValidId(data.authorId)
+        && data.authorName is string && data.authorName.size() >= 1 && data.authorName.size() <= 40
+        && data.championId is string && data.championId.size() >= 1 && data.championId.size() <= 64
+        && data.championId.matches('^[a-z0-9_]+$')
+        && data.mode is string && isValidMode(data.mode)
+        && data.title is string && data.title.size() >= 3 && data.title.size() <= 60
+        && isValidItemTuple(data.coreItems)
+        && data.boots is string && data.boots.size() >= 1 && data.boots.size() <= 64
+        && data.enchantment is string && data.enchantment.size() >= 1 && data.enchantment.size() <= 64
+        && data.keystone is string && data.keystone.size() >= 1 && data.keystone.size() <= 64
+        && isValidRuneTuple(data.runes)
+        && data.notes is string && data.notes.size() <= 300
+        && data.visibility == 'public'
+        && data.likesCount is int && data.likesCount >= 0 && data.likesCount <= 1000000
+        && data.createdAt is timestamp
+        && data.updatedAt is timestamp;
+    }
+
+    function isValidBuildLike(data) {
+      return data.keys().hasAll(['userId', 'createdAt'])
+        && data.keys().hasOnly(['userId', 'createdAt'])
+        && isValidId(data.userId)
+        && data.createdAt is timestamp;
+    }
+
+    // ---- Community Builds Collection ----
+    match /communityBuilds/{buildId} {
+      allow get: if isValidId(buildId) && (
+        existing().visibility == 'public'
+        || (isSignedIn() && existing().authorId == request.auth.uid)
+      );
+
+      allow list: if existing().visibility == 'public'
+        || (isSignedIn() && existing().authorId == request.auth.uid);
+
+      allow create: if isVerifiedUser()
+        && isValidId(buildId)
+        && isValidCommunityBuild(incoming())
+        && incoming().authorId == request.auth.uid
+        && incoming().visibility == 'public'
+        && incoming().likesCount == 0
+        && incoming().createdAt == request.time
+        && incoming().updatedAt == request.time;
+
+      allow update: if isVerifiedUser()
+        && isValidId(buildId)
+        && isValidCommunityBuild(incoming())
+        && incoming().authorId == existing().authorId
+        && incoming().createdAt == existing().createdAt
+        && incoming().updatedAt == request.time
+        && (
+          // Action 1: Author edits their own build fields
+          (
+            existing().authorId == request.auth.uid
+            && incoming().likesCount == existing().likesCount
+            && incoming().diff(existing()).affectedKeys().hasOnly([
+              'authorName', 'championId', 'mode', 'title',
+              'coreItems', 'boots', 'enchantment', 'keystone',
+              'runes', 'notes', 'updatedAt'
+            ])
+          )
+          // Action 2: Atomic Like (+1) paired with creating /likes/{uid}
+          || (
+            incoming().likesCount == existing().likesCount + 1
+            && incoming().diff(existing()).affectedKeys().hasOnly(['likesCount', 'updatedAt'])
+            && !exists(/databases/$(database)/documents/communityBuilds/$(buildId)/likes/$(request.auth.uid))
+            && existsAfter(/databases/$(database)/documents/communityBuilds/$(buildId)/likes/$(request.auth.uid))
+          )
+          // Action 3: Atomic Unlike (-1) paired with deleting /likes/{uid}
+          || (
+            existing().likesCount > 0
+            && incoming().likesCount == existing().likesCount - 1
+            && incoming().diff(existing()).affectedKeys().hasOnly(['likesCount', 'updatedAt'])
+            && exists(/databases/$(database)/documents/communityBuilds/$(buildId)/likes/$(request.auth.uid))
+            && !existsAfter(/databases/$(database)/documents/communityBuilds/$(buildId)/likes/$(request.auth.uid))
+          )
+        );
+
+      allow delete: if isVerifiedUser()
+        && isValidId(buildId)
+        && existing().authorId == request.auth.uid;
+
+      // ---- Likes Subcollection (1 document per user per build) ----
+      match /likes/{userId} {
+        allow get: if isSignedIn()
+          && isValidId(buildId)
+          && isValidId(userId)
+          && userId == request.auth.uid;
+
+        allow list: if isSignedIn()
+          && existing().userId == request.auth.uid;
+
+        allow create: if isVerifiedUser()
+          && isValidId(buildId)
+          && isValidId(userId)
+          && userId == request.auth.uid
+          && isValidBuildLike(incoming())
+          && incoming().userId == request.auth.uid
+          && incoming().createdAt == request.time
+          && exists(/databases/$(database)/documents/communityBuilds/$(buildId))
+          && getAfter(/databases/$(database)/documents/communityBuilds/$(buildId)).data.likesCount
+             == get(/databases/$(database)/documents/communityBuilds/$(buildId)).data.likesCount + 1;
+
+        allow update: if false;
+
+        allow delete: if isVerifiedUser()
+          && isValidId(buildId)
+          && isValidId(userId)
+          && userId == request.auth.uid
+          && exists(/databases/$(database)/documents/communityBuilds/$(buildId))
+          && getAfter(/databases/$(database)/documents/communityBuilds/$(buildId)).data.likesCount
+             == get(/databases/$(database)/documents/communityBuilds/$(buildId)).data.likesCount - 1;
+      }
+    }
+  }
+}

@@ -1,5 +1,6 @@
 import { ExternalLink, Fan, Hand, Headphones, Cable } from 'lucide-react';
 import { AFFILIATE_ACCESSORIES, AffiliateProduct } from '../data/monetization';
+import { useAppSettings } from '../contexts/AppSettingsContext';
 
 function AccessoryGlyph({ icon }: { icon: AffiliateProduct['icon'] }) {
   const cls = 'w-5 h-5 text-[#E6B34B]';
@@ -21,6 +22,7 @@ function AccessoryGlyph({ icon }: { icon: AffiliateProduct['icon'] }) {
  * (sem redirecionar para links falsos).
  */
 export function AffiliateAccessoriesSection() {
+  const { t } = useAppSettings();
   return (
     <section
       aria-labelledby="accessories-title"
@@ -34,14 +36,14 @@ export function AffiliateAccessoriesSection() {
                 id="accessories-title"
                 className="font-display text-lg sm:text-xl font-semibold text-white"
               >
-                Acessórios recomendados para o Rift
+                {t.affTitle}
               </h2>
               <span className="text-[11px] font-medium text-[#E6B34B]">
-                · Publicidade / Afiliados
+                {t.affDisclosure}
               </span>
             </div>
             <p className="text-xs sm:text-sm text-slate-400">
-              Itens práticos para jogar Wild Rift no celular. Se você comprar por um link aqui, podemos receber comissão sem custo extra para você.
+              {t.affDesc}
             </p>
           </div>
         </div>
@@ -79,12 +81,12 @@ export function AffiliateAccessoriesSection() {
                     rel="noopener noreferrer sponsored"
                     className="inline-flex items-center justify-center gap-1.5 h-9 px-3 rounded-lg bg-[#182336] border border-[#E6B34B]/35 text-xs font-medium text-[#E6B34B] hover:bg-[#E6B34B]/10 transition-colors"
                   >
-                    Ver na {item.storeLabel}
+                    {t.affSeeAt(item.storeLabel)}
                     <ExternalLink className="w-3.5 h-3.5" />
                   </a>
                 ) : (
                   <div className="h-9 px-3 rounded-lg bg-[#0E1624] border border-white/[0.06] flex items-center justify-center text-[11px] text-slate-500">
-                    Link de afiliado em breve
+                    {t.affComingSoon}
                   </div>
                 )}
               </article>

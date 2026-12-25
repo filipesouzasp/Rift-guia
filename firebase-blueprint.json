@@ -1,0 +1,140 @@
+{
+  "entities": {
+    "CommunityBuild": {
+      "title": "CommunityBuild",
+      "description": "A user-submitted Wild Rift build for any champion and game mode, containing no PII.",
+      "type": "object",
+      "properties": {
+        "authorId": {
+          "type": "string",
+          "description": "Firebase Auth UID of the creator (immutable).",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "authorName": {
+          "type": "string",
+          "description": "Public display name chosen by the author (never an email address).",
+          "minLength": 1,
+          "maxLength": 40
+        },
+        "championId": {
+          "type": "string",
+          "description": "Wild Rift champion identifier from the roster.",
+          "minLength": 1,
+          "maxLength": 64,
+          "pattern": "^[a-z0-9_]+$"
+        },
+        "mode": {
+          "type": "string",
+          "description": "Game mode where the build is meant to be used.",
+          "enum": ["normal", "aram", "aaa_aram", "arena", "rift_rumble", "urf"]
+        },
+        "title": {
+          "type": "string",
+          "description": "Short descriptive title for the build.",
+          "minLength": 3,
+          "maxLength": 60
+        },
+        "coreItems": {
+          "type": "array",
+          "description": "Ordered tuple of 5 core item IDs."
+        },
+        "boots": {
+          "type": "string",
+          "description": "Boot item ID.",
+          "minLength": 1,
+          "maxLength": 64
+        },
+        "enchantment": {
+          "type": "string",
+          "description": "Boot enchantment item ID.",
+          "minLength": 1,
+          "maxLength": 64
+        },
+        "keystone": {
+          "type": "string",
+          "description": "Keystone rune ID.",
+          "minLength": 1,
+          "maxLength": 64
+        },
+        "runes": {
+          "type": "array",
+          "description": "Ordered tuple of 4 minor rune IDs (3 primary + 1 secondary)."
+        },
+        "notes": {
+          "type": "string",
+          "description": "Optional short strategy tip explaining how to play the build.",
+          "minLength": 0,
+          "maxLength": 300
+        },
+        "visibility": {
+          "type": "string",
+          "description": "Visibility flag enforced by list queries.",
+          "enum": ["public"]
+        },
+        "likesCount": {
+          "type": "integer",
+          "description": "Atomic counter synchronized with the likes subcollection."
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server timestamp when the build was created (immutable)."
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server timestamp when the build was last updated."
+        }
+      },
+      "required": [
+        "authorId",
+        "authorName",
+        "championId",
+        "mode",
+        "title",
+        "coreItems",
+        "boots",
+        "enchantment",
+        "keystone",
+        "runes",
+        "notes",
+        "visibility",
+        "likesCount",
+        "createdAt",
+        "updatedAt"
+      ]
+    },
+    "BuildLike": {
+      "title": "BuildLike",
+      "description": "Represents a single user's like on a community build, preventing duplicate votes.",
+      "type": "object",
+      "properties": {
+        "userId": {
+          "type": "string",
+          "description": "UID of the user who liked the build (must match document ID).",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server timestamp when the like was recorded."
+        }
+      },
+      "required": ["userId", "createdAt"]
+    }
+  },
+  "firestore": {
+    "/communityBuilds/{buildId}": {
+      "schema": { "$ref": "#/entities/CommunityBuild" },
+      "description": "Publicly readable community builds with author-only edit/delete and atomic like counter updates."
+    },
+    "/communityBuilds/{buildId}/likes/{userId}": {
+      "schema": { "$ref": "#/entities/BuildLike" },
+      "description": "Per-user like marker enforcing one like per user per build."
+    }
+  }
+}
