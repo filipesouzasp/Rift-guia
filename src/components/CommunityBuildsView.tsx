@@ -21,6 +21,7 @@ import { useAppSettings } from '../contexts/AppSettingsContext';
 import { useAuth } from '../contexts/AuthContext';
 import {
   COMMUNITY_MODES,
+  COMMUNITY_MODE_LABELS,
   CommunityBuild,
   CommunityBuildDraft,
   CommunityMode,
@@ -31,6 +32,7 @@ import {
   fetchUserLikedBuildIds,
   formatDaysAgo,
   isQuotaError,
+  matchesCommunityBuildQuery,
   toggleBuildLike,
   updateCommunityBuild,
 } from '../lib/communityBuilds';
@@ -39,22 +41,21 @@ import { CommunityBuildFormModal } from './CommunityBuildFormModal';
 import { RankEmblem, getRankLabel } from './RankBadge';
 import { ItemRuneDetailModal } from './ItemRuneDetailModal';
 
-const MODE_LABELS: Record<CommunityMode, { pt: string; en: string }> = {
-  normal: { pt: 'Normal', en: 'Normal' },
-  aram: { pt: 'ARAM', en: 'ARAM' },
-  aaa_aram: { pt: 'AAA ARAM', en: 'AAA ARAM' },
-  arena: { pt: 'Arena', en: 'Arena' },
-  rift_rumble: { pt: 'Rift Rumble', en: 'Rift Rumble' },
-  urf: { pt: 'URF', en: 'URF' },
-};
-
 const PAGE_STEP = 12;
 
 interface CommunityBuildsViewProps {
   onSelectChampion: (champion: ChampionGuide) => void;
+  initialSearchQuery?: string;
+  cachedBuilds?: CommunityBuild[] | null;
+  onBuildsChange?: (builds: CommunityBuild[]) => void;
 }
 
-export function CommunityBuildsView({ onSelectChampion }: CommunityBuildsViewProps) {
+export function CommunityBuildsView({
+  onSelectChampion,
+  initialSearchQuery = '',
+  cachedBuilds = null,
+  onBuildsChange,
+}: CommunityBuildsViewProps) {
   const { lang, t } = useAppSettings();
   const {
     user,
@@ -65,17 +66,33 @@ export function CommunityBuildsView({ onSelectChampion }: CommunityBuildsViewPro
     signOutUser,
   } = useAuth();
 
-  const [builds, setBuilds] = useState<CommunityBuild[]>([]);
+  const [builds, setBuilds] = useState<CommunityBuild[]>(cachedBuilds ?? []);
   const [likedIds, setLikedIds] = useState<Set<string>>(new Set());
-  const [loading, setLoading] = useState(true);
+  const [loading, setLoading] = useState(cachedBuilds === null);
   const [loadError, setLoadError] = useState<string | null>(null);
   const [actionError, setActionError] = useState<string | null>(null);
 
-  const [searchQuery, setSearchQuery] = useState('');
+  const [searchQuery, setSearchQuery] = useState(initialSearchQuery);
   const [modeFilter, setModeFilter] = useState<'todos' | CommunityMode>('todos');
   const [sortBy, setSortBy] = useState<'recent' | 'likes'>('recent');
   const [onlyMine, setOnlyMine] = useState(false);
   const [visibleCount, setVisibleCount] = useState(PAGE_STEP);
+
+  useEffect(() => {
+    setSearchQuery(initialSearchQuery);
+    setVisibleCount(PAGE_STEP);
+  }, [initialSearchQuery]);
+
+  const updateBuildsState = useCallback(
+    (updater: CommunityBuild[] | ((prev: CommunityBuild[]) => CommunityBuild[])) => {
+      setBuilds((prev) => {
+        const next = typeof updater === 'function' ? updater(prev) : updater;
+        onBuildsChange?.(next);
+        return next;
+      });
+    },
+    [onBuildsChange]
+  );
 
   const [formOpen, setFormOpen] = useState(false);
   const [editingBuild, setEditingBuild] = useState<CommunityBuild | null>(null);
@@ -85,57 +102,69 @@ export function CommunityBuildsView({ onSelectChampion }: CommunityBuildsViewPro
   const [inspectedItem, setInspectedItem] = useState<ItemInfo | null>(null);
   const [inspectedRune, setInspectedRune] = useState<RuneInfo | null>(null);
 
-  const loadBuilds = useCallback(async () => {
-    setLoading(true);
-    setLoadError(null);
-    try {
-      const list = await fetchCommunityBuilds();
-      setBuilds(list);
-      if (user && list.length > 0) {
-        try {
-          const liked = await fetchUserLikedBuildIds(
-            list.map((b) => b.id),
-            user.uid
-          );
-          setLikedIds(liked);
-        } catch {
-          // não bloqueia a exibição da lista caso checagem de curtidas falhe
+  const loadBuilds = useCallback(
+    async (reuseCache = false) => {
+      setLoadError(null);
+      if (reuseCache && cachedBuilds !== null) {
+        setBuilds(cachedBuilds);
+        setLoading(false);
+        if (user && cachedBuilds.length > 0) {
+          try {
+            const liked = await fetchUserLikedBuildIds(
+              cachedBuilds.map((b) => b.id),
+              user.uid
+            );
+            setLikedIds(liked);
+          } catch {
+            // não bloqueia a exibição da lista caso checagem de curtidas falhe
+          }
+        } else {
+          setLikedIds(new Set());
         }
-      } else {
-        setLikedIds(new Set());
+        return;
       }
-    } catch (err) {
-      setLoadError(isQuotaError(err) ? t.commQuotaError : t.commLoadError);
-    } finally {
-      setLoading(false);
-    }
-  }, [user, t.commQuotaError, t.commLoadError]);
+
+      setLoading(true);
+      try {
+        const list = await fetchCommunityBuilds();
+        updateBuildsState(list);
+        if (user && list.length > 0) {
+          try {
+            const liked = await fetchUserLikedBuildIds(
+              list.map((b) => b.id),
+              user.uid
+            );
+            setLikedIds(liked);
+          } catch {
+            // não bloqueia a exibição da lista caso checagem de curtidas falhe
+          }
+        } else {
+          setLikedIds(new Set());
+        }
+      } catch (err) {
+        setLoadError(isQuotaError(err) ? t.commQuotaError : t.commLoadError);
+      } finally {
+        setLoading(false);
+      }
+    },
+    [user, cachedBuilds, updateBuildsState, t.commQuotaError, t.commLoadError]
+  );
 
   useEffect(() => {
     if (!authReady) return;
-    void loadBuilds();
-  }, [authReady, user?.uid, loadBuilds]);
+    void loadBuilds(cachedBuilds !== null);
+  }, [authReady, user?.uid]); // eslint-disable-line react-hooks/exhaustive-deps
 
   useEffect(() => {
     if (!user && onlyMine) setOnlyMine(false);
   }, [user, onlyMine]);
 
   const filteredBuilds = useMemo(() => {
-    const q = searchQuery.trim().toLowerCase();
     return builds
       .filter((b) => {
         if (onlyMine && (!user || b.authorId !== user.uid)) return false;
         if (modeFilter !== 'todos' && b.mode !== modeFilter) return false;
-        if (q) {
-          const champName = CHAMPION_BY_ID[b.championId]?.name.toLowerCase() || '';
-          const match =
-            b.title.toLowerCase().includes(q) ||
-            b.authorName.toLowerCase().includes(q) ||
-            champName.includes(q) ||
-            b.notes.toLowerCase().includes(q);
-          if (!match) return false;
-        }
-        return true;
+        return matchesCommunityBuildQuery(b, searchQuery);
       })
       .sort((a, b) =>
         sortBy === 'likes'
@@ -164,7 +193,7 @@ export function CommunityBuildsView({ onSelectChampion }: CommunityBuildsViewPro
     setActionError(null);
     if (editingBuild) {
       await updateCommunityBuild(editingBuild.id, draft);
-      setBuilds((prev) =>
+      updateBuildsState((prev) =>
         prev.map((b) =>
           b.id === editingBuild.id
             ? {
@@ -201,7 +230,7 @@ export function CommunityBuildsView({ onSelectChampion }: CommunityBuildsViewPro
       );
     } else {
       const created = await createCommunityBuild(user.uid, draft);
-      setBuilds((prev) => [created, ...prev]);
+      updateBuildsState((prev) => [created, ...prev]);
     }
   };
 
@@ -210,7 +239,7 @@ export function CommunityBuildsView({ onSelectChampion }: CommunityBuildsViewPro
     setActionError(null);
     try {
       await deleteCommunityBuild(buildId);
-      setBuilds((prev) => prev.filter((b) => b.id !== buildId));
+      updateBuildsState((prev) => prev.filter((b) => b.id !== buildId));
       setConfirmDeleteId(null);
     } catch (err) {
       setActionError(isQuotaError(err) ? t.commQuotaError : t.commFormSaveError);
@@ -235,7 +264,7 @@ export function CommunityBuildsView({ onSelectChampion }: CommunityBuildsViewPro
         else next.delete(buildId);
         return next;
       });
-      setBuilds((prev) =>
+      updateBuildsState((prev) =>
         prev.map((b) =>
           b.id === buildId
             ? { ...b, likesCount: Math.max(0, b.likesCount + result.delta) }
@@ -497,8 +526,8 @@ export function CommunityBuildsView({ onSelectChampion }: CommunityBuildsViewPro
                 {m === 'normal'
                   ? t.commModeNormal
                   : lang === 'en'
-                  ? MODE_LABELS[m].en
-                  : MODE_LABELS[m].pt}
+                  ? COMMUNITY_MODE_LABELS[m].en
+                  : COMMUNITY_MODE_LABELS[m].pt}
               </button>
             );
           })}
@@ -597,8 +626,8 @@ export function CommunityBuildsView({ onSelectChampion }: CommunityBuildsViewPro
                       <div className="flex flex-wrap items-center gap-2 mb-1">
                         <span className="text-[11px] font-semibold text-[#E6B34B]">
                           {lang === 'en'
-                            ? MODE_LABELS[build.mode].en
-                            : MODE_LABELS[build.mode].pt}
+                            ? COMMUNITY_MODE_LABELS[build.mode].en
+                            : COMMUNITY_MODE_LABELS[build.mode].pt}
                         </span>
                         {champ && (
                           <>

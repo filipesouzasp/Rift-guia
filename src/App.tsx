@@ -19,14 +19,15 @@ import {
   ScrollText,
 } from 'lucide-react';
 import { CHAMPIONS, CHAMPION_BY_ID } from './data/champions';
-import { ITEMS } from './data/itemsAndRunes';
-import { ChampionGuide, Lane, Tier } from './data/types';
+import { ITEMS, RUNES } from './data/itemsAndRunes';
+import { ChampionGuide, ItemInfo, Lane, RuneInfo, Tier } from './data/types';
 import { useAppSettings } from './contexts/AppSettingsContext';
 import { getDifficultyLabel, getLaneLabel } from './i18n/translations';
 import {
   ChampionArtwork,
   ItemIcon,
   LaneIcon,
+  RuneIcon,
   TierMark,
 } from './components/IllustratedArt';
 import { ChampionDetailView } from './components/ChampionDetailView';
@@ -43,6 +44,15 @@ import { AffiliateAccessoriesSection } from './components/AffiliateAccessoriesSe
 import { AdSlot } from './components/AdSlot';
 import { PrivacyPolicyModal, CookieConsent } from './components/PrivacyPolicyModal';
 import { ContactBugModal } from './components/ContactBugModal';
+import { ItemRuneDetailModal } from './components/ItemRuneDetailModal';
+import { RankEmblem, getRankLabel } from './components/RankBadge';
+import {
+  COMMUNITY_MODE_LABELS,
+  CommunityBuild,
+  fetchCommunityBuilds,
+  formatDaysAgo,
+  matchesCommunityBuildQuery,
+} from './lib/communityBuilds';
 import { usePWAInstall } from './hooks/usePWAInstall';
 
 type AppPage =
@@ -83,6 +93,12 @@ export default function App() {
   const [privacyOpen, setPrivacyOpen] = useState(false);
   const [contactOpen, setContactOpen] = useState(false);
   const [shareCopied, setShareCopied] = useState(false);
+  const [communityBuilds, setCommunityBuilds] = useState<CommunityBuild[] | null>(null);
+  const [communityLoading, setCommunityLoading] = useState(false);
+  const [communityAttempted, setCommunityAttempted] = useState(false);
+  const [communitySearchSeed, setCommunitySearchSeed] = useState('');
+  const [inspectedCommItem, setInspectedCommItem] = useState<ItemInfo | null>(null);
+  const [inspectedCommRune, setInspectedCommRune] = useState<RuneInfo | null>(null);
   const [cookieConsent, setCookieConsent] = useState<CookieConsent>(() => {
     try {
       const saved = localStorage.getItem(COOKIE_CONSENT_KEY);
@@ -168,8 +184,41 @@ export default function App() {
     if (target !== 'campeoes') {
       setOnlyFavorites(false);
     }
+    if (target !== 'comunidade') {
+      setCommunitySearchSeed('');
+    }
     window.scrollTo({ top: 0, behavior: 'smooth' });
   };
+
+  const openCommunityBuildsWithQuery = (searchText: string) => {
+    setSelectedChampion(null);
+    setOnlyFavorites(false);
+    setCommunitySearchSeed(searchText);
+    setPage('comunidade');
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+  };
+
+  // Lazy load public community builds once when searching or viewing a champion guide
+  useEffect(() => {
+    const shouldFetch = Boolean(query.trim()) || Boolean(selectedChampion);
+    if (!shouldFetch || communityAttempted || communityLoading) return;
+    let cancelled = false;
+    setCommunityAttempted(true);
+    setCommunityLoading(true);
+    fetchCommunityBuilds()
+      .then((list) => {
+        if (!cancelled) setCommunityBuilds(list);
+      })
+      .catch(() => {
+        // Silencioso na busca geral para não interromper o guia offline/local
+      })
+      .finally(() => {
+        if (!cancelled) setCommunityLoading(false);
+      });
+    return () => {
+      cancelled = true;
+    };
+  }, [query, selectedChampion, communityAttempted, communityLoading]);
 
   const openFavoritesView = () => {
     setSelectedChampion(null);
@@ -224,6 +273,25 @@ export default function App() {
     const others = filteredChampions.filter((c) => !favorites.includes(c.id));
     return [...favs, ...others].slice(0, MAIN_CHAMPIONS_LIMIT);
   }, [filteredChampions, isCappedHome, favorites]);
+
+  const matchingCommunityBuilds = useMemo(() => {
+    const q = query.trim();
+    if (!q || !communityBuilds) return [];
+    return communityBuilds.filter((b) => {
+      if (onlyFavorites && !favorites.includes(b.championId)) return false;
+      if (laneFilter !== 'todas') {
+        const champ = CHAMPION_BY_ID[b.championId];
+        if (!champ || (champ.lane !== laneFilter && champ.secondaryLane !== laneFilter)) {
+          return false;
+        }
+      }
+      if (tierFilter !== 'todos') {
+        const champ = CHAMPION_BY_ID[b.championId];
+        if (!champ || champ.tier !== tierFilter) return false;
+      }
+      return matchesCommunityBuildQuery(b, q);
+    });
+  }, [query, communityBuilds, onlyFavorites, favorites, laneFilter, tierFilter]);
 
   const resetFilters = () => {
     setQuery('');
@@ -283,9 +351,17 @@ export default function App() {
           <nav className="hidden md:flex items-center gap-3.5 lg:gap-5" aria-label={t.navAriaMain}>
             {navItems.map((item) => {
               const active = !selectedChampion && page === item.id && !(item.id === 'campeoes' && onlyFavorites);
+              const fullTitle =
+                item.id === 'comunidade'
+                  ? lang === 'en'
+                    ? 'Community Builds'
+                    : 'Builds da Comunidade'
+                  : item.label;
               return (
                 <button
                   key={item.id}
+                  title={fullTitle}
+                  aria-label={fullTitle}
                   onClick={() => {
                     setOnlyFavorites(false);
                     navigate(item.id);
@@ -379,6 +455,8 @@ export default function App() {
               onBack={() => setSelectedChampion(null)}
               onSelectChampion={openChampion}
               onOpenMiniGuide={(champ) => setMiniGuideChampion(champ)}
+              communityBuilds={communityBuilds ?? []}
+              onOpenCommunityBuilds={openCommunityBuildsWithQuery}
             />
             <AdSlot
               slotKey="championBottom"
@@ -402,7 +480,15 @@ export default function App() {
             fallbackBody={t.commErrorBody}
             retryLabel={t.commRetryBtn}
           >
-            <CommunityBuildsView onSelectChampion={openChampion} />
+            <CommunityBuildsView
+              onSelectChampion={openChampion}
+              initialSearchQuery={communitySearchSeed}
+              cachedBuilds={communityBuilds}
+              onBuildsChange={(next) => {
+                setCommunityBuilds(next);
+                setCommunityAttempted(true);
+              }}
+            />
           </FirestoreErrorBoundary>
         ) : (
           <>
@@ -581,7 +667,7 @@ export default function App() {
               </div>
 
               {/* Grade de cards ilustrados */}
-              {filteredChampions.length === 0 ? (
+              {filteredChampions.length === 0 && matchingCommunityBuilds.length === 0 && !communityLoading ? (
                 <div className="rounded-2xl bg-[#121B2B] border border-white/[0.08] p-12 text-center">
                   <p className="text-slate-200 font-medium mb-2">
                     {onlyFavorites ? t.emptyFavoritesTitle : t.emptySearchTitle}
@@ -596,7 +682,7 @@ export default function App() {
                     {t.seeAllChampions}
                   </button>
                 </div>
-              ) : (
+              ) : filteredChampions.length === 0 ? null : (
                 <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-5">
                   {visibleChampions.map((champ) => {
                     const isFav = favorites.includes(champ.id);
@@ -726,6 +812,156 @@ export default function App() {
                     </button>
                   </div>
                 )}
+
+              {/* Resultados da busca geral em Builds da Comunidade */}
+              {isSearchingChampions && (communityLoading || matchingCommunityBuilds.length > 0) && (
+                <div className="mt-8 pt-6 border-t border-white/[0.08]">
+                  <div className="flex flex-wrap items-center justify-between gap-3 mb-4">
+                    <div>
+                      <div className="flex items-center gap-2 text-xs font-mono text-[#E6B34B] mb-1">
+                        <Users className="w-3.5 h-3.5" />
+                        <span>
+                          {lang === 'en' ? 'Community Builds' : 'Builds da Comunidade'}
+                        </span>
+                      </div>
+                      <h2 className="font-display text-lg sm:text-xl font-bold text-white">
+                        {communityLoading
+                          ? t.commLoading
+                          : lang === 'en'
+                          ? `${matchingCommunityBuilds.length} community build${matchingCommunityBuilds.length === 1 ? '' : 's'} for "${query.trim()}"`
+                          : `${matchingCommunityBuilds.length} build${matchingCommunityBuilds.length === 1 ? '' : 's'} da comunidade para "${query.trim()}"`}
+                      </h2>
+                    </div>
+
+                    {!communityLoading && matchingCommunityBuilds.length > 0 && (
+                      <button
+                        onClick={() => openCommunityBuildsWithQuery(query.trim())}
+                        className="inline-flex items-center gap-1.5 text-xs font-semibold text-[#E6B34B] hover:text-[#F0C466] cursor-pointer whitespace-nowrap"
+                      >
+                        {lang === 'en'
+                          ? 'Open in Comm. Builds'
+                          : 'Abrir em Builds da Com.'}
+                        <ArrowRight className="w-3.5 h-3.5" />
+                      </button>
+                    )}
+                  </div>
+
+                  {!communityLoading && (
+                    <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
+                      {matchingCommunityBuilds.slice(0, 6).map((b) => {
+                        const champ = CHAMPION_BY_ID[b.championId];
+                        const ks = RUNES[b.keystone];
+                        return (
+                          <article
+                            key={b.id}
+                            className="rounded-2xl bg-[#121B2B] border border-[#E6B34B]/25 hover:border-[#E6B34B]/50 transition-colors p-4 flex flex-col gap-3"
+                          >
+                            <div className="flex items-start gap-3">
+                              {champ && (
+                                <button
+                                  onClick={() => openChampion(champ)}
+                                  className="w-12 h-12 shrink-0 cursor-pointer"
+                                  title={champ.name}
+                                >
+                                  <ChampionArtwork
+                                    champion={champ}
+                                    className="w-full h-full border border-white/10"
+                                    rounded="rounded-xl"
+                                  />
+                                </button>
+                              )}
+                              <div className="min-w-0 flex-1">
+                                <div className="flex flex-wrap items-center gap-1.5 text-[11px] mb-0.5">
+                                  <span className="font-semibold text-[#E6B34B]">
+                                    {lang === 'en'
+                                      ? COMMUNITY_MODE_LABELS[b.mode].en
+                                      : COMMUNITY_MODE_LABELS[b.mode].pt}
+                                  </span>
+                                  {champ && (
+                                    <>
+                                      <span className="text-slate-600">·</span>
+                                      <span className="text-slate-300 font-medium">
+                                        {champ.name}
+                                      </span>
+                                    </>
+                                  )}
+                                </div>
+                                <h3 className="font-display text-base font-bold text-white leading-snug truncate">
+                                  {b.title}
+                                </h3>
+                                <div className="text-[11px] text-slate-400 flex flex-wrap items-center gap-x-2 gap-y-1 mt-1">
+                                  <span>{t.commByAuthor(b.authorName)}</span>
+                                  {b.rank && (
+                                    <span className="inline-flex items-center gap-1 text-slate-300">
+                                      <RankEmblem rank={b.rank} size="xs" />
+                                      {getRankLabel(b.rank, lang)}
+                                    </span>
+                                  )}
+                                  {b.patch && (
+                                    <span className="font-mono text-[#E6B34B]">
+                                      Patch {b.patch}
+                                    </span>
+                                  )}
+                                  <span>{formatDaysAgo(b.createdAtMs, lang)}</span>
+                                </div>
+                              </div>
+                              <span className="inline-flex items-center gap-1 text-xs font-mono text-slate-300 shrink-0">
+                                <Heart className="w-3.5 h-3.5 text-[#FB7185]" />
+                                {b.likesCount}
+                              </span>
+                            </div>
+
+                            <div className="flex flex-wrap items-center justify-between gap-2 pt-2.5 border-t border-white/[0.06]">
+                              <div className="flex flex-wrap items-center gap-1.5">
+                                {b.coreItems.map((itemId) => {
+                                  const item = ITEMS[itemId];
+                                  if (!item) return null;
+                                  return (
+                                    <button
+                                      key={itemId}
+                                      type="button"
+                                      onClick={() => setInspectedCommItem(item)}
+                                      title={item.name}
+                                      className="cursor-pointer rounded-lg hover:scale-105 transition-transform"
+                                    >
+                                      <ItemIcon item={item} size="sm" />
+                                    </button>
+                                  );
+                                })}
+                                {ks && (
+                                  <button
+                                    type="button"
+                                    onClick={() => setInspectedCommRune(ks)}
+                                    title={ks.name}
+                                    className="cursor-pointer ml-1 rounded-full hover:scale-105 transition-transform"
+                                  >
+                                    <RuneIcon
+                                      name={ks.name}
+                                      accent={ks.accent}
+                                      image={ks.image}
+                                      isKeystone
+                                    />
+                                  </button>
+                                )}
+                              </div>
+
+                              <button
+                                onClick={() =>
+                                  openCommunityBuildsWithQuery(b.title)
+                                }
+                                className="inline-flex items-center gap-1 text-xs font-semibold text-[#E6B34B] hover:text-[#F0C466] whitespace-nowrap cursor-pointer"
+                              >
+                                {lang === 'en' ? 'View build' : 'Ver build'}
+                                <ArrowRight className="w-3.5 h-3.5" />
+                              </button>
+                            </div>
+                          </article>
+                        );
+                      })}
+                    </div>
+                  )}
+                </div>
+              )}
             </section>
 
             {/* Espaço pronto para anúncio horizontal (oculto até ativação + consentimento) */}
@@ -802,19 +1038,27 @@ export default function App() {
         {navItems.map((item) => {
           const Icon = item.icon;
           const active = !selectedChampion && page === item.id;
+          const fullTitle =
+            item.id === 'comunidade'
+              ? lang === 'en'
+                ? 'Community Builds'
+                : 'Builds da Comunidade'
+              : item.label;
           return (
             <button
               key={item.id}
+              title={fullTitle}
+              aria-label={fullTitle}
               onClick={() => {
                 setOnlyFavorites(false);
                 navigate(item.id);
               }}
-              className={`flex flex-col items-center justify-center gap-0.5 text-[9.5px] font-medium transition-colors cursor-pointer px-0.5 ${
+              className={`flex flex-col items-center justify-center gap-0.5 text-[9px] font-medium transition-colors cursor-pointer px-0.5 ${
                 active ? 'text-[#E6B34B]' : 'text-slate-400'
               }`}
             >
               <Icon className="w-4 h-4 shrink-0" />
-              <span className="truncate max-w-full">{item.mobileLabel}</span>
+              <span className="truncate max-w-full tracking-tight">{item.mobileLabel}</span>
             </button>
           );
         })}
@@ -865,6 +1109,16 @@ export default function App() {
       <ContactBugModal
         open={contactOpen}
         onClose={() => setContactOpen(false)}
+      />
+
+      {/* Detalhes de item ou runa clicados na busca de builds da comunidade */}
+      <ItemRuneDetailModal
+        item={inspectedCommItem}
+        rune={inspectedCommRune}
+        onClose={() => {
+          setInspectedCommItem(null);
+          setInspectedCommRune(null);
+        }}
       />
 
       {/* Feedback discreto ao copiar link para compartilhar */}

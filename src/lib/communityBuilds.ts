@@ -515,6 +515,45 @@ export function formatDaysAgo(createdAtMs: number, lang: 'pt' | 'en'): string {
   return lang === 'en' ? `${days} days ago` : `Há ${days} dias`;
 }
 
+export const COMMUNITY_MODE_LABELS: Record<CommunityMode, { pt: string; en: string }> = {
+  normal: { pt: 'Normal', en: 'Normal' },
+  aram: { pt: 'ARAM', en: 'ARAM' },
+  aaa_aram: { pt: 'AAA ARAM', en: 'AAA ARAM' },
+  arena: { pt: 'Arena', en: 'Arena' },
+  rift_rumble: { pt: 'Rift Rumble', en: 'Rift Rumble' },
+  urf: { pt: 'URF', en: 'URF' },
+};
+
+export function matchesCommunityBuildQuery(
+  build: CommunityBuild,
+  rawQuery: string
+): boolean {
+  const q = rawQuery.trim().toLowerCase();
+  if (!q) return true;
+  const champ = CHAMPION_BY_ID[build.championId];
+  const champName = champ?.name.toLowerCase() || '';
+  const modePt = COMMUNITY_MODE_LABELS[build.mode].pt.toLowerCase();
+  const modeEn = COMMUNITY_MODE_LABELS[build.mode].en.toLowerCase();
+  const itemNames = [...build.coreItems, ...build.situationalItems]
+    .map((id) => ITEMS[id]?.name.toLowerCase() || '')
+    .join(' ');
+  const runeNames = [build.keystone, ...build.runes]
+    .map((id) => RUNES[id]?.name.toLowerCase() || '')
+    .join(' ');
+  return (
+    build.title.toLowerCase().includes(q) ||
+    build.authorName.toLowerCase().includes(q) ||
+    champName.includes(q) ||
+    build.notes.toLowerCase().includes(q) ||
+    modePt.includes(q) ||
+    modeEn.includes(q) ||
+    (build.patch ? build.patch.toLowerCase().includes(q) : false) ||
+    (build.rank ? build.rank.toLowerCase().includes(q) : false) ||
+    itemNames.includes(q) ||
+    runeNames.includes(q)
+  );
+}
+
 export function isQuotaError(error: unknown): boolean {
   const msg = error instanceof Error ? error.message : String(error);
   return msg.toLowerCase().includes('quota exceeded');

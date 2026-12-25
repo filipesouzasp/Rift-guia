@@ -10,10 +10,19 @@ import {
   ArrowRight,
   Info,
   Smartphone,
+  Users,
+  Heart as HeartIcon,
 } from 'lucide-react';
-import { ChampionGuide, ItemInfo } from '../data/types';
+import { ChampionGuide, ItemInfo, RuneInfo } from '../data/types';
 import { ITEMS, RUNES, SPELLS } from '../data/itemsAndRunes';
 import { CHAMPION_BY_ID, CHAMPION_BY_NAME } from '../data/champions';
+import {
+  COMMUNITY_MODE_LABELS,
+  CommunityBuild,
+  formatDaysAgo,
+} from '../lib/communityBuilds';
+import { RankEmblem, getRankLabel } from './RankBadge';
+import { ItemRuneDetailModal } from './ItemRuneDetailModal';
 import { useAppSettings } from '../contexts/AppSettingsContext';
 import {
   getDamageTypeLabel,
@@ -40,6 +49,8 @@ interface ChampionDetailViewProps {
   onBack: () => void;
   onSelectChampion: (champion: ChampionGuide) => void;
   onOpenMiniGuide: (champion: ChampionGuide) => void;
+  communityBuilds?: CommunityBuild[];
+  onOpenCommunityBuilds?: (query: string) => void;
 }
 
 export function ChampionDetailView({
@@ -49,12 +60,20 @@ export function ChampionDetailView({
   onBack,
   onSelectChampion,
   onOpenMiniGuide,
+  communityBuilds = [],
+  onOpenCommunityBuilds,
 }: ChampionDetailViewProps) {
   const { lang, t } = useAppSettings();
   const locale = lang === 'en' ? 'en-US' : 'pt-BR';
   const [activeTab, setActiveTab] = useState<DetailTab>('build');
   const [selectedItem, setSelectedItem] = useState<ItemInfo | null>(
     ITEMS[champion.coreItems[0]] || null
+  );
+  const [inspectedCommItem, setInspectedCommItem] = useState<ItemInfo | null>(null);
+  const [inspectedCommRune, setInspectedCommRune] = useState<RuneInfo | null>(null);
+
+  const champCommunityBuilds = communityBuilds.filter(
+    (b) => b.championId === champion.id
   );
 
   useEffect(() => {
@@ -425,6 +444,109 @@ export function ChampionDetailView({
               </div>
             </div>
           </section>
+
+          {/* Builds da Comunidade para este campeão */}
+          {champCommunityBuilds.length > 0 && (
+            <section className="rounded-2xl bg-[#121B2B] border border-[#E6B34B]/25 p-5 sm:p-6">
+              <div className="flex flex-wrap items-center justify-between gap-3 mb-4">
+                <div>
+                  <div className="flex items-center gap-2 text-xs font-mono text-[#E6B34B] mb-1">
+                    <Users className="w-3.5 h-3.5" />
+                    <span>{lang === 'en' ? 'Community Builds' : 'Builds da Comunidade'}</span>
+                  </div>
+                  <h2 className="font-display text-lg sm:text-xl font-semibold text-white">
+                    {lang === 'en'
+                      ? `Player builds for ${champion.name} (${champCommunityBuilds.length})`
+                      : `Builds de jogadores para ${champion.name} (${champCommunityBuilds.length})`}
+                  </h2>
+                </div>
+                {onOpenCommunityBuilds && (
+                  <button
+                    onClick={() => onOpenCommunityBuilds(champion.name)}
+                    className="inline-flex items-center gap-1.5 text-xs font-semibold text-[#E6B34B] hover:text-[#F0C466] cursor-pointer whitespace-nowrap"
+                  >
+                    {lang === 'en' ? 'Open all in Comm. Builds' : 'Ver todas em Builds da Com.'}
+                    <ArrowRight className="w-3.5 h-3.5" />
+                  </button>
+                )}
+              </div>
+
+              <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
+                {champCommunityBuilds.slice(0, 4).map((b) => {
+                  const ks = RUNES[b.keystone];
+                  return (
+                    <div
+                      key={b.id}
+                      className="rounded-xl bg-[#0E1624] border border-white/[0.06] p-4 space-y-3"
+                    >
+                      <div className="flex items-start justify-between gap-2">
+                        <div className="min-w-0">
+                          <div className="text-[11px] font-semibold text-[#E6B34B] mb-0.5">
+                            {lang === 'en'
+                              ? COMMUNITY_MODE_LABELS[b.mode].en
+                              : COMMUNITY_MODE_LABELS[b.mode].pt}
+                          </div>
+                          <div className="font-display text-base font-bold text-white truncate">
+                            {b.title}
+                          </div>
+                          <div className="text-[11px] text-slate-400 flex flex-wrap items-center gap-x-2 gap-y-1 mt-1">
+                            <span>{t.commByAuthor(b.authorName)}</span>
+                            {b.rank && (
+                              <span className="inline-flex items-center gap-1 text-slate-300">
+                                <RankEmblem rank={b.rank} size="xs" />
+                                {getRankLabel(b.rank, lang)}
+                              </span>
+                            )}
+                            {b.patch && (
+                              <span className="font-mono text-[#E6B34B]">Patch {b.patch}</span>
+                            )}
+                            <span>{formatDaysAgo(b.createdAtMs, lang)}</span>
+                          </div>
+                        </div>
+                        <span className="inline-flex items-center gap-1 text-xs font-mono text-slate-300 shrink-0">
+                          <HeartIcon className="w-3.5 h-3.5 text-[#FB7185]" />
+                          {b.likesCount}
+                        </span>
+                      </div>
+
+                      <div className="flex flex-wrap items-center gap-1.5">
+                        {b.coreItems.map((itemId) => {
+                          const item = ITEMS[itemId];
+                          if (!item) return null;
+                          return (
+                            <button
+                              key={itemId}
+                              type="button"
+                              onClick={() => setInspectedCommItem(item)}
+                              title={item.name}
+                              className="cursor-pointer rounded-lg hover:scale-105 transition-transform"
+                            >
+                              <ItemIcon item={item} size="sm" />
+                            </button>
+                          );
+                        })}
+                        {ks && (
+                          <button
+                            type="button"
+                            onClick={() => setInspectedCommRune(ks)}
+                            title={ks.name}
+                            className="cursor-pointer ml-1 rounded-full hover:scale-105 transition-transform"
+                          >
+                            <RuneIcon
+                              name={ks.name}
+                              accent={ks.accent}
+                              image={ks.image}
+                              isKeystone
+                            />
+                          </button>
+                        )}
+                      </div>
+                    </div>
+                  );
+                })}
+              </div>
+            </section>
+          )}
         </div>
       )}
 
@@ -731,6 +853,15 @@ export function ChampionDetailView({
           </div>
         </div>
       )}
+
+      <ItemRuneDetailModal
+        item={inspectedCommItem}
+        rune={inspectedCommRune}
+        onClose={() => {
+          setInspectedCommItem(null);
+          setInspectedCommRune(null);
+        }}
+      />
     </div>
   );
 }
